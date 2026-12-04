@@ -4,22 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#edf6fb">
+  <meta name="theme-color" content="#ffffff">
   <title>Why do employees resign early? | Nino Tsikhistavi</title>
   <meta name="description" content="An interactive people analytics case study exploring early resignation patterns by recruitment source, overtime and commute.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
-      --paper: #edf6fb;
-      --surface: #deedf7;
-      --ink: #123b55;
-      --muted: #3f6278;
-      --line: #b9d2e0;
-      --blue: #15577c;
-      --blue-dark: #123b55;
-      --blue-pale: #d2e6f2;
-      --orange: #a64c1d;
-      --focus: #15577c;
+      --paper: #ffffff;
+      --surface: #ffffff;
+      --ink: #14213d;
+      --muted: #5b6575;
+      --line: #d6e2ec;
+      --blue: #1f3a5f;
+      --blue-dark: #14213d;
+      --blue-pale: #edf6fb;
+      --orange: #14213d;
+      --focus: #14213d;
+      --sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
@@ -27,7 +33,7 @@
       margin: 0;
       background: var(--paper);
       color: var(--ink);
-      font: 1rem/1.7 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font: 1rem/1.65 var(--sans);
     }
     a { color: var(--blue); text-underline-offset: .2em; }
     a:hover { color: var(--blue-dark); }
@@ -42,7 +48,7 @@
       left: .5rem;
       transform: translateY(-160%);
       padding: .6rem .9rem;
-      border-radius: .4rem;
+      border-radius: 3px;
       background: var(--blue-dark);
       color: white;
     }
@@ -64,13 +70,12 @@
     .eyebrow {
       margin: 0 0 .7rem;
       color: var(--orange);
-      font-size: .82rem;
-      font-weight: 800;
-      letter-spacing: .12em;
+      font: 400 .75rem/1.5 var(--mono);
+      letter-spacing: .04em;
       text-transform: uppercase;
     }
     h1, h2, h3, p { margin-top: 0; }
-    h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-spacing: -.035em; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.025em; }
     h1 { max-width: 16ch; margin-bottom: .8rem; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.04; }
     h2 { margin-bottom: .6rem; font-size: clamp(1.7rem, 3.5vw, 2.5rem); line-height: 1.12; }
     .lead { max-width: 49rem; margin-bottom: 1.6rem; color: var(--muted); font-size: 1.1rem; }
@@ -84,11 +89,10 @@
     .metric strong { display: block; color: var(--blue-dark); font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; }
     .metric span { color: var(--muted); font-size: .93rem; }
     .explorer {
-      padding: clamp(1.2rem, 4vw, 2.5rem);
-      border: 1px solid var(--line);
-      border-radius: .8rem;
-      background: var(--surface);
-      box-shadow: 0 1rem 2.5rem rgb(23 45 58 / 5%);
+      padding: clamp(1.2rem, 4vw, 2.5rem) 0;
+      border: 0;
+      border-block: 1px solid var(--line);
+      background: transparent;
     }
     .explorer > p { max-width: 48rem; color: var(--muted); }
     .tabs {
@@ -103,15 +107,15 @@
       min-height: 2.75rem;
       padding: .55rem .85rem;
       border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--surface);
-      color: var(--blue-dark);
+      border-radius: 3px;
+      background: transparent;
+      color: var(--ink);
       font: inherit;
       font-weight: 700;
       cursor: pointer;
     }
-    .tab[aria-selected="true"] { border-color: var(--blue-dark); background: var(--blue-dark); color: white; }
-    .tab:hover:not([aria-selected="true"]) { background: var(--blue-pale); }
+    .tab[aria-selected="true"] { border-color: var(--line); border-bottom: 2px solid var(--blue); background: transparent; color: var(--blue-dark); }
+    .tab:hover:not([aria-selected="true"]) { border-color: var(--blue); background: transparent; }
     [role="tabpanel"]:focus { outline: none; }
     .chart-title { margin-bottom: .3rem; font-size: 1.2rem; }
     .chart-summary { min-height: 3.4rem; margin-bottom: 1rem; color: var(--muted); }
@@ -119,24 +123,23 @@
     .bar-row { display: grid; gap: .25rem; }
     .bar-heading { display: flex; justify-content: space-between; gap: 1rem; font-weight: 650; }
     .bar-value { color: var(--blue-dark); font-variant-numeric: tabular-nums; }
-    .bar-track { height: .75rem; overflow: hidden; border-radius: 999px; background: var(--blue-pale); }
-    .bar-fill { display: block; height: 100%; border-radius: inherit; background: var(--blue); }
+    .bar-track { height: .75rem; overflow: hidden; background: var(--blue-pale); }
+    .bar-fill { display: block; height: 100%; background: var(--blue); }
     .bar-count { margin: 0; color: var(--muted); font-size: .88rem; }
     .scale { display: flex; justify-content: space-between; margin-top: .55rem; color: var(--muted); font-size: .83rem; }
     .caveat {
       margin: 1.5rem 0 0;
-      padding: 1rem 1.1rem;
-      border-left: 4px solid var(--orange);
-      background: #f8ece3;
+      padding: .8rem 0 .8rem 1rem;
+      border-left: 2px solid var(--line);
       color: var(--ink);
     }
     .caveat strong { color: var(--orange); }
     .method { margin-top: 2.5rem; }
     details {
       border-block: 1px solid var(--line);
-      background: var(--surface);
+      background: transparent;
     }
-    summary { padding: 1rem 0; color: var(--blue-dark); font-weight: 750; cursor: pointer; }
+    summary { padding: 1rem 0; color: var(--blue-dark); font-weight: 600; cursor: pointer; }
     .method-copy { max-width: 52rem; padding: 0 0 1.2rem; color: var(--muted); }
     .method-copy ul { padding-left: 1.2rem; }
     .method-copy li { margin-bottom: .45rem; }
@@ -147,13 +150,12 @@
       justify-content: space-between;
       gap: 1rem;
       margin-top: 2.5rem;
-      padding: 1.3rem 1.4rem;
-      border-radius: .65rem;
-      background: var(--blue-dark);
-      color: white;
+      padding: 1.1rem 0;
+      border-top: 1px solid var(--line);
+      color: var(--ink);
     }
     .next-step p { margin: 0; }
-    .next-step a { color: white; font-weight: 750; }
+    .next-step a { color: var(--blue); font-weight: 600; }
     footer { border-top: 1px solid var(--line); padding-block: 1.2rem 2rem; color: var(--muted); font-size: .9rem; }
     footer p { margin: 0; }
     @media (max-width: 38rem) {
@@ -176,7 +178,6 @@
   </nav>
   <main id="main">
     <header class="intro">
-      <p class="eyebrow">People analytics · UCL course case study</p>
       <h1>Why do employees resign early?</h1>
       <p class="lead">An exploratory analysis of a course case dataset, looking at patterns associated with voluntary resignation in the first two years. Select a view below to explore how the rates differ across groups.</p>
       <div class="metrics" aria-label="Analysis overview">
@@ -187,7 +188,6 @@
     </header>
 
     <section class="explorer" aria-labelledby="explorer-title">
-      <p class="eyebrow">Explore the results</p>
       <h2 id="explorer-title">Where do the rates differ?</h2>
       <p>Each view shows the share of eligible hires who resigned within two years. Bars use a common 0–50% scale; the counts below them show the group size and number of early resignations.</p>
       <div class="tabs" role="tablist" aria-label="Compare early resignation rates by">

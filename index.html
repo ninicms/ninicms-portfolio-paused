@@ -6,10 +6,10 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
   <title>Nino Tsikhistavi | People Analytics</title>
-  <meta name="description" content="Nino Tsikhistavi is a psychology graduate studying people analytics at UCL, with experience in research, data analysis and people-focused work.">
+  <meta name="description" content="Nino Tsikhistavi is an MSc People Analytics and Human-Centric Management student at UCL, with experience in research, data analysis and people-focused work.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
@@ -20,25 +20,20 @@
       --accent: #1f3a5f;
       --surface: #edf6fb;
       --border: #d6e2ec;
-      --focus: #1f3a5f;
+      --focus: #14213d;
       --serif: "Newsreader", Georgia, "Times New Roman", serif;
-      --sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --content: 1120px;
       --gutter: 32px;
-      --radius: 10px;
+      --radius: 3px;
     }
 
     *,
     *::before,
     *::after { box-sizing: border-box; }
 
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 96px;
-      -webkit-text-size-adjust: 100%;
-    }
-
+    html { scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
       background: var(--bg);
@@ -46,19 +41,21 @@
       font: 16px/1.6 var(--sans);
       -webkit-font-smoothing: antialiased;
     }
-
     a { color: var(--accent); text-underline-offset: .2em; }
     a:hover { text-decoration-thickness: 2px; }
     a:focus-visible,
     button:focus-visible {
       outline: 3px solid var(--focus);
-      outline-offset: 4px;
-      border-radius: 3px;
+      outline-offset: 3px;
+      border-radius: var(--radius);
     }
-
     img { display: block; max-width: 100%; }
     h1, h2, h3, p { margin-top: 0; }
-    h1, h2, h3 { color: var(--ink); }
+    h1, h2, h3 {
+      color: var(--ink);
+      font-family: var(--serif);
+      font-weight: 400;
+    }
     .container {
       width: min(100% - 2 * var(--gutter), var(--content));
       margin-inline: auto;
@@ -70,21 +67,13 @@
       top: 8px;
       left: 8px;
       transform: translateY(-160%);
-      padding: 10px 16px;
-      border-radius: 6px;
-      background: var(--accent);
+      padding: 8px 12px;
+      background: var(--ink);
       color: #fff;
     }
     .skip-link:focus { transform: translateY(0); }
 
-    .site-header {
-      position: sticky;
-      z-index: 10;
-      top: 0;
-      border-bottom: 1px solid var(--border);
-      background: rgb(255 255 255 / 96%);
-      backdrop-filter: blur(12px);
-    }
+    .site-header { border-bottom: 1px solid var(--border); }
     .header-inner {
       display: flex;
       min-height: 76px;
@@ -116,51 +105,29 @@
     .nav-links a {
       color: var(--text);
       font-size: 14px;
-      font-weight: 500;
       text-decoration: none;
       white-space: nowrap;
     }
     .nav-links a:hover { color: var(--accent); text-decoration: underline; }
     .menu-toggle {
       display: none;
-      min-height: 42px;
-      align-items: center;
-      gap: 9px;
-      padding: 8px 11px;
+      min-height: 40px;
+      padding: 8px 10px;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: var(--radius);
       background: var(--bg);
       color: var(--ink);
-      font: 600 14px/1 var(--sans);
+      font: 500 14px/1 var(--sans);
       cursor: pointer;
     }
-    .menu-icon,
-    .menu-icon::before,
-    .menu-icon::after {
-      display: block;
-      width: 17px;
-      height: 1.5px;
-      background: currentColor;
-    }
-    .menu-icon { position: relative; }
-    .menu-icon::before,
-    .menu-icon::after {
-      position: absolute;
-      left: 0;
-      content: "";
-    }
-    .menu-icon::before { top: -5px; }
-    .menu-icon::after { top: 5px; }
-
-    .button {
+    .cv-link {
       display: inline-flex;
-      min-height: 46px;
+      min-height: 42px;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 10px 17px;
+      padding: 8px 14px;
       border: 1px solid var(--accent);
-      border-radius: 8px;
+      border-radius: var(--radius);
       background: var(--accent);
       color: #fff;
       font-size: 14px;
@@ -168,27 +135,29 @@
       line-height: 1.25;
       text-align: center;
       text-decoration: none;
-      transition: background-color .18s ease, color .18s ease, transform .18s ease;
+      white-space: nowrap;
     }
-    .button:hover {
-      transform: translateY(-1px);
-      background: #142b49;
-      color: #fff;
-    }
-    .button.outline { background: transparent; color: var(--accent); }
-    .button.outline:hover { background: var(--surface); color: var(--accent); }
+    .cv-link:hover { background: var(--ink); color: #fff; }
+    .cv-link.outline { background: transparent; color: var(--accent); }
+    .cv-link.outline:hover { background: var(--bg); text-decoration: underline; }
 
-    main { padding-bottom: 96px; }
+    main { padding-bottom: 64px; }
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(280px, .75fr);
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 32px;
       align-items: center;
-      gap: clamp(48px, 8vw, 96px);
-      padding-block: 84px 72px;
+      padding-block: 84px 68px;
     }
-    .eyebrow,
-    .section-label {
-      margin-bottom: 14px;
+    .hero-copy-block { grid-column: 1 / span 7; }
+    .portrait-wrap { grid-column: 9 / -1; margin: 0; }
+    .portrait {
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius);
+    }
+    .eyebrow {
+      margin-bottom: 16px;
       color: var(--muted);
       font: 500 12px/1.5 var(--mono);
       letter-spacing: .08em;
@@ -201,287 +170,235 @@
     }
     .hero-pitch {
       max-width: 660px;
-      margin-bottom: 15px;
+      margin-bottom: 12px;
       color: var(--ink);
       font-size: clamp(18px, 2vw, 21px);
       line-height: 1.5;
     }
     .hero-welcome {
-      margin-bottom: 10px;
-      color: var(--accent);
-      font: 500 19px/1.4 var(--serif);
-    }
-    .hero-copy {
-      max-width: 650px;
-      margin-bottom: 25px;
-      color: var(--text);
-      font-size: 16px;
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .portrait-wrap {
-      position: relative;
-      width: min(100%, 400px);
-      justify-self: end;
-      margin: 0;
-      padding: 9px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--surface);
-    }
-    .portrait {
-      width: 100%;
-      height: auto;
-      aspect-ratio: 4 / 5;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      object-fit: cover;
-      object-position: center 35%;
-    }
-
-    section { padding-top: 96px; }
-    .section-heading {
-      display: grid;
-      grid-template-columns: minmax(0, .7fr) minmax(0, 1.5fr);
-      gap: 40px;
-      align-items: start;
-      margin-bottom: 32px;
-    }
-    .section-heading .section-label { margin-top: 10px; }
-    h2 {
       margin-bottom: 12px;
-      font: 400 clamp(32px, 4vw, 36px)/1.12 var(--serif);
+      color: var(--text);
+      font: 400 18px/1.45 var(--serif);
+    }
+    .hero-copy { max-width: 650px; margin-bottom: 22px; }
+    .hero-copy strong { color: var(--ink); }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    .work-link { font-weight: 500; }
+
+    main > section {
+      border-top: 1px solid var(--border);
+      padding-block: 56px 64px;
+    }
+    .section-title {
+      margin-bottom: 24px;
+      font: 400 clamp(30px, 4vw, 36px)/1.12 var(--serif);
       letter-spacing: -.02em;
     }
-    .section-intro { max-width: 700px; margin-bottom: 0; color: var(--text); }
+    .section-intro { max-width: 710px; margin: -8px 0 28px; }
 
-    .glance-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .glance-card {
-      min-height: 132px;
-      padding: 20px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--surface);
-    }
-    .glance-number {
-      display: block;
-      margin-bottom: 7px;
-      color: var(--ink);
-      font: 400 42px/.95 var(--serif);
-      font-variant-numeric: lining-nums;
-    }
-    .glance-label {
-      color: var(--muted);
-      font: 400 11px/1.5 var(--mono);
-      letter-spacing: .04em;
-      text-transform: uppercase;
-    }
-
-    .focus-strip {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      margin-top: 32px;
-      border-block: 1px solid var(--border);
-    }
-    .focus-item { padding: 18px 22px 18px 0; }
-    .focus-item + .focus-item { padding-left: 22px; border-left: 1px solid var(--border); }
-    .focus-item strong { display: block; margin-bottom: 3px; color: var(--ink); font-size: 15px; }
-    .focus-item span { color: var(--text); font-size: 14px; }
-
-    .work-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .work-card {
-      display: flex;
-      min-width: 0;
-      flex-direction: column;
-      padding: 12px 16px 18px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--bg);
-      transition: transform .2s ease, border-color .2s ease;
-    }
-    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      .work-card:hover { transform: translateY(-2px); border-color: #9fb6c9; }
-    }
-    .figure-placeholder {
-      display: grid;
-      min-height: 156px;
-      place-items: center;
-      margin-bottom: 16px;
-      padding: 16px;
-      border: 1px dashed #9aabba;
-      border-radius: 7px;
-      background: var(--surface);
-      color: var(--muted);
-      font: 400 11px/1.5 var(--mono);
-      letter-spacing: .06em;
-      text-align: center;
-      text-transform: uppercase;
-    }
-    .project-label {
-      margin-bottom: 8px;
-      color: var(--muted);
-      font: 400 11px/1.5 var(--mono);
-      letter-spacing: .06em;
-      text-transform: uppercase;
-    }
-    .work-card h3 {
-      margin-bottom: 9px;
-      font: 500 23px/1.18 var(--serif);
-    }
-    .work-card > p { margin-bottom: 13px; color: var(--text); font-size: 14px; line-height: 1.58; }
-    .work-card .figure-caption {
-      margin-bottom: 14px;
-      color: var(--muted);
-      font-size: 13px;
-      font-style: italic;
-      line-height: 1.5;
-    }
-    .project-tags {
+    .glance-title { margin-bottom: 16px; font-size: 25px; }
+    .glance-line {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px 12px;
-      margin: auto 0 15px;
+      align-items: baseline;
+      margin: 0;
       padding: 0;
       list-style: none;
     }
-    .project-tags li {
-      color: var(--muted);
-      font: 400 10px/1.5 var(--mono);
-      letter-spacing: .02em;
-    }
-    .project-link {
-      align-self: flex-start;
-      margin-top: auto;
+    .glance-line li {
+      padding: 2px 18px;
+      color: var(--text);
       font-size: 14px;
-      font-weight: 600;
     }
-    .attribution { margin: 16px 0 0; color: var(--muted); font-size: 13px; }
-    .attribution a { font-weight: 500; }
+    .glance-line li:first-child { padding-left: 0; }
+    .glance-line li + li { border-left: 1px solid var(--border); }
+    .glance-line strong { color: var(--ink); font-weight: 600; }
+    .focus-line {
+      max-width: 990px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .focus-line strong { color: var(--text); font-weight: 500; }
+
+    .project-feature {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 32px;
+      align-items: start;
+      padding-block: 4px 34px;
+      border-bottom: 1px solid var(--border);
+    }
+    .project-feature > img { grid-column: 1 / span 5; }
+    .project-feature img {
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius);
+    }
+    .project-feature-copy { grid-column: 7 / -1; }
+    .project-type,
+    .project-meta {
+      margin-bottom: 10px;
+      color: var(--muted);
+      font: 400 12px/1.5 var(--mono);
+    }
+    .project-feature h3,
+    .project-row h3 {
+      margin-bottom: 8px;
+      font: 500 25px/1.2 var(--serif);
+    }
+    .project-feature h3 a,
+    .project-row h3 a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .project-feature h3 a:hover,
+    .project-row h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+    .project-feature-copy > p:not(.project-type):not(.project-meta) { max-width: 560px; margin-bottom: 14px; }
+
+    .project-list { margin: 0; padding: 0; list-style: none; }
+    .project-row {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      align-items: center;
+      padding-block: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .project-thumb { grid-column: 1 / span 2; }
+    .project-thumb img {
+      width: 100%;
+      height: 108px;
+      border-radius: var(--radius);
+      object-fit: cover;
+      object-position: center;
+    }
+    .project-main { grid-column: span 7; }
+    .project-row:not(.has-image) .project-main { grid-column: 1 / span 8; }
+    .project-row h3 { margin-bottom: 6px; font-size: 21px; }
+    .project-row .project-summary { margin: 0; color: var(--text); font-size: 14px; line-height: 1.5; }
+    .project-row .project-meta { grid-column: span 3; margin: 0; }
+    .project-row:not(.has-image) .project-meta { grid-column: 10 / -1; }
+    .attribution { margin: 18px 0 0; color: var(--muted); font-size: 13px; }
 
     .timeline { border-top: 1px solid var(--border); }
     .timeline-item {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 190px;
-      gap: 32px;
-      padding: 24px 0;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      padding-block: 22px;
       border-bottom: 1px solid var(--border);
     }
-    .timeline-item h3 { margin-bottom: 3px; font-size: 17px; line-height: 1.45; }
+    .date {
+      grid-column: 1 / span 2;
+      margin: 3px 0 0;
+      color: var(--muted);
+      font: 400 12px/1.6 var(--mono);
+    }
+    .timeline-copy { grid-column: 4 / -1; }
+    .timeline-item h3 { margin-bottom: 2px; font-size: 16px; font-weight: 600; line-height: 1.45; }
     .org { margin-bottom: 8px; color: var(--muted); font-size: 14px; }
     .timeline-item ul { margin: 0; padding-left: 19px; color: var(--text); }
-    .timeline-item li { padding-left: 3px; margin-bottom: 5px; }
-    .timeline-item li::marker { color: var(--accent); }
-    .date {
+    .timeline-item li { padding-left: 3px; margin-bottom: 4px; }
+    .card-meta { margin: 8px 0 0; font-size: 13px; }
+    .card-meta a { margin-right: 14px; }
+
+    .education-list { border-top: 1px solid var(--border); }
+    .education-item {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      padding-block: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .education-date {
+      grid-column: 1 / span 2;
       margin: 2px 0 0;
       color: var(--muted);
       font: 400 12px/1.6 var(--mono);
-      text-align: right;
     }
-    .card-meta { margin: 10px 0 0; font-size: 13px; }
-    .card-meta a { line-height: 2; }
+    .education-copy { grid-column: 4 / -1; }
+    .education-copy h3 { margin-bottom: 4px; font: 500 22px/1.25 var(--serif); }
+    .education-copy p { margin-bottom: 6px; font-size: 14px; }
+    .education-copy p:last-child { margin-bottom: 0; }
 
-    .education-grid,
-    .skill-grid {
+    .skill-list {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .plain-card {
-      padding: 22px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--surface);
-    }
-    .plain-card .card-label {
-      margin-bottom: 10px;
-      color: var(--muted);
-      font: 400 11px/1.5 var(--mono);
-      letter-spacing: .05em;
-      text-transform: uppercase;
-    }
-    .plain-card h3 { margin-bottom: 6px; font: 500 22px/1.2 var(--serif); }
-    .plain-card p { margin-bottom: 8px; color: var(--text); font-size: 14px; }
-    .plain-card p:last-child { margin-bottom: 0; }
-    .skill-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .skill-grid .plain-card { padding: 20px; }
-    .skill-grid h3 { margin-bottom: 9px; font: 500 21px/1.2 var(--serif); }
-    .skill-grid p { margin: 0; color: var(--text); font-size: 14px; }
-
-    .about-copy { max-width: 780px; color: var(--text); font-size: 16px; }
-    .about-copy strong { color: var(--ink); }
-    .language-line {
-      padding-top: 16px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
       border-top: 1px solid var(--border);
+    }
+    .skill-group { padding-top: 18px; }
+    .skill-group h3 { margin-bottom: 8px; font: 500 20px/1.25 var(--serif); }
+    .skill-group p { margin: 0; font-size: 14px; }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .about-copy { grid-column: 4 / span 5; max-width: 530px; }
+    .about-copy p { margin-bottom: 16px; }
+    .language-line { padding-top: 14px; border-top: 1px solid var(--border); font-size: 14px; }
+    .language-line strong { color: var(--ink); }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+    .contact-layout h2 { grid-column: 1 / span 3; margin: 0; font: 400 30px/1.15 var(--serif); }
+    .contact-copy { grid-column: 5 / span 5; margin: 0; }
+    .contact-links {
+      grid-column: 11 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      min-width: 0;
       font-size: 14px;
     }
-
-    .contact-panel {
-      display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(260px, .7fr);
-      gap: 42px;
-      align-items: center;
-      padding: clamp(24px, 5vw, 48px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--surface);
-    }
-    .contact-panel .section-label { margin-bottom: 12px; }
-    .contact-panel h2 { margin-bottom: 12px; }
-    .contact-panel p { margin-bottom: 0; color: var(--text); }
-    .contact-links { display: grid; gap: 10px; }
-    .contact-email {
-      margin: 6px 0 0;
-      color: var(--text);
-      font-size: 13px;
-      text-align: center;
-      overflow-wrap: anywhere;
-    }
-    .contact-email a { display: inline-block; margin: 2px 0; }
+    .contact-links p { min-width: 0; max-width: 100%; margin: 0; overflow-wrap: anywhere; }
+    .contact-links a { overflow-wrap: anywhere; }
 
     footer { border-top: 1px solid var(--border); }
     .footer-inner {
       display: flex;
       flex-wrap: wrap;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 12px 24px;
-      padding-block: 22px 28px;
+      gap: 8px 24px;
+      padding-block: 18px 24px;
       color: var(--muted);
       font-size: 12px;
     }
     .footer-inner p { margin: 0; }
+    .footer-note { font-size: 11px; }
 
-    @media (prefers-reduced-motion: no-preference) {
-      .motion-ready .reveal-section {
-        opacity: 0;
-        transform: translateY(10px);
-        transition: opacity .25s ease, transform .25s ease;
-      }
-      .motion-ready .reveal-section.is-visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
     @media (max-width: 900px) {
       :root { --gutter: 28px; }
       .header-inner { gap: 14px; }
       .header-actions { gap: 12px; }
       .nav-links { gap: 14px; }
       .nav-links a { font-size: 13px; }
-      .header-download { padding-inline: 12px; }
-      .hero { grid-template-columns: minmax(0, 1.2fr) minmax(240px, .8fr); gap: 36px; }
-      .section-heading { grid-template-columns: minmax(0, .55fr) minmax(0, 1.5fr); gap: 28px; }
-      .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-copy-block { grid-column: 1 / span 7; }
+      .portrait-wrap { grid-column: 9 / -1; }
+      .project-feature { gap: 24px; }
+      .project-feature > img { grid-column: 1 / span 6; }
+      .project-feature-copy { grid-column: 7 / -1; }
+      .project-row { gap: 18px; }
+      .project-row:not(.has-image) .project-main { grid-column: 1 / span 7; }
+      .project-row:not(.has-image) .project-meta { grid-column: 9 / -1; }
+      .project-main { grid-column: span 6; }
+      .project-row .project-meta { grid-column: span 4; }
+      .contact-layout h2 { grid-column: 1 / span 3; }
+      .contact-copy { grid-column: 4 / span 5; }
+      .contact-links { grid-column: 9 / -1; }
     }
     @media (max-width: 760px) {
       :root { --gutter: 20px; }
-      html { scroll-padding-top: 78px; }
+      html { scroll-padding-top: 16px; }
       .header-inner { min-height: 68px; flex-wrap: wrap; gap: 0; }
       .header-actions { width: 100%; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
       .header-download { order: 1; }
@@ -490,83 +407,89 @@
         position: static;
         display: flex;
         width: 100%;
-        flex-direction: row;
         flex-wrap: wrap;
         gap: 4px 16px;
         padding: 8px 0 0;
-        border: 0;
-        background: transparent;
       }
       .nav-links a { padding: 5px 0; font-size: 15px; }
-      .nav-links li + li { border-top: 0; }
-      .js .header-inner { flex-wrap: nowrap; gap: 14px; }
+      .js .header-inner { flex-wrap: nowrap; gap: 12px; }
       .js .header-actions { width: auto; flex-wrap: nowrap; }
       .js .nav-wrap { position: relative; order: 0; flex: 0 0 auto; }
       .js .menu-toggle { display: inline-flex; }
       .wordmark { font-size: 22px; }
-      .menu-toggle { gap: 7px; padding-inline: 9px; }
       .js .nav-links {
         position: absolute;
-        top: calc(100% + 13px);
+        top: calc(100% + 10px);
         right: 0;
         display: none;
         width: min(290px, calc(100vw - 40px));
-        align-items: stretch;
         flex-direction: column;
         flex-wrap: nowrap;
         gap: 0;
-        padding: 8px 14px;
+        padding: 7px 12px;
         border: 1px solid var(--border);
-        border-radius: var(--radius);
         background: var(--bg);
       }
       .js .nav-links.is-open { display: flex; }
-      .header-download { min-height: 40px; padding: 8px 7px; font-size: 11px; white-space: nowrap; }
-      .js .nav-links a { display: block; padding: 11px 4px; font-size: 15px; }
+      .js .nav-links a { display: block; padding: 10px 2px; font-size: 15px; }
       .js .nav-links li + li { border-top: 1px solid var(--border); }
-      main { padding-bottom: 64px; }
+      .menu-toggle { padding-inline: 9px; }
+      .header-download { min-height: 40px; padding: 8px 7px; font-size: 11px; }
+      main { padding-bottom: 48px; }
       .hero {
         grid-template-columns: minmax(0, 1fr);
-        gap: 30px;
-        padding-block: 56px 44px;
+        gap: 28px;
+        padding-block: 52px 44px;
       }
+      .hero-copy-block,
+      .portrait-wrap { grid-column: 1; }
+      .portrait-wrap { width: min(100%, 380px); }
       .hero h1 { font-size: 44px; }
       .hero-pitch { font-size: 18px; }
-      .hero-copy { font-size: 16px; }
-      .portrait-wrap { width: min(100%, 380px); justify-self: center; }
-      section { padding-top: 64px; }
-      .section-heading { grid-template-columns: 1fr; gap: 2px; margin-bottom: 24px; }
-      .section-heading .section-label { margin: 0 0 7px; }
-      .glance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-      .glance-card { min-height: 116px; padding: 16px; }
-      .glance-number { font-size: 36px; }
-      .glance-label { font-size: 10px; }
-      .focus-strip { grid-template-columns: 1fr; margin-top: 24px; }
-      .focus-item,
-      .focus-item + .focus-item { padding: 14px 0; border-left: 0; }
-      .focus-item + .focus-item { border-top: 1px solid var(--border); }
-      .work-grid,
-      .education-grid,
-      .skill-grid { grid-template-columns: 1fr; }
-      .figure-placeholder { min-height: 145px; }
-      .timeline-item { grid-template-columns: 1fr; gap: 4px; padding: 20px 0; }
-      .date { grid-row: 1; text-align: left; }
-      .contact-panel { grid-template-columns: 1fr; gap: 24px; }
-      .footer-inner { flex-direction: column; }
+      main > section { padding-block: 44px 48px; }
+      .section-title { margin-bottom: 20px; font-size: 32px; }
+      .glance-line { gap: 0; }
+      .glance-line li { padding: 5px 12px; }
+      .glance-line li:first-child { padding-left: 0; }
+      .project-feature { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-bottom: 26px; }
+      .project-feature > img,
+      .project-feature-copy { grid-column: 1; }
+      .project-feature img { max-height: 280px; object-fit: cover; object-position: top; }
+      .project-row,
+      .project-row:not(.has-image) { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-block: 18px; }
+      .project-thumb,
+      .project-main,
+      .project-row:not(.has-image) .project-main,
+      .project-row .project-meta,
+      .project-row:not(.has-image) .project-meta { grid-column: 1; }
+      .project-thumb { max-width: 190px; }
+      .project-thumb img { height: 100px; }
+      .timeline-item,
+      .education-item { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-block: 18px; }
+      .date,
+      .timeline-copy,
+      .education-date,
+      .education-copy { grid-column: 1; }
+      .date,
+      .education-date { grid-row: 1; }
+      .skill-list { grid-template-columns: 1fr; gap: 4px; }
+      .skill-group { padding-block: 15px; border-bottom: 1px solid var(--border); }
+      .about-copy { grid-column: 1 / -1; }
+      .contact-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      .contact-layout h2,
+      .contact-copy,
+      .contact-links { grid-column: 1; }
+      .contact-links { flex-direction: row; flex-wrap: wrap; gap: 8px 16px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
     }
     @media (max-width: 380px) {
-      .js .header-inner { flex-wrap: wrap; gap: 8px; padding-block: 9px; }
+      .js .header-inner { flex-wrap: wrap; gap: 8px; padding-block: 8px; }
       .js .header-actions { width: 100%; justify-content: space-between; }
       .js .nav-links { right: auto; left: 0; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-      }
+      .glance-line { display: grid; grid-template-columns: 1fr; }
+      .glance-line li,
+      .glance-line li:first-child { padding-inline: 0; }
+      .glance-line li + li { border-left: 0; }
     }
   </style>
 </head>
@@ -577,10 +500,7 @@
       <a class="wordmark" href="#home">Nino Tsikhistavi</a>
       <div class="header-actions">
         <div class="nav-wrap">
-          <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu">
-            <span class="menu-icon" aria-hidden="true"></span>
-            <span>Menu</span>
-          </button>
+          <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu">Menu</button>
           <nav aria-label="Main navigation">
             <ul class="nav-links" id="primary-navigation">
               <li><a href="#about">About</a></li>
@@ -591,14 +511,14 @@
             </ul>
           </nav>
         </div>
-        <a class="button header-download" href="assets/Nino_Tsikhistavi_CV_2026.pdf" download aria-label="Download Nino Tsikhistavi's CV as a PDF">Download CV</a>
+        <a class="cv-link header-download" href="assets/Nino_Tsikhistavi_CV_2026.pdf" download aria-label="Download Nino Tsikhistavi's CV as a PDF">Download CV</a>
       </div>
     </div>
   </header>
 
   <main id="main" class="container">
     <header class="hero" id="home">
-      <div>
+      <div class="hero-copy-block">
         <p class="eyebrow">People analytics · London</p>
         <h1>Nino Tsikhistavi</h1>
         <p class="hero-pitch">Psychology graduate studying people analytics at UCL. I use research methods and data to help organisations understand their people.</p>
@@ -610,8 +530,8 @@
           and work design.
         </p>
         <div class="hero-actions">
-          <a class="button" href="#work">View my work</a>
-          <a class="button outline" href="assets/Nino_Tsikhistavi_CV_2026.pdf" download aria-label="Download Nino Tsikhistavi's CV as a PDF">Download CV</a>
+          <a class="work-link" href="#work">View my work</a>
+          <a class="cv-link outline" href="assets/Nino_Tsikhistavi_CV_2026.pdf" download aria-label="Download Nino Tsikhistavi's CV as a PDF">Download CV</a>
         </div>
       </div>
       <figure class="portrait-wrap">
@@ -620,78 +540,63 @@
     </header>
 
     <section id="glance" aria-labelledby="glance-title">
-      <div class="section-heading">
-        <p class="section-label">At a glance</p>
-        <div><h2 id="glance-title">A few things about my work and background.</h2></div>
-      </div>
-      <div class="glance-grid">
-        <article class="glance-card"><span class="glance-number">5</span><span class="glance-label">Selected projects</span></article>
-        <article class="glance-card"><span class="glance-number">2</span><span class="glance-label">Research labs</span></article>
-        <article class="glance-card"><span class="glance-number">5</span><span class="glance-label">Languages</span></article>
-        <article class="glance-card"><span class="glance-number">3</span><span class="glance-label">Countries lived and studied in</span></article>
-      </div>
-      <div class="focus-strip" role="group" aria-label="Professional focus">
-        <div class="focus-item"><strong>Research &amp; insight</strong><span>Survey design, analysis and clear reporting</span></div>
-        <div class="focus-item"><strong>People &amp; organisations</strong><span>Employee experience, HR and work design</span></div>
-        <div class="focus-item"><strong>Collaboration</strong><span>Cross-cultural work, teaching and leadership</span></div>
-      </div>
+      <h2 class="section-title glance-title" id="glance-title">At a glance</h2>
+      <ul class="glance-line">
+        <li><strong>5</strong> selected projects</li>
+        <li><strong>2</strong> research labs</li>
+        <li><strong>5</strong> languages: Georgian, English, French, Russian, Spanish</li>
+        <li><strong>3</strong> countries: Georgia, US, UK</li>
+      </ul>
+      <p class="focus-line"><strong>Research &amp; insight:</strong> Survey design, analysis and clear reporting · <strong>People &amp; organisations:</strong> Employee experience, HR and work design · <strong>Collaboration:</strong> Cross-cultural work, teaching and leadership</p>
     </section>
 
     <section id="work" aria-labelledby="work-title">
-      <div class="section-heading">
-        <p class="section-label">Selected work</p>
-        <div>
-          <h2 id="work-title">A mix of people, research and business questions.</h2>
-          <p class="section-intro">A few examples of how I bring structure to complex questions, work with evidence and communicate ideas.</p>
-        </div>
-      </div>
-      <div class="work-grid">
-        <article class="work-card">
-          <div class="figure-placeholder" role="img" aria-label="Figure 1 chart thumbnail placeholder; no image supplied">Chart image placeholder</div>
-          <p class="project-label">People analytics · UCL course case</p>
-          <h3>Why do employees resign early?</h3>
+      <h2 class="section-title" id="work-title">Selected work</h2>
+      <p class="section-intro">A few examples of how I bring structure to complex questions, work with evidence and communicate ideas.</p>
+
+      <article class="project-feature">
+        <img src="assets/early-resignation-chart.jpg" alt="Early resignation rates by recruitment source in a course case dataset, with eligible-hire counts" width="820" height="424" loading="lazy" decoding="async">
+        <div class="project-feature-copy">
+          <p class="project-type">People analytics · UCL course case</p>
+          <h3><a href="people-analytics-case.html">Why do employees resign early?</a></h3>
           <p>Explored patterns in a course case dataset, comparing early resignation rates by recruitment source, overtime and commute. The interactive summary uses group-level results only.</p>
-          <p class="figure-caption">Figure 1. Early resignation rates by recruitment source, overtime and commute.</p>
-          <ul class="project-tags" aria-label="Project tags"><li>People analytics</li><li>Course case dataset</li></ul>
-          <a class="project-link" href="people-analytics-case.html">Explore the interactive case study <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="work-card">
-          <div class="figure-placeholder" role="img" aria-label="Figure 2 chart thumbnail placeholder; no image supplied">Chart image placeholder</div>
-          <p class="project-label">Organisation design · UCL × Metivo</p>
-          <h3>A future-ready HR operating model</h3>
-          <p>Co-designed and presented a 2028 HR operating model, balancing cost targets, AI adoption and employee experience as part of a UCL hackathon team.</p>
-          <p class="card-meta">Group project · October 2026</p>
-          <p class="figure-caption">Figure 2. A 2028 HR operating model balancing cost targets, AI adoption and employee experience.</p>
-          <ul class="project-tags" aria-label="Project tags"><li>Organisation design</li><li>Team project</li></ul>
-        </article>
-        <article class="work-card">
-          <div class="figure-placeholder" role="img" aria-label="Figure 3 chart thumbnail placeholder; no image supplied">Chart image placeholder</div>
-          <p class="project-label">Research · Trinity College</p>
-          <h3>Understanding student engagement with AI</h3>
-          <p>Co-designed and distributed an undergraduate survey, contributed to SPSS analysis and interpretation, and helped turn findings into a written discussion and recommendations.</p>
-          <p class="card-meta">Social Psychology Lab · September–December 2024</p>
-          <p class="figure-caption">Figure 3. Survey research on student engagement with AI.</p>
-          <ul class="project-tags" aria-label="Project tags"><li>Survey design</li><li>SPSS</li></ul>
-        </article>
-        <article class="work-card">
-          <div class="figure-placeholder" role="img" aria-label="Figure 4 chart thumbnail placeholder; no image supplied">Chart image placeholder</div>
-          <p class="project-label">Measurement &amp; wellbeing</p>
-          <h3>From psychological theory to survey measures</h3>
-          <p>Developed and tested survey items for a student impostor-syndrome scale, and contributed to research on social media use and wellbeing.</p>
-          <p class="card-meta">Research design · Data collection · Analysis</p>
-          <p class="figure-caption">Figure 4. Survey measurement and research on social media use and wellbeing.</p>
-          <ul class="project-tags" aria-label="Project tags"><li>Research design</li><li>Measurement</li></ul>
-        </article>
-        <article class="work-card">
-          <div class="figure-placeholder" role="img" aria-label="Figure 5 chart thumbnail placeholder; no image supplied">Chart image placeholder</div>
-          <p class="project-label">Data visualisation · Course exercise</p>
-          <h3>Exploring the Big Mac index</h3>
-          <p>An interactive course exercise exploring how raw and GDP-adjusted Big Mac price comparisons vary across countries. The chart recreates a course target and is not an Economist publication.</p>
-          <p class="figure-caption">Figure 5. Raw and GDP-adjusted Big Mac price comparisons across countries.</p>
-          <ul class="project-tags" aria-label="Project tags"><li>Plotly</li><li>Interactive data visualisation</li></ul>
-          <a class="project-link" href="big-mac-study.html">Open the interactive chart <span aria-hidden="true">↗</span></a>
-        </article>
-      </div>
+          <p class="project-meta">People analytics course case · group-level results</p>
+        </div>
+      </article>
+
+      <ol class="project-list">
+        <li class="project-row">
+          <div class="project-main">
+            <h3>A future-ready HR operating model</h3>
+            <p class="project-summary">Co-designed and presented a 2028 HR operating model, balancing cost targets, AI adoption and employee experience as part of a UCL hackathon team.</p>
+          </div>
+          <p class="project-meta">UCL × Metivo · Group project · October 2026</p>
+        </li>
+        <li class="project-row">
+          <div class="project-main">
+            <h3>Understanding student engagement with AI</h3>
+            <p class="project-summary">Co-designed and distributed an undergraduate survey, contributed to SPSS analysis and interpretation, and helped turn findings into a written discussion and recommendations.</p>
+          </div>
+          <p class="project-meta">Social Psychology Lab · SPSS · September–December 2024</p>
+        </li>
+        <li class="project-row">
+          <div class="project-main">
+            <h3>From psychological theory to survey measures</h3>
+            <p class="project-summary">Developed and tested survey items for a student impostor-syndrome scale, and contributed to research on social media use and wellbeing.</p>
+          </div>
+          <p class="project-meta">Research design · Data collection · Analysis</p>
+        </li>
+        <li class="project-row has-image">
+          <div class="project-thumb">
+            <img src="assets/big-mac-index-chart.jpg" alt="Big Mac valuation by country compared with the US dollar, July 2026" width="660" height="746" loading="lazy" decoding="async">
+          </div>
+          <div class="project-main">
+            <h3><a href="big-mac-study.html">Exploring the Big Mac index</a></h3>
+            <p class="project-summary">An interactive course exercise exploring how raw and GDP-adjusted Big Mac price comparisons vary across countries. The chart recreates a course target and is not an Economist publication.</p>
+          </div>
+          <p class="project-meta">Plotly · Data visualisation · Course exercise</p>
+        </li>
+      </ol>
       <p class="attribution">
         Chart data: <a href="https://github.com/TheEconomist/big-mac-data" target="_blank" rel="noopener noreferrer">The Economist Big Mac index</a>
         (<a href="https://github.com/TheEconomist/big-mac-data/blob/master/LICENCE" target="_blank" rel="noopener noreferrer">MIT licence</a>).
@@ -700,16 +605,12 @@
     </section>
 
     <section id="experience" aria-labelledby="experience-title">
-      <div class="section-heading">
-        <p class="section-label">Experience</p>
-        <div>
-          <h2 id="experience-title">Working with people, evidence and moving parts.</h2>
-          <p class="section-intro">Professional, research, teaching and leadership experience across investment, higher education and student communities.</p>
-        </div>
-      </div>
+      <h2 class="section-title" id="experience-title">Experience</h2>
+      <p class="section-intro">Professional, research, teaching and leadership experience across investment, higher education and student communities.</p>
       <div class="timeline">
         <article class="timeline-item">
-          <div>
+          <p class="date">June 2025 – August 2026</p>
+          <div class="timeline-copy">
             <h3>Assistant to the Founder</h3>
             <p class="org">Park Capital Management LLC · Tbilisi, Georgia</p>
             <ul>
@@ -717,10 +618,10 @@
               <li>Helped prepare a contract and supported email negotiations with the Australian team; worked closely with the founder on portfolio and business decisions.</li>
             </ul>
           </div>
-          <p class="date">June 2025 – August 2026</p>
         </article>
         <article class="timeline-item">
-          <div>
+          <p class="date">September – December 2024</p>
+          <div class="timeline-copy">
             <h3>Researcher</h3>
             <p class="org">Social Psychology Lab · Trinity College</p>
             <ul>
@@ -728,10 +629,10 @@
               <li>Worked across literature review, item development, data collection, analysis and research writing.</li>
             </ul>
           </div>
-          <p class="date">September – December 2024</p>
         </article>
         <article class="timeline-item">
-          <div>
+          <p class="date">January – May 2025</p>
+          <div class="timeline-copy">
             <h3>Research Assistant</h3>
             <p class="org">ReMIND Lab · Trinity College</p>
             <ul>
@@ -739,10 +640,10 @@
               <li>Contributed to discussions on experimental design and data quality in weekly lab meetings.</li>
             </ul>
           </div>
-          <p class="date">January – May 2025</p>
         </article>
         <article class="timeline-item">
-          <div>
+          <p class="date">January – May 2025</p>
+          <div class="timeline-copy">
             <h3>Teaching Assistant, Intermediate French</h3>
             <p class="org">Trinity College · Hartford, Connecticut</p>
             <ul>
@@ -750,59 +651,56 @@
               <li>Tracked coursework and flagged recurring student difficulties to the instructor.</li>
             </ul>
           </div>
-          <p class="date">January – May 2025</p>
         </article>
         <article class="timeline-item">
-          <div>
+          <p class="date">2021 – 2025</p>
+          <div class="timeline-copy">
             <h3>Co-President (2024–2025); Social Chair (2021–2023)</h3>
             <p class="org">International House · Trinity College</p>
             <ul>
               <li>Organised 14 cultural events in two months, coordinating logistics and collaboration with other student groups.</li>
               <li>Built onboarding and handover materials to support continuity between student leadership teams.</li>
             </ul>
-            <p class="card-meta"><a href="https://trinitytripod.com/arts/senior-spotlight-international-house-presidents-francesco-castagna-and-nini-tsikhistavi/" target="_blank" rel="noopener noreferrer">Read the Trinity Tripod profile <span aria-hidden="true">↗</span></a><br><a href="https://trinitytripod.com/arts/i-houses-13th-international-show/" target="_blank" rel="noopener noreferrer">Read about the International Show <span aria-hidden="true">↗</span></a></p>
+            <p class="card-meta"><a href="https://trinitytripod.com/arts/senior-spotlight-international-house-presidents-francesco-castagna-and-nini-tsikhistavi/" target="_blank" rel="noopener noreferrer">Trinity Tripod profile</a><a href="https://trinitytripod.com/arts/i-houses-13th-international-show/" target="_blank" rel="noopener noreferrer">International Show</a></p>
           </div>
-          <p class="date">2021 – 2025</p>
         </article>
       </div>
     </section>
 
     <section id="education" aria-labelledby="education-title">
-      <div class="section-heading">
-        <p class="section-label">Education</p>
-        <div><h2 id="education-title">A foundation in psychology, growing into people analytics.</h2></div>
-      </div>
-      <div class="education-grid">
-        <article class="plain-card">
-          <p class="card-label">September 2026 – September 2027</p>
-          <h3>MSc People Analytics and Human-Centric Management</h3>
-          <p>University College London (UCL) · London</p>
-          <p>Relevant study: people analytics, data visualisation with Python, strategic HRM and sustainable work design.</p>
+      <h2 class="section-title" id="education-title">Education</h2>
+      <div class="education-list">
+        <article class="education-item">
+          <p class="education-date">September 2026 – September 2027</p>
+          <div class="education-copy">
+            <h3>MSc People Analytics and Human-Centric Management</h3>
+            <p>University College London (UCL) · London</p>
+            <p>Relevant study: people analytics, data visualisation with Python, strategic HRM and sustainable work design.</p>
+          </div>
         </article>
-        <article class="plain-card">
-          <p class="card-label">September 2021 – May 2025</p>
-          <h3>BSc Psychology</h3>
-          <p>Trinity College · Hartford, Connecticut</p>
-          <p>Faculty Honours in four semesters. Semester abroad at the University of Edinburgh in 2022.</p>
+        <article class="education-item">
+          <p class="education-date">September 2021 – May 2025</p>
+          <div class="education-copy">
+            <h3>BSc Psychology</h3>
+            <p>Trinity College · Hartford, Connecticut</p>
+            <p>Faculty Honours in four semesters. Semester abroad at the University of Edinburgh in 2022.</p>
+          </div>
         </article>
       </div>
     </section>
 
     <section id="skills" aria-labelledby="skills-title">
-      <div class="section-heading">
-        <p class="section-label">Skills</p>
-        <div><h2 id="skills-title">Tools and strengths.</h2></div>
-      </div>
-      <div class="skill-grid">
-        <article class="plain-card">
+      <h2 class="section-title" id="skills-title">Skills</h2>
+      <div class="skill-list">
+        <article class="skill-group">
           <h3>Research &amp; analysis</h3>
           <p>Survey design, psychometric measurement, SPSS, statistical interpretation, literature review and research writing.</p>
         </article>
-        <article class="plain-card">
+        <article class="skill-group">
           <h3>Data &amp; communication</h3>
           <p>Excel, PowerPoint, data visualisation and turning findings into clear recommendations.</p>
         </article>
-        <article class="plain-card">
+        <article class="skill-group">
           <h3>People &amp; delivery</h3>
           <p>Stakeholder communication, cross-cultural collaboration, facilitation, onboarding and event coordination.</p>
         </article>
@@ -810,30 +708,24 @@
     </section>
 
     <section id="about" aria-labelledby="about-title">
-      <div class="section-heading">
-        <p class="section-label">About</p>
-        <div>
-          <h2 id="about-title">Curious about how people and systems work.</h2>
-          <div class="about-copy">
-            <p>I bring together a psychology background and a growing toolkit in people analytics. I enjoy making sense of evidence, asking better questions and helping teams make thoughtful decisions.</p>
-            <p class="language-line"><strong>Languages:</strong> Georgian (native); English, French and Russian (fluent); Spanish (conversational).</p>
-          </div>
+      <h2 class="section-title" id="about-title">About</h2>
+      <div class="about-layout">
+        <div class="about-copy">
+          <p>I bring together a psychology background and a growing toolkit in people analytics. I enjoy making sense of evidence, asking better questions and helping teams make thoughtful decisions.</p>
+          <p class="language-line"><strong>Languages:</strong> Georgian (native); English, French and Russian (fluent); Spanish (conversational).</p>
         </div>
       </div>
     </section>
 
     <section id="contact" aria-labelledby="contact-title">
-      <div class="contact-panel">
-        <div>
-          <p class="section-label">Contact</p>
-          <h2 id="contact-title">Let’s talk about people, data and better work.</h2>
-          <p>I’m glad to connect with recruiters and teams working across people analytics, research, business analysis and work design. You can reach me on LinkedIn or by email; for a direct message, use the Message option on my LinkedIn profile if it’s available to you.</p>
-        </div>
+      <div class="contact-layout">
+        <h2 id="contact-title">Contact</h2>
+        <p class="contact-copy">I’m glad to connect with recruiters and teams working across people analytics, research, business analysis and work design. You can reach me on LinkedIn or by email; for a direct message, use the Message option on my LinkedIn profile if it’s available to you.</p>
         <div class="contact-links">
-          <a class="button" href="https://www.linkedin.com/in/nino-tsikhistavi" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
-          <a class="button outline" href="assets/Nino_Tsikhistavi_CV_2026.pdf" download aria-label="Download Nino Tsikhistavi's CV as a PDF">Download CV</a>
-          <a class="button outline" href="mailto:ninotsikhistavi13@gmail.com?subject=Recruiter%20enquiry">Email Nino</a>
-          <p class="contact-email"><a href="mailto:ninotsikhistavi13@gmail.com">ninotsikhistavi13@gmail.com</a><br><a href="mailto:nino.tsikhistavi.26@ucl.ac.uk">nino.tsikhistavi.26@ucl.ac.uk</a></p>
+          <a href="https://www.linkedin.com/in/nino-tsikhistavi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:ninotsikhistavi13@gmail.com?subject=Recruiter%20enquiry">Email</a>
+          <p><a href="mailto:ninotsikhistavi13@gmail.com">ninotsikhistavi13@gmail.com</a></p>
+          <p><a href="mailto:nino.tsikhistavi.26@ucl.ac.uk">nino.tsikhistavi.26@ucl.ac.uk</a></p>
         </div>
       </div>
     </section>
@@ -841,8 +733,9 @@
 
   <footer>
     <div class="footer-inner container">
-      <p>© 2026 Nino Tsikhistavi</p>
-      <p>Built with the help of generative AI; content and decisions are my own.</p>
+      <p>Nino Tsikhistavi · London · Last updated December 2026</p>
+      <p>Set in Newsreader and IBM Plex</p>
+      <p class="footer-note">Built with the help of generative AI; content and decisions are my own.</p>
     </div>
   </footer>
   <script>
@@ -871,22 +764,6 @@
         }
       });
       mobileNavigation.addEventListener("change", () => setMenuOpen(false));
-    }
-
-    const sections = document.querySelectorAll("main > section");
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!prefersReducedMotion && "IntersectionObserver" in window && sections.length) {
-      sections.forEach((section) => section.classList.add("reveal-section"));
-      document.documentElement.classList.add("motion-ready");
-      const observer = new IntersectionObserver((entries, activeObserver) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            activeObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1, rootMargin: "0px 0px -24px 0px" });
-      sections.forEach((section) => observer.observe(section));
     }
   </script>
 </body>
