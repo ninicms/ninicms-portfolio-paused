@@ -1,10 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="default">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
+  <script>
+    if (new URLSearchParams(window.location.search).get("view") === "paper") {
+      document.documentElement.dataset.theme = "paper";
+    }
+  </script>
   <title>Nino Tsikhistavi | People Analytics</title>
   <meta name="description" content="Nino Tsikhistavi is an MSc People Analytics and Human-Centric Management student at UCL, with experience in research, data analysis and people-focused work.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -491,6 +496,177 @@
       .glance-line li:first-child { padding-inline: 0; }
       .glance-line li + li { border-left: 0; }
     }
+
+    .theme-label-paper,
+    .paper-byline,
+    .paper-caption { display: none; }
+    .theme-return { display: none; }
+    .theme-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 20px;
+    }
+
+    html[data-theme="paper"] {
+      --bg: #fcfbf8;
+      --ink: #17202d;
+      --text: #30343a;
+      --muted: #555b63;
+      --accent: #263d58;
+      --border: #d8d5ce;
+      --focus: #14213d;
+      --content: 720px;
+      --gutter: 32px;
+      --radius: 0px;
+    }
+    html[data-theme="paper"] body { font-family: var(--serif); font-size: 17px; line-height: 1.68; }
+    html[data-theme="paper"] .container { width: min(100% - 2 * var(--gutter), 720px); }
+    html[data-theme="paper"] .site-header { border-bottom-color: var(--border); }
+    html[data-theme="paper"] .header-inner { min-height: 68px; }
+    html[data-theme="paper"] .wordmark { font-size: 22px; }
+    html[data-theme="paper"] .nav-links { gap: 14px; }
+    html[data-theme="paper"] .nav-links a { font-family: var(--sans); font-size: 12px; }
+    html[data-theme="paper"] .cv-link { font-family: var(--sans); font-size: 12px; }
+    html[data-theme="paper"] main { padding-bottom: 48px; }
+    html[data-theme="paper"] .hero {
+      grid-template-columns: minmax(0, 1fr) 180px;
+      gap: 28px;
+      align-items: start;
+      padding-block: 58px 48px;
+    }
+    html[data-theme="paper"] .hero-copy-block { grid-column: 1; }
+    html[data-theme="paper"] .portrait-wrap { grid-column: 2; }
+    html[data-theme="paper"] .eyebrow { font-size: 11px; }
+    html[data-theme="paper"] .hero h1 { margin-bottom: 4px; font-size: 52px; }
+    html[data-theme="paper"] .paper-byline {
+      display: block;
+      margin-bottom: 24px;
+      color: var(--muted);
+      font: 400 13px/1.5 var(--sans);
+    }
+    html[data-theme="paper"] .hero-pitch { font-size: 18px; }
+    html[data-theme="paper"] .hero-welcome { font-size: 17px; }
+    html[data-theme="paper"] .hero-copy { font-size: 16px; }
+    html[data-theme="paper"] main > section { padding-block: 38px 44px; }
+    html[data-theme="paper"] .section-title { margin-bottom: 22px; font-size: 30px; }
+    html[data-theme="paper"] .theme-label-default { display: none; }
+    html[data-theme="paper"] .theme-label-paper { display: inline; }
+    html[data-theme="paper"] .glance-title { font: italic 15px/1.5 var(--serif); }
+    html[data-theme="paper"] .glance-line {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      border-top: 1px solid var(--border);
+    }
+    html[data-theme="paper"] .glance-line li,
+    html[data-theme="paper"] .glance-line li:first-child {
+      padding: 8px 10px 8px 0;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      font: 15px/1.5 var(--serif);
+    }
+    html[data-theme="paper"] .glance-line li:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--border); }
+    html[data-theme="paper"] .focus-line { font-size: 15px; }
+    html[data-theme="paper"] .project-feature {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-bottom: 26px;
+    }
+    html[data-theme="paper"] .project-feature > img { width: 100%; }
+    html[data-theme="paper"] .project-feature h3,
+    html[data-theme="paper"] .project-row h3 { font-size: 23px; }
+    html[data-theme="paper"] .project-feature-copy > p:not(.project-type):not(.project-meta):not(.paper-caption) {
+      max-width: none;
+      font-size: 16px;
+    }
+    html[data-theme="paper"] .project-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-block: 20px; }
+    html[data-theme="paper"] .project-thumb,
+    html[data-theme="paper"] .project-main,
+    html[data-theme="paper"] .project-row .project-meta { grid-column: 1; }
+    html[data-theme="paper"] .project-thumb { max-width: 240px; }
+    html[data-theme="paper"] .project-row .project-summary { font-size: 16px; }
+    html[data-theme="paper"] .project-type,
+    html[data-theme="paper"] .project-meta,
+    html[data-theme="paper"] .date,
+    html[data-theme="paper"] .education-date {
+      font-family: var(--sans);
+      font-size: 12px;
+    }
+    html[data-theme="paper"] .paper-caption {
+      display: block;
+      margin: 8px 0 0;
+      color: var(--muted);
+      font: italic 14px/1.5 var(--serif);
+    }
+    html[data-theme="paper"] .timeline-item,
+    html[data-theme="paper"] .education-item { grid-template-columns: 145px minmax(0, 1fr); gap: 22px; }
+    html[data-theme="paper"] .date,
+    html[data-theme="paper"] .education-date { grid-column: 1; }
+    html[data-theme="paper"] .timeline-copy,
+    html[data-theme="paper"] .education-copy { grid-column: 2; }
+    html[data-theme="paper"] .timeline-item h3,
+    html[data-theme="paper"] .education-copy h3,
+    html[data-theme="paper"] .skill-group h3 { font-family: var(--serif); font-weight: 500; }
+    html[data-theme="paper"] .timeline-item ul,
+    html[data-theme="paper"] .education-copy p,
+    html[data-theme="paper"] .skill-group p,
+    html[data-theme="paper"] .about-copy,
+    html[data-theme="paper"] .contact-layout { font-size: 16px; }
+    html[data-theme="paper"] .skill-list { grid-template-columns: 1fr; gap: 0; }
+    html[data-theme="paper"] .skill-group { padding-block: 16px; border-bottom: 1px solid var(--border); }
+    html[data-theme="paper"] .about-copy { grid-column: 1 / -1; max-width: 620px; }
+    html[data-theme="paper"] .contact-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    html[data-theme="paper"] .contact-layout h2,
+    html[data-theme="paper"] .contact-copy,
+    html[data-theme="paper"] .contact-links { grid-column: 1; }
+    html[data-theme="paper"] .contact-links { flex-direction: row; flex-wrap: wrap; gap: 8px 18px; }
+    html[data-theme="paper"] .footer-inner { flex-direction: column; align-items: flex-start; font-family: var(--sans); }
+    html[data-theme="paper"] .theme-return {
+      position: fixed;
+      z-index: 20;
+      right: 20px;
+      bottom: 20px;
+      display: inline-flex;
+      min-height: 40px;
+      align-items: center;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font: 500 13px/1.3 var(--sans);
+      text-decoration: none;
+    }
+    html.theme-transition body { animation: theme-fade .4s ease both; }
+    @keyframes theme-fade {
+      from { opacity: .76; }
+      to { opacity: 1; }
+    }
+    @media (max-width: 760px) {
+      html[data-theme="paper"] { --gutter: 20px; }
+      html[data-theme="paper"] .hero { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 42px 38px; }
+      html[data-theme="paper"] .hero-copy-block,
+      html[data-theme="paper"] .portrait-wrap { grid-column: 1; }
+      html[data-theme="paper"] .portrait-wrap { width: min(100%, 300px); }
+      html[data-theme="paper"] .portrait { max-height: 330px; object-fit: cover; object-position: center 35%; }
+      html[data-theme="paper"] .hero h1 { font-size: 44px; }
+      html[data-theme="paper"] main > section { padding-block: 34px 38px; }
+      html[data-theme="paper"] .timeline-item,
+      html[data-theme="paper"] .education-item { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+      html[data-theme="paper"] .date,
+      html[data-theme="paper"] .timeline-copy,
+      html[data-theme="paper"] .education-date,
+      html[data-theme="paper"] .education-copy { grid-column: 1; }
+      html[data-theme="paper"] .date,
+      html[data-theme="paper"] .education-date { grid-row: 1; }
+      html[data-theme="paper"] .theme-return { right: 12px; bottom: 12px; }
+    }
+    @media (max-width: 420px) {
+      html[data-theme="paper"] .glance-line { grid-template-columns: 1fr; }
+      html[data-theme="paper"] .glance-line li:nth-child(even) { padding-left: 0; border-left: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html.theme-transition body { animation: none; }
+    }
   </style>
 </head>
 <body>
@@ -503,11 +679,11 @@
           <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu">Menu</button>
           <nav aria-label="Main navigation">
             <ul class="nav-links" id="primary-navigation">
-              <li><a href="#about">About</a></li>
-              <li><a href="#work">Selected work</a></li>
-              <li><a href="#experience">Experience</a></li>
-              <li><a href="#skills">Skills</a></li>
-              <li><a href="#contact">Contact</a></li>
+              <li><a href="#about"><span class="theme-label-default">About</span><span class="theme-label-paper">Abstract</span></a></li>
+              <li><a href="#work"><span class="theme-label-default">Selected work</span><span class="theme-label-paper">Results</span></a></li>
+              <li><a href="#experience"><span class="theme-label-default">Experience</span><span class="theme-label-paper">Prior work</span></a></li>
+              <li><a href="#skills"><span class="theme-label-default">Skills</span><span class="theme-label-paper">Methods</span></a></li>
+              <li><a href="#contact"><span class="theme-label-default">Contact</span><span class="theme-label-paper">Correspondence</span></a></li>
             </ul>
           </nav>
         </div>
@@ -521,6 +697,7 @@
       <div class="hero-copy-block">
         <p class="eyebrow">People analytics · London</p>
         <h1>Nino Tsikhistavi</h1>
+        <p class="paper-byline">Nino Tsikhistavi · UCL School of Management · 2026</p>
         <p class="hero-pitch">Psychology graduate studying people analytics at UCL. I use research methods and data to help organisations understand their people.</p>
         <p class="hero-welcome">Hi! I turn insight about people into clearer decisions at work.</p>
         <p class="hero-copy">
@@ -540,7 +717,7 @@
     </header>
 
     <section id="glance" aria-labelledby="glance-title">
-      <h2 class="section-title glance-title" id="glance-title">At a glance</h2>
+      <h2 class="section-title glance-title" id="glance-title"><span class="theme-label-default">At a glance</span><span class="theme-label-paper">Table 1. At a glance</span></h2>
       <ul class="glance-line">
         <li><strong>5</strong> selected projects</li>
         <li><strong>2</strong> research labs</li>
@@ -550,8 +727,18 @@
       <p class="focus-line"><strong>Research &amp; insight:</strong> Survey design, analysis and clear reporting · <strong>People &amp; organisations:</strong> Employee experience, HR and work design · <strong>Collaboration:</strong> Cross-cultural work, teaching and leadership</p>
     </section>
 
+    <section id="about" aria-labelledby="about-title">
+      <h2 class="section-title" id="about-title"><span class="theme-label-default">About</span><span class="theme-label-paper">1. Abstract</span></h2>
+      <div class="about-layout">
+        <div class="about-copy">
+          <p>I bring together a psychology background and a growing toolkit in people analytics. I enjoy making sense of evidence, asking better questions and helping teams make thoughtful decisions.</p>
+          <p class="language-line"><strong>Languages:</strong> Georgian (native); English, French and Russian (fluent); Spanish (conversational).</p>
+        </div>
+      </div>
+    </section>
+
     <section id="work" aria-labelledby="work-title">
-      <h2 class="section-title" id="work-title">Selected work</h2>
+      <h2 class="section-title" id="work-title"><span class="theme-label-default">Selected work</span><span class="theme-label-paper">2. Results</span></h2>
       <p class="section-intro">A few examples of how I bring structure to complex questions, work with evidence and communicate ideas.</p>
 
       <article class="project-feature">
@@ -561,6 +748,7 @@
           <h3><a href="people-analytics-case.html">Why do employees resign early?</a></h3>
           <p>Explored patterns in a course case dataset, comparing early resignation rates by recruitment source, overtime and commute. The interactive summary uses group-level results only.</p>
           <p class="project-meta">People analytics course case · group-level results</p>
+          <p class="paper-caption">Figure 1. Why do employees resign early?</p>
         </div>
       </article>
 
@@ -569,6 +757,7 @@
           <div class="project-main">
             <h3>A future-ready HR operating model</h3>
             <p class="project-summary">Co-designed and presented a 2028 HR operating model, balancing cost targets, AI adoption and employee experience as part of a UCL hackathon team.</p>
+            <p class="paper-caption">Figure 2. A future-ready HR operating model.</p>
           </div>
           <p class="project-meta">UCL × Metivo · Group project · October 2026</p>
         </li>
@@ -576,6 +765,7 @@
           <div class="project-main">
             <h3>Understanding student engagement with AI</h3>
             <p class="project-summary">Co-designed and distributed an undergraduate survey, contributed to SPSS analysis and interpretation, and helped turn findings into a written discussion and recommendations.</p>
+            <p class="paper-caption">Figure 3. Understanding student engagement with AI.</p>
           </div>
           <p class="project-meta">Social Psychology Lab · SPSS · September–December 2024</p>
         </li>
@@ -583,6 +773,7 @@
           <div class="project-main">
             <h3>From psychological theory to survey measures</h3>
             <p class="project-summary">Developed and tested survey items for a student impostor-syndrome scale, and contributed to research on social media use and wellbeing.</p>
+            <p class="paper-caption">Figure 4. From psychological theory to survey measures.</p>
           </div>
           <p class="project-meta">Research design · Data collection · Analysis</p>
         </li>
@@ -593,6 +784,7 @@
           <div class="project-main">
             <h3><a href="big-mac-study.html">Exploring the Big Mac index</a></h3>
             <p class="project-summary">An interactive course exercise exploring how raw and GDP-adjusted Big Mac price comparisons vary across countries. The chart recreates a course target and is not an Economist publication.</p>
+            <p class="paper-caption">Figure 5. Exploring the Big Mac index.</p>
           </div>
           <p class="project-meta">Plotly · Data visualisation · Course exercise</p>
         </li>
@@ -605,7 +797,7 @@
     </section>
 
     <section id="experience" aria-labelledby="experience-title">
-      <h2 class="section-title" id="experience-title">Experience</h2>
+      <h2 class="section-title" id="experience-title"><span class="theme-label-default">Experience</span><span class="theme-label-paper">3. Prior work</span></h2>
       <p class="section-intro">Professional, research, teaching and leadership experience across investment, higher education and student communities.</p>
       <div class="timeline">
         <article class="timeline-item">
@@ -668,7 +860,7 @@
     </section>
 
     <section id="education" aria-labelledby="education-title">
-      <h2 class="section-title" id="education-title">Education</h2>
+      <h2 class="section-title" id="education-title"><span class="theme-label-default">Education</span><span class="theme-label-paper">4. Education</span></h2>
       <div class="education-list">
         <article class="education-item">
           <p class="education-date">September 2026 – September 2027</p>
@@ -690,7 +882,7 @@
     </section>
 
     <section id="skills" aria-labelledby="skills-title">
-      <h2 class="section-title" id="skills-title">Skills</h2>
+      <h2 class="section-title" id="skills-title"><span class="theme-label-default">Skills</span><span class="theme-label-paper">5. Methods</span></h2>
       <div class="skill-list">
         <article class="skill-group">
           <h3>Research &amp; analysis</h3>
@@ -707,19 +899,9 @@
       </div>
     </section>
 
-    <section id="about" aria-labelledby="about-title">
-      <h2 class="section-title" id="about-title">About</h2>
-      <div class="about-layout">
-        <div class="about-copy">
-          <p>I bring together a psychology background and a growing toolkit in people analytics. I enjoy making sense of evidence, asking better questions and helping teams make thoughtful decisions.</p>
-          <p class="language-line"><strong>Languages:</strong> Georgian (native); English, French and Russian (fluent); Spanish (conversational).</p>
-        </div>
-      </div>
-    </section>
-
     <section id="contact" aria-labelledby="contact-title">
       <div class="contact-layout">
-        <h2 id="contact-title">Contact</h2>
+        <h2 id="contact-title"><span class="theme-label-default">Contact</span><span class="theme-label-paper">6. Correspondence</span></h2>
         <p class="contact-copy">I’m glad to connect with recruiters and teams working across people analytics, research, business analysis and work design. You can reach me on LinkedIn or by email; for a direct message, use the Message option on my LinkedIn profile if it’s available to you.</p>
         <div class="contact-links">
           <a href="https://www.linkedin.com/in/nino-tsikhistavi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -736,8 +918,12 @@
       <p>Nino Tsikhistavi · London · Last updated December 2026</p>
       <p>Set in Newsreader and IBM Plex</p>
       <p class="footer-note">Built with the help of generative AI; content and decisions are my own.</p>
+      <nav class="theme-links" aria-label="Alternative page views">
+        <a href="?view=paper" data-view-link="paper">Read this page as a research paper</a>
+      </nav>
     </div>
   </footer>
+  <a class="theme-return" href="?view=default" data-view-link="default">← Back to normal view</a>
   <script>
     const menuButton = document.querySelector(".menu-toggle");
     const navigation = document.querySelector("#primary-navigation");
@@ -765,6 +951,41 @@
       });
       mobileNavigation.addEventListener("change", () => setMenuOpen(false));
     }
+
+    const themeLinks = document.querySelectorAll("[data-view-link]");
+    const themeRoot = document.documentElement;
+    let themeTransitionTimer;
+
+    function setTheme(theme, updateAddress = false) {
+      const nextTheme = theme === "paper" ? "paper" : "default";
+      if (updateAddress) {
+        const address = new URL(window.location.href);
+        if (nextTheme === "paper") address.searchParams.set("view", "paper");
+        else address.searchParams.delete("view");
+        window.history.pushState({}, "", address);
+      }
+
+      window.clearTimeout(themeTransitionTimer);
+      themeRoot.classList.add("theme-transition");
+      window.requestAnimationFrame(() => {
+        themeRoot.dataset.theme = nextTheme;
+        themeTransitionTimer = window.setTimeout(() => {
+          themeRoot.classList.remove("theme-transition");
+        }, 420);
+      });
+    }
+
+    themeLinks.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        setTheme(link.dataset.viewLink, true);
+      });
+    });
+
+    window.addEventListener("popstate", () => {
+      setTheme(new URLSearchParams(window.location.search).get("view"));
+    });
   </script>
 </body>
 </html>
