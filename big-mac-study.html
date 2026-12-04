@@ -8,8 +8,8 @@
 <style>
 :root{
   --accent:#15577C; --blue:#006BA2; --orange:#E69F00; --orange-ink:#9A5800;
-  --ink:#16364B; --grey:#4E6D80; --panel:#E5F0F7; --rule:#C9DCE8; --ctx:#879AA8; --zero:#123B55;
-  --page:#EDF6FB; --card:#F7FBFE; --blue-pale:#DCECF6; --focus:#15577C;
+  --ink:#123B55; --grey:#3F6278; --panel:#DCEBF5; --rule:#B9D2E0; --ctx:#7E96A6; --zero:#123B55;
+  --page:#EDF6FB; --card:#DEEDF7; --blue-pale:#D2E6F2; --focus:#15577C;
   --font:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
@@ -362,7 +362,7 @@ function buildTraces(c){
   function ln(d,col,w){return{type:'scatter',mode:'lines',x:d.x,y:d.y,line:{color:col,width:w},hoverinfo:'skip',showlegend:false,connectgaps:false};}
   function mk(d,sym,size,col,line,open){return{type:'scatter',mode:'markers',x:d.x,y:d.y,hoverinfo:'skip',showlegend:false,cliponaxis:false,
     marker:{symbol:sym,size:size,color:open?'rgba(0,0,0,0)':col,opacity:d.o,line:{color:line||col,width:open?1.6:1.4}}};}
-  return[ln(cc,'#AAB6BF',1.4),ln(ch,'#4E6D80',2),
+  return[ln(cc,'#A2B9C8',1.4),ln(ch,'#3F6278',2),
     mk(ar,'diamond-open',9,'#7F8C97',null,true),mk(rr,'circle',7,'#8A97A3','#E9EDF0'),
     mk(ha,'diamond',12,'#E69F00','#7A4B00'),mk(hr,'circle',11,'#006BA2','#fff'),
     txt(la.x,la.y,0,'#8A5200',la.p,la.t),txt(lr.x,lr.y,0,'#006BA2',lr.p,lr.t)];
@@ -370,11 +370,11 @@ function buildTraces(c){
 function plotLayout(c){
   var anno=function(t,xs,anc,bold,col){return{x:0,xref:'x',y:1,yref:'paper',yshift:32,xshift:xs,text:bold?'<b>'+t+'</b>':t,showarrow:false,xanchor:anc,yanchor:'bottom',font:{size:12,color:col,family:FONT}};};
   return{width:W,height:MT+NMAX*PITCH+MB,margin:{l:ML,r:MR,t:MT,b:MB,pad:0},paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',showlegend:false,
-    font:{family:FONT,size:12,color:'#4E6D80'},hovermode:false,dragmode:false,
+    font:{family:FONT,size:12,color:'#3F6278'},hovermode:false,dragmode:false,
     xaxis:{side:'top',range:[c.lo,c.hi],fixedrange:true,showgrid:false,zeroline:true,zerolinecolor:'#123B55',zerolinewidth:1.6,showline:false,ticks:'',tickvals:T.tv,ticktext:T.tt,
-      tickfont:{size:12,color:'#4E6D80',family:FONT},automargin:false},
+      tickfont:{size:12,color:'#3F6278',family:FONT},automargin:false},
     yaxis:{range:[NMAX-.5,-.5],visible:false,fixedrange:true,showgrid:false,zeroline:false},
-    annotations:[anno('fairly valued',0,'center',true,'#123B55'),anno(MINUS.length?'← undervalued':'',-52,'right',false,'#4E6D80'),anno('overvalued →',52,'left',false,'#4E6D80')]};
+    annotations:[anno('fairly valued',0,'center',true,'#123B55'),anno(MINUS.length?'← undervalued':'',-52,'right',false,'#3F6278'),anno('overvalued →',52,'left',false,'#3F6278')]};
 }
 var CFG={staticPlot:true,displayModeBar:false,responsive:false};
 
@@ -612,9 +612,9 @@ function updateInset(rebuild){
   var lastD=dates[last==null?ND-1:last];
   if(showR&&last!=null&&rs[last]!=null)ann.push({x:lastD,y:rs[last],xanchor:'left',xshift:6,yshift:(showA&&as[last]!=null&&as[last]>rs[last])?-5:5,text:'Raw',showarrow:false,font:{size:12,color:'#006BA2',family:FONT}});
   if(showA&&last!=null&&as[last]!=null)ann.push({x:lastD,y:as[last],xanchor:'left',xshift:6,yshift:(showR&&rs[last]!=null&&rs[last]>as[last])?-5:5,text:'Adj.',showarrow:false,font:{size:12,color:'#9A5800',family:FONT}});
-  var layout={width:w,height:150,margin:{l:4,r:36,t:10,b:22},paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',showlegend:false,hovermode:false,dragmode:false,font:{family:FONT,size:12,color:'#4E6D80'},
-    xaxis:{type:'date',range:['2000-01-01','2026-12-31'],tickvals:tv,ticktext:tt,tickangle:0,showgrid:false,zeroline:false,showline:false,ticks:'',fixedrange:true,tickfont:{size:12,color:'#4E6D80'}},
-    yaxis:{range:[lo,hi],tickvals:niceTicks(lo,hi),ticktext:niceTicks(lo,hi).map(function(t){return t===0?'':pct(t);}),ticklabelposition:'inside top',showgrid:true,gridcolor:'#D5DCE8',gridwidth:1,zeroline:true,zerolinecolor:'#123B55',zerolinewidth:1.5,showline:false,ticks:'',fixedrange:true,tickfont:{size:12,color:'#4E6D80'}},
+  var layout={width:w,height:150,margin:{l:4,r:36,t:10,b:22},paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',showlegend:false,hovermode:false,dragmode:false,font:{family:FONT,size:12,color:'#3F6278'},
+    xaxis:{type:'date',range:['2000-01-01','2026-12-31'],tickvals:tv,ticktext:tt,tickangle:0,showgrid:false,zeroline:false,showline:false,ticks:'',fixedrange:true,tickfont:{size:12,color:'#3F6278'}},
+    yaxis:{range:[lo,hi],tickvals:niceTicks(lo,hi),ticktext:niceTicks(lo,hi).map(function(t){return t===0?'':pct(t);}),ticklabelposition:'inside top',showgrid:true,gridcolor:'#C9DDE9',gridwidth:1,zeroline:true,zerolinecolor:'#123B55',zerolinewidth:1.5,showline:false,ticks:'',fixedrange:true,tickfont:{size:12,color:'#3F6278'}},
     annotations:ann};
   /* title */
   $('insetTitle').innerHTML='';
