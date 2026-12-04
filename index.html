@@ -169,31 +169,24 @@
       justify-self: end;
       padding: .85rem;
       border: 1px solid var(--line);
-      border-radius: 48% 48% .9rem .9rem;
+      border-radius: 1rem;
       background: var(--blue-pale);
     }
     .portrait {
       display: block;
       width: 100%;
-      aspect-ratio: 4 / 4.5;
-      border-radius: 48% 48% .55rem .55rem;
+      aspect-ratio: 4 / 5;
+      border-radius: .6rem;
       object-fit: cover;
-      object-position: center 32%;
+      object-position: 58% center;
     }
     .portrait-note {
-      position: absolute;
-      right: -1.5rem;
-      bottom: 1.5rem;
-      max-width: 11rem;
-      padding: .65rem .85rem;
-      border: 1px solid var(--line);
-      border-radius: .45rem;
-      background: var(--surface);
-      box-shadow: 0 .5rem 1.5rem rgb(23 45 58 / 9%);
+      margin: .55rem .15rem 0;
       color: var(--blue-dark);
       font-size: .83rem;
       font-weight: 750;
       line-height: 1.4;
+      text-align: right;
     }
     .focus-strip {
       display: grid;
@@ -331,7 +324,6 @@
     @media (max-width: 54rem) {
       .hero { grid-template-columns: minmax(0, 1fr) minmax(12rem, .65fr); gap: 2.5rem; }
       .portrait-wrap { width: min(100%, 17rem); }
-      .portrait-note { right: -.6rem; }
       .section-heading { grid-template-columns: 1fr; gap: .2rem; }
       .section-heading .section-label { margin-bottom: .3rem; }
       .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -415,6 +407,12 @@
       </div>
       <div class="work-grid">
         <article class="work-card featured">
+          <p class="card-label">People analytics · UCL course case</p>
+          <h3>Why do employees resign early?</h3>
+          <p>Explored patterns in a course case dataset, comparing early resignation rates by recruitment source, overtime and commute. The interactive summary uses group-level results only.</p>
+          <a href="people-analytics-case.html">Explore the interactive case study <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="work-card">
           <p class="card-label">Organisation design · UCL × Metivo</p>
           <h3>A future-ready HR operating model</h3>
           <p>Co-designed and presented a 2028 HR operating model, balancing cost targets, AI adoption and employee experience as part of a UCL hackathon team.</p>
@@ -508,7 +506,7 @@
               <li>Organised 14 cultural events in two months, coordinating logistics and collaboration with other student groups.</li>
               <li>Built onboarding and handover materials to support continuity between student leadership teams.</li>
             </ul>
-            <p class="card-meta"><a href="https://trinitytripod.com/arts/senior-spotlight-international-house-presidents-francesco-castagna-and-nini-tsikhistavi/" target="_blank" rel="noopener noreferrer">Read the Trinity Tripod profile <span aria-hidden="true">↗</span></a></p>
+            <p class="card-meta"><a href="https://trinitytripod.com/arts/senior-spotlight-international-house-presidents-francesco-castagna-and-nini-tsikhistavi/" target="_blank" rel="noopener noreferrer">Read the Trinity Tripod profile <span aria-hidden="true">↗</span></a><br><a href="https://trinitytripod.com/arts/i-houses-13th-international-show/" target="_blank" rel="noopener noreferrer">Read about the International Show <span aria-hidden="true">↗</span></a></p>
           </div>
         </article>
       </div>

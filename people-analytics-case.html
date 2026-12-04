@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f7f6f1">
+  <title>Why do employees resign early? | Nino Tsikhistavi</title>
+  <meta name="description" content="An interactive people analytics case study exploring early resignation patterns by recruitment source, overtime and commute.">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f6f1;
+      --surface: #fffefa;
+      --ink: #172d3a;
+      --muted: #506675;
+      --line: #d7e0e1;
+      --blue: #15577c;
+      --blue-dark: #123b55;
+      --blue-pale: #e8f0f3;
+      --orange: #a64c1d;
+      --focus: #15577c;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.7 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--blue); text-underline-offset: .2em; }
+    a:hover { color: var(--blue-dark); }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+    .skip-link {
+      position: absolute;
+      top: .5rem;
+      left: .5rem;
+      transform: translateY(-160%);
+      padding: .6rem .9rem;
+      border-radius: .4rem;
+      background: var(--blue-dark);
+      color: white;
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .topbar, main, footer {
+      width: min(100% - 3rem, 66rem);
+      margin-inline: auto;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 1.3rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar a { font-weight: 700; }
+    main { padding-bottom: 4.5rem; }
+    .intro { padding: clamp(3rem, 8vw, 6rem) 0 2.5rem; }
+    .eyebrow {
+      margin: 0 0 .7rem;
+      color: var(--orange);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-spacing: -.035em; }
+    h1 { max-width: 16ch; margin-bottom: .8rem; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.04; }
+    h2 { margin-bottom: .6rem; font-size: clamp(1.7rem, 3.5vw, 2.5rem); line-height: 1.12; }
+    .lead { max-width: 49rem; margin-bottom: 1.6rem; color: var(--muted); font-size: 1.1rem; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-block: 1px solid var(--line);
+    }
+    .metric { padding: 1.1rem 1rem 1.1rem 0; }
+    .metric + .metric { padding-left: 1rem; border-left: 1px solid var(--line); }
+    .metric strong { display: block; color: var(--blue-dark); font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; }
+    .metric span { color: var(--muted); font-size: .93rem; }
+    .explorer {
+      padding: clamp(1.2rem, 4vw, 2.5rem);
+      border: 1px solid var(--line);
+      border-radius: .8rem;
+      background: var(--surface);
+      box-shadow: 0 1rem 2.5rem rgb(23 45 58 / 5%);
+    }
+    .explorer > p { max-width: 48rem; color: var(--muted); }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+      margin: 1.5rem 0 1.4rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .tab {
+      min-height: 2.75rem;
+      padding: .55rem .85rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--blue-dark);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab[aria-selected="true"] { border-color: var(--blue-dark); background: var(--blue-dark); color: white; }
+    .tab:hover:not([aria-selected="true"]) { background: var(--blue-pale); }
+    [role="tabpanel"]:focus { outline: none; }
+    .chart-title { margin-bottom: .3rem; font-size: 1.2rem; }
+    .chart-summary { min-height: 3.4rem; margin-bottom: 1rem; color: var(--muted); }
+    .bars { display: grid; gap: .95rem; margin: 0; padding: 0; list-style: none; }
+    .bar-row { display: grid; gap: .25rem; }
+    .bar-heading { display: flex; justify-content: space-between; gap: 1rem; font-weight: 650; }
+    .bar-value { color: var(--blue-dark); font-variant-numeric: tabular-nums; }
+    .bar-track { height: .75rem; overflow: hidden; border-radius: 999px; background: var(--blue-pale); }
+    .bar-fill { display: block; height: 100%; border-radius: inherit; background: var(--blue); }
+    .bar-count { margin: 0; color: var(--muted); font-size: .88rem; }
+    .scale { display: flex; justify-content: space-between; margin-top: .55rem; color: var(--muted); font-size: .83rem; }
+    .caveat {
+      margin: 1.5rem 0 0;
+      padding: 1rem 1.1rem;
+      border-left: 4px solid var(--orange);
+      background: #f8ece3;
+      color: var(--ink);
+    }
+    .caveat strong { color: var(--orange); }
+    .method { margin-top: 2.5rem; }
+    details {
+      border-block: 1px solid var(--line);
+      background: rgb(255 254 250 / 65%);
+    }
+    summary { padding: 1rem 0; color: var(--blue-dark); font-weight: 750; cursor: pointer; }
+    .method-copy { max-width: 52rem; padding: 0 0 1.2rem; color: var(--muted); }
+    .method-copy ul { padding-left: 1.2rem; }
+    .method-copy li { margin-bottom: .45rem; }
+    .next-step {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      padding: 1.3rem 1.4rem;
+      border-radius: .65rem;
+      background: var(--blue-dark);
+      color: white;
+    }
+    .next-step p { margin: 0; }
+    .next-step a { color: white; font-weight: 750; }
+    footer { border-top: 1px solid var(--line); padding-block: 1.2rem 2rem; color: var(--muted); font-size: .9rem; }
+    footer p { margin: 0; }
+    @media (max-width: 38rem) {
+      .topbar, main, footer { width: min(100% - 2rem, 66rem); }
+      .metrics { grid-template-columns: 1fr; }
+      .metric, .metric + .metric { padding: .8rem 0; border-left: 0; }
+      .metric + .metric { border-top: 1px solid var(--line); }
+      .chart-summary { min-height: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="topbar" aria-label="Project navigation">
+    <a href="index.html#work">← Back to portfolio</a>
+    <a href="index.html#contact">Contact Nino</a>
+  </nav>
+  <main id="main">
+    <header class="intro">
+      <p class="eyebrow">People analytics · UCL course case study</p>
+      <h1>Why do employees resign early?</h1>
+      <p class="lead">An exploratory analysis of a course case dataset, looking at patterns associated with voluntary resignation in the first two years. Select a view below to explore how the rates differ across groups.</p>
+      <div class="metrics" aria-label="Analysis overview">
+        <div class="metric"><strong>2,260</strong><span>eligible hires from 2016–2023</span></div>
+        <div class="metric"><strong>19.9%</strong><span>resigned within two years</span></div>
+        <div class="metric"><strong>449</strong><span>early resignations in the cohort</span></div>
+      </div>
+    </header>
+
+    <section class="explorer" aria-labelledby="explorer-title">
+      <p class="eyebrow">Explore the results</p>
+      <h2 id="explorer-title">Where do the rates differ?</h2>
+      <p>Each view shows the share of eligible hires who resigned within two years. Bars use a common 0–50% scale; the counts below them show the group size and number of early resignations.</p>
+      <div class="tabs" role="tablist" aria-label="Compare early resignation rates by">
+        <button class="tab" id="tab-source" type="button" role="tab" aria-selected="true" aria-controls="chart-panel" tabindex="0" data-view="source">Recruitment source</button>
+        <button class="tab" id="tab-overtime" type="button" role="tab" aria-selected="false" aria-controls="chart-panel" tabindex="-1" data-view="overtime">Monthly overtime</button>
+        <button class="tab" id="tab-commute" type="button" role="tab" aria-selected="false" aria-controls="chart-panel" tabindex="-1" data-view="commute">Commute &amp; work mode</button>
+      </div>
+      <div id="chart-panel" role="tabpanel" aria-labelledby="tab-source" tabindex="0">
+        <h3 class="chart-title" id="chart-title">Early resignation rate by recruitment source</h3>
+        <p class="chart-summary" id="chart-summary" aria-live="polite">Rates range from 10.9% for referrals to 32.7% for agency hires in this case dataset.</p>
+        <ol class="bars" id="chart-bars">
+          <li class="bar-row"><div class="bar-heading"><span>Agency</span><span class="bar-value">32.7%</span></div><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:65.4%"></span></div><p class="bar-count">135 early resignations / 413 eligible hires</p></li>
+          <li class="bar-row"><div class="bar-heading"><span>Graduate scheme</span><span class="bar-value">19.2%</span></div><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:38.4%"></span></div><p class="bar-count">54 early resignations / 281 eligible hires</p></li>
+          <li class="bar-row"><div class="bar-heading"><span>Job board</span><span class="bar-value">17.4%</span></div><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:34.8%"></span></div><p class="bar-count">85 early resignations / 489 eligible hires</p></li>
+          <li class="bar-row"><div class="bar-heading"><span>LinkedIn</span><span class="bar-value">19.3%</span></div><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:38.6%"></span></div><p class="bar-count">132 early resignations / 684 eligible hires</p></li>
+          <li class="bar-row"><div class="bar-heading"><span>Referral</span><span class="bar-value">10.9%</span></div><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:21.8%"></span></div><p class="bar-count">43 early resignations / 393 eligible hires</p></li>
+        </ol>
+        <div class="scale" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span></div>
+      </div>
+      <p class="caveat"><strong>Interpret with care.</strong> These are descriptive associations in a course case dataset, not evidence that any single factor causes people to leave.</p>
+      <noscript><p class="caveat">The recruitment-source view is shown above. Enable JavaScript to switch between views.</p></noscript>
+    </section>
+
+    <section class="method" aria-labelledby="method-title">
+      <h2 id="method-title">How I approached the question</h2>
+      <details>
+        <summary>View the cohort definition, measures and privacy note</summary>
+        <div class="method-copy">
+          <ul>
+            <li><strong>Observation window:</strong> included hires from 2016–2023, giving everyone at least two full years in which to resign. This produced a cohort of 2,260 from 2,760 case records.</li>
+            <li><strong>Outcome:</strong> counted voluntary resignations within two years; dismissals, redundancies and retirements were not treated as resignations.</li>
+            <li><strong>Comparisons:</strong> grouped the cohort by recruitment source, monthly overtime, and commute bands for office and hybrid employees. Remote employees have no commute value in this dataset, so they are not included in that view. Group sizes are shown alongside each rate.</li>
+            <li><strong>Privacy:</strong> this page contains aggregate figures only. No employee IDs or row-level records are published.</li>
+            <li><strong>Source:</strong> UCL Data Visualisation course case dataset labelled “Halden Group”.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <aside class="next-step">
+      <p>Interested in the analysis or the way I approached it?</p>
+      <a href="index.html#contact">Get in touch <span aria-hidden="true">→</span></a>
+    </aside>
+  </main>
+  <footer><p>© 2026 Nino Tsikhistavi · <a href="index.html">Portfolio home</a></p></footer>
+
+  <script>
+    const views = {
+      source: {
+        title: "Early resignation rate by recruitment source",
+        summary: "Rates range from 10.9% for referrals to 32.7% for agency hires in this case dataset.",
+        items: [
+          { label: "Agency", rate: 32.7, exits: 135, total: 413 },
+          { label: "Graduate scheme", rate: 19.2, exits: 54, total: 281 },
+          { label: "Job board", rate: 17.4, exits: 85, total: 489 },
+          { label: "LinkedIn", rate: 19.3, exits: 132, total: 684 },
+          { label: "Referral", rate: 10.9, exits: 43, total: 393 }
+        ]
+      },
+      overtime: {
+        title: "Early resignation rate by monthly overtime",
+        summary: "Rates are higher in the groups reporting more than 25 overtime hours per month; this comparison does not establish cause.",
+        items: [
+          { label: "0–10 hours", rate: 16.8, exits: 159, total: 946 },
+          { label: "10–20 hours", rate: 18.5, exits: 147, total: 795 },
+          { label: "20–25 hours", rate: 20.3, exits: 41, total: 202 },
+          { label: "25–30 hours", rate: 29.0, exits: 40, total: 138 },
+          { label: "30–40 hours", rate: 27.9, exits: 29, total: 104 },
+          { label: "40+ hours", rate: 44.0, exits: 33, total: 75 }
+        ]
+      },
+      commute: {
+        title: "Early resignation rate by commute and work mode",
+        summary: "Longer commutes coincide with higher rates among office-based hires in this case; the hybrid pattern is comparatively flatter.",
+        items: [
+          { label: "Up to 30 min · Office", rate: 20.1, exits: 85, total: 422 },
+          { label: "Up to 30 min · Hybrid", rate: 17.5, exits: 60, total: 343 },
+          { label: "30–45 min · Office", rate: 22.7, exits: 63, total: 278 },
+          { label: "30–45 min · Hybrid", rate: 16.3, exits: 41, total: 252 },
+          { label: "45–60 min · Office", rate: 23.6, exits: 35, total: 148 },
+          { label: "45–60 min · Hybrid", rate: 18.5, exits: 29, total: 157 },
+          { label: "Over 60 min · Office", rate: 29.5, exits: 44, total: 149 },
+          { label: "Over 60 min · Hybrid", rate: 16.8, exits: 22, total: 131 }
+        ]
+      }
+    };
+
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panel = document.getElementById("chart-panel");
+    const title = document.getElementById("chart-title");
+    const summary = document.getElementById("chart-summary");
+    const bars = document.getElementById("chart-bars");
+
+    function showView(tab) {
+      const view = views[tab.dataset.view];
+      tabs.forEach((item) => {
+        const selected = item === tab;
+        item.setAttribute("aria-selected", String(selected));
+        item.tabIndex = selected ? 0 : -1;
+      });
+      panel.setAttribute("aria-labelledby", tab.id);
+      title.textContent = view.title;
+      summary.textContent = view.summary;
+      bars.replaceChildren();
+
+      view.items.forEach((item) => {
+        const row = document.createElement("li");
+        row.className = "bar-row";
+        const heading = document.createElement("div");
+        heading.className = "bar-heading";
+        const label = document.createElement("span");
+        label.textContent = item.label;
+        const value = document.createElement("span");
+        value.className = "bar-value";
+        value.textContent = `${item.rate.toFixed(1)}%`;
+        heading.append(label, value);
+
+        const track = document.createElement("div");
+        track.className = "bar-track";
+        track.setAttribute("aria-hidden", "true");
+        const fill = document.createElement("span");
+        fill.className = "bar-fill";
+        fill.style.width = `${Math.min(100, item.rate * 2)}%`;
+        track.append(fill);
+
+        const count = document.createElement("p");
+        count.className = "bar-count";
+        count.textContent = `${item.exits} early resignations / ${item.total} eligible hires`;
+        row.append(heading, track, count);
+        bars.append(row);
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => showView(tab));
+      tab.addEventListener("keydown", (event) => {
+        let next = index;
+        if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        tabs[next].focus();
+        showView(tabs[next]);
+      });
+    });
+  </script>
+</body>
+</html>
