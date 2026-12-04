@@ -1,337 +1,599 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>Nino Tsikhistavi | People Analytics and Human-Centric Management</title>
-<meta name="description" content="Personal website of Nino Tsikhistavi, MSc People Analytics and Human-Centric Management student at UCL: selected work, projects, about me, CV and contact.">
-<style>
-  :root {
-    --bg: #fbfbf9;
-    --surface: #f2f3f5;
-    --text: #15181d;
-    --muted: #4f5866;
-    --line: #dcdfe4;
-    --blue: #0a58b5;
-    --orange: #b04400;
-    --orange-soft: #fff0e3;
-    --focus: #e07a10;
-  }
-  @media (prefers-color-scheme: dark) {
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f7f6f1">
+  <title>Nino Tsikhistavi | People, Research &amp; Data</title>
+  <meta name="description" content="Nino Tsikhistavi is an MSc People Analytics and Human-Centric Management student at UCL, with experience in research, data analysis and people-focused work.">
+  <style>
     :root {
-      --bg: #0f1217;
-      --surface: #181c23;
-      --text: #eceef1;
-      --muted: #a6aebb;
-      --line: #2b313b;
-      --blue: #82b8ff;
-      --orange: #ffa552;
-      --orange-soft: #2a1d10;
-      --focus: #ffa552;
+      color-scheme: light;
+      --paper: #f7f6f1;
+      --surface: #fffefa;
+      --ink: #172d3a;
+      --muted: #506675;
+      --line: #d7e0e1;
+      --blue: #15577c;
+      --blue-dark: #123b55;
+      --blue-pale: #e8f0f3;
+      --orange: #a64c1d;
+      --orange-pale: #f8ece3;
+      --focus: #15577c;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
-    font-size: 1.0625rem;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: 42rem; margin: 0 auto; padding: 0 1.5rem; }
 
-  a { color: var(--blue); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-  a:hover { text-decoration-thickness: 2px; }
-  a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 3px; }
-  .skip { position: absolute; left: -999px; top: .5rem; background: var(--text); color: var(--bg); padding: .5rem 1rem; border-radius: 6px; z-index: 10; }
-  .skip:focus { left: .5rem; color: var(--bg); }
-
-  /* top bar */
-  .bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1.5rem; padding: 1.75rem 0 0; }
-  .brand { font-weight: 700; letter-spacing: -.01em; color: var(--text); text-decoration: none; }
-  .brand:hover { text-decoration: underline; }
-  nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; }
-  nav a { color: var(--muted); font-size: 1rem; font-weight: 500; }
-  nav a:hover { color: var(--text); }
-
-  /* hero */
-  .hero { padding: 3.75rem 0 1.25rem; }
-  .hero-top { display: flex; align-items: center; margin-bottom: 1.25rem; }
-  .portrait {
-    flex: none; width: 7.5rem; height: 7.5rem; border-radius: 50%;
-    border: 2px solid var(--line); background: var(--surface);
-    object-fit: cover; object-position: center 32%; display: block;
-  }
-  h1 { font-size: clamp(2.1rem, 7vw, 3.1rem); line-height: 1.08; letter-spacing: -.032em; margin: 0; font-weight: 750; }
-  .headline { font-size: clamp(1.15rem, 3.2vw, 1.35rem); line-height: 1.45; letter-spacing: -.01em; font-weight: 600; margin: 1.1rem 0 1.35rem; max-width: 35rem; }
-  .bio { max-width: 38rem; color: var(--muted); margin: 0 0 1rem; }
-
-  /* sections */
-  section { padding: 4rem 0 0; }
-  .eyebrow { display: flex; align-items: center; gap: .8rem; margin: 0 0 1.5rem; font-size: .85rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 700; color: var(--orange); }
-  .eyebrow::after { content: ""; height: 1px; flex: 1; background: var(--line); }
-  h2 { margin: 0; font: inherit; }
-  h3 { font-size: 1.15rem; line-height: 1.35; letter-spacing: -.01em; margin: 0 0 .25rem; font-weight: 650; }
-  p { margin: 0 0 1rem; }
-  main p { max-width: 38rem; }
-  .muted { color: var(--muted); }
-  .sub { font-size: .85rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: var(--muted); margin: 2.5rem 0 1rem; }
-
-  /* work rows */
-  .item { padding: 1.4rem 0; border-top: 1px solid var(--line); }
-  .item:last-of-type { border-bottom: 1px solid var(--line); }
-  .item p { margin: 0 0 .5rem; }
-  .meta { font-size: .95rem; color: var(--muted); font-weight: 500; margin: 0 0 .15rem !important; }
-  .soon { border: 1.5px dashed var(--orange); background: var(--orange-soft); color: var(--orange); font-weight: 700; border-radius: 10px; padding: 1.4rem 1rem; text-align: center; margin: .9rem 0 0; }
-  .ph { font-weight: 700; color: var(--orange); }
-  .tag { display: inline-block; font-size: .85rem; font-weight: 700; color: var(--orange); border: 1.5px solid var(--orange); border-radius: 999px; padding: 0 .6rem; margin-left: .35rem; line-height: 1.7; }
-  .links { list-style: none; margin: .6rem 0 0; padding: 0; }
-  .links li { margin-bottom: .55rem; padding-left: 1.1rem; position: relative; }
-  .links li::before { content: "\2192"; position: absolute; left: 0; color: var(--orange); }
-
-  /* project starters */
-  .project-note { color: var(--muted); margin-bottom: .5rem; }
-  .project-prompt { color: var(--muted); font-size: .98rem; }
-  .project-prompt strong { color: var(--text); }
-
-  /* CV rows */
-  .row { display: grid; grid-template-columns: 1fr; gap: .15rem; padding: 1.25rem 0; border-top: 1px solid var(--line); }
-  .row:last-of-type { border-bottom: 1px solid var(--line); }
-  @media (min-width: 40rem) { .row { grid-template-columns: 9.5rem 1fr; gap: 1.5rem; } }
-  .when { font-size: .95rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .row h3 { margin-bottom: 0; }
-  .row ul { margin: .5rem 0 0; padding-left: 1.1rem; }
-  .row li { margin-bottom: .35rem; }
-  .row li::marker { color: var(--orange); }
-  dl { margin: 0; }
-  dt { font-weight: 650; margin-top: 1rem; }
-  dd { margin: 0; color: var(--muted); }
-
-  footer { margin-top: 6rem; padding: 2rem 0 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
-  footer p { margin: 0 0 .25rem; }
-  @media (max-width: 30rem) {
-    .wrap { padding-inline: 1.15rem; }
-    .bar { align-items: flex-start; }
-    nav { width: 100%; }
-    nav ul { gap: .25rem 1rem; }
-    .hero { padding-top: 2.75rem; }
-    .portrait { width: 7rem; height: 7rem; }
-  }
-</style>
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 6rem;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.7 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a {
+      color: var(--blue);
+      text-decoration-thickness: 1px;
+      text-underline-offset: .2em;
+    }
+    a:hover { color: var(--blue-dark); text-decoration-thickness: 2px; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+      border-radius: 3px;
+    }
+    img { max-width: 100%; }
+    .skip-link {
+      position: absolute;
+      z-index: 20;
+      top: .5rem;
+      left: .5rem;
+      transform: translateY(-160%);
+      padding: .65rem 1rem;
+      border-radius: .4rem;
+      background: var(--blue-dark);
+      color: white;
+    }
+    .skip-link:focus { transform: translateY(0); color: white; }
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid rgb(215 224 225 / 85%);
+      background: rgb(247 246 241 / 94%);
+      backdrop-filter: blur(12px);
+    }
+    .header-inner, main, .footer-inner {
+      width: min(100% - 3rem, 70rem);
+      margin-inline: auto;
+    }
+    .header-inner {
+      min-height: 4.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .wordmark {
+      color: var(--ink);
+      font-weight: 750;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: .3rem 1.3rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    nav a {
+      color: var(--muted);
+      font-size: .94rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    nav a:hover { color: var(--blue-dark); text-decoration: underline; }
+    main { padding-bottom: 5rem; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(15rem, .8fr);
+      align-items: center;
+      gap: clamp(2rem, 6vw, 5rem);
+      padding: clamp(4rem, 9vw, 7.5rem) 0 5rem;
+    }
+    .kicker, .section-label {
+      margin: 0 0 .9rem;
+      color: var(--orange);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 12ch;
+      margin-bottom: 1rem;
+      font: 500 clamp(3rem, 7vw, 5.2rem)/.99 var(--serif);
+      letter-spacing: -.055em;
+    }
+    .hero-title {
+      max-width: 38rem;
+      margin-bottom: 1.3rem;
+      color: var(--blue-dark);
+      font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+      font-weight: 650;
+      line-height: 1.38;
+      letter-spacing: -.025em;
+    }
+    .hero-copy {
+      max-width: 42rem;
+      margin-bottom: 1.6rem;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+    .hero-copy strong { color: var(--ink); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .button {
+      display: inline-flex;
+      min-height: 2.9rem;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      padding: .65rem 1rem;
+      border: 1px solid var(--blue);
+      border-radius: .45rem;
+      background: var(--blue);
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color .15s ease, transform .15s ease;
+    }
+    .button:hover { background: var(--blue-dark); color: white; transform: translateY(-1px); }
+    .button.secondary { background: transparent; color: var(--blue-dark); }
+    .button.secondary:hover { background: var(--blue-pale); }
+    .portrait-wrap {
+      position: relative;
+      width: min(100%, 20rem);
+      justify-self: end;
+      padding: .85rem;
+      border: 1px solid var(--line);
+      border-radius: 48% 48% .9rem .9rem;
+      background: var(--blue-pale);
+    }
+    .portrait {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 4.5;
+      border-radius: 48% 48% .55rem .55rem;
+      object-fit: cover;
+      object-position: center 32%;
+    }
+    .portrait-note {
+      position: absolute;
+      right: -1.5rem;
+      bottom: 1.5rem;
+      max-width: 11rem;
+      padding: .65rem .85rem;
+      border: 1px solid var(--line);
+      border-radius: .45rem;
+      background: var(--surface);
+      box-shadow: 0 .5rem 1.5rem rgb(23 45 58 / 9%);
+      color: var(--blue-dark);
+      font-size: .83rem;
+      font-weight: 750;
+      line-height: 1.4;
+    }
+    .focus-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-block: 1px solid var(--line);
+    }
+    .focus-item { padding: 1.2rem 1.4rem 1.2rem 0; }
+    .focus-item + .focus-item { padding-left: 1.4rem; border-left: 1px solid var(--line); }
+    .focus-item strong { display: block; color: var(--blue-dark); font-size: .98rem; }
+    .focus-item span { color: var(--muted); font-size: .9rem; }
+    section { padding-top: clamp(4.5rem, 8vw, 7rem); }
+    .section-heading {
+      display: grid;
+      grid-template-columns: minmax(10rem, .75fr) minmax(0, 1.5fr);
+      align-items: start;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .section-heading .section-label { margin-top: .5rem; }
+    h2 {
+      margin-bottom: .7rem;
+      font: 500 clamp(2rem, 4vw, 3rem)/1.08 var(--serif);
+      letter-spacing: -.035em;
+    }
+    .section-intro { max-width: 43rem; margin-bottom: 0; color: var(--muted); }
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .work-card {
+      display: flex;
+      min-height: 15rem;
+      flex-direction: column;
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: .65rem;
+      background: var(--surface);
+    }
+    .work-card.featured { background: var(--blue-dark); color: white; }
+    .work-card .card-label {
+      margin-bottom: .8rem;
+      color: var(--orange);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .work-card.featured .card-label { color: #ffd0a8; }
+    .work-card h3 { margin-bottom: .6rem; font-size: 1.22rem; line-height: 1.35; }
+    .work-card p { margin-bottom: .85rem; color: var(--muted); }
+    .work-card.featured p { color: #e1eaee; }
+    .work-card .card-meta { margin-top: auto; margin-bottom: 0; font-size: .9rem; }
+    .work-card a { align-self: flex-start; margin-top: auto; font-weight: 700; }
+    .work-card.featured a { color: white; }
+    .attribution { margin: 1rem 0 0; color: var(--muted); font-size: .88rem; }
+    .attribution a { font-weight: 650; }
+    .timeline { border-top: 1px solid var(--line); }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 11rem minmax(0, 1fr);
+      gap: 2rem;
+      padding: 1.6rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .date { color: var(--muted); font-size: .92rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .timeline-item h3 { margin-bottom: .1rem; font-size: 1.13rem; }
+    .org { margin-bottom: .5rem; color: var(--blue); font-weight: 650; }
+    .timeline-item ul { margin: .55rem 0 0; padding-left: 1.2rem; color: var(--muted); }
+    .timeline-item li { padding-left: .15rem; margin-bottom: .35rem; }
+    .timeline-item li::marker { color: var(--orange); }
+    .education-grid, .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .plain-card {
+      padding: 1.4rem;
+      border: 1px solid var(--line);
+      border-radius: .6rem;
+      background: var(--surface);
+    }
+    .plain-card .card-label {
+      margin-bottom: .45rem;
+      color: var(--orange);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .plain-card h3 { margin-bottom: .25rem; font-size: 1.12rem; }
+    .plain-card p { margin-bottom: .4rem; color: var(--muted); }
+    .plain-card p:last-child { margin-bottom: 0; }
+    .skill-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .skill-grid .plain-card { padding: 1.2rem; }
+    .skill-grid h3 { color: var(--blue-dark); font-size: 1rem; }
+    .skill-grid p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .about-copy {
+      max-width: 50rem;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+    .about-copy strong { color: var(--ink); }
+    .language-line { padding-top: 1rem; border-top: 1px solid var(--line); font-size: .97rem; }
+    .contact-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(15rem, .7fr);
+      gap: 2rem;
+      align-items: center;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      border-radius: .8rem;
+      background: var(--blue-dark);
+      color: white;
+    }
+    .contact-panel .section-label { color: #ffd0a8; }
+    .contact-panel h2 { margin-bottom: .8rem; }
+    .contact-panel p { max-width: 38rem; margin-bottom: 0; color: #e1eaee; }
+    .contact-links { display: grid; gap: .65rem; }
+    .contact-links .button { border-color: white; background: white; color: var(--blue-dark); }
+    .contact-links .button:hover { background: var(--blue-pale); }
+    .contact-links .button.secondary { border-color: #b7d1de; background: transparent; color: white; }
+    .contact-links .button.secondary:hover { background: rgb(255 255 255 / 10%); }
+    .contact-email { margin-top: .25rem; color: #e1eaee; font-size: .9rem; text-align: center; }
+    .contact-email a { color: white; }
+    footer { border-top: 1px solid var(--line); }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 1.5rem 2rem;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+    .footer-inner p { margin: 0; }
+    @media (max-width: 54rem) {
+      .hero { grid-template-columns: minmax(0, 1fr) minmax(12rem, .65fr); gap: 2.5rem; }
+      .portrait-wrap { width: min(100%, 17rem); }
+      .portrait-note { right: -.6rem; }
+      .section-heading { grid-template-columns: 1fr; gap: .2rem; }
+      .section-heading .section-label { margin-bottom: .3rem; }
+      .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 38rem) {
+      .header-inner, main, .footer-inner { width: min(100% - 2rem, 70rem); }
+      .header-inner { min-height: 4rem; align-items: flex-start; flex-direction: column; justify-content: center; gap: .3rem; padding-block: .65rem; }
+      nav { width: 100%; }
+      nav ul { justify-content: flex-start; gap: .2rem 1rem; }
+      nav a { font-size: .88rem; }
+      .hero { grid-template-columns: 1fr; gap: 2rem; padding-top: 3.5rem; }
+      .hero-copy { font-size: 1rem; }
+      .portrait-wrap { width: min(70%, 17rem); justify-self: start; margin-left: .5rem; }
+      .focus-strip { grid-template-columns: 1fr; }
+      .focus-item, .focus-item + .focus-item { padding: .8rem 0; border-left: 0; }
+      .focus-item + .focus-item { border-top: 1px solid var(--line); }
+      .work-grid, .education-grid, .skill-grid { grid-template-columns: 1fr; }
+      .work-card { min-height: 0; }
+      .timeline-item { grid-template-columns: 1fr; gap: .25rem; }
+      .contact-panel { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to main content</a>
-
-<div class="wrap">
-  <div class="bar">
-    <a class="brand" href="#home">Nino Tsikhistavi</a>
-    <nav aria-label="Main menu">
-      <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#works">Works</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#about">About me</a></li>
-        <li><a href="#cv">CV</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
-
-  <header class="hero" id="home">
-    <div class="hero-top">
-      <img class="portrait" src="nini_tsikhistavi.jpg" alt="Nino Tsikhistavi">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="#home">Nino Tsikhistavi</a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#work">Selected work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
     </div>
-    <h1>Nino Tsikhistavi</h1>
-    <p class="headline">MSc People Analytics and Human-Centric Management student at UCL, turning research and data into clear recommendations.</p>
-    <p class="bio">I have a psychology background in research and data analysis. I supported a cross-border deal for an ASX-listed company at a private investment firm, and co-designed and presented an HR operating model at UCL.</p>
   </header>
 
   <main id="main">
+    <header class="hero" id="home">
+      <div>
+        <p class="kicker">UCL MSc student · People, research &amp; data</p>
+        <h1>Nino Tsikhistavi</h1>
+        <p class="hero-title">Turning insight about people into clearer decisions at work.</p>
+        <p class="hero-copy">
+          I’m a psychology graduate studying <strong>People Analytics and Human-Centric Management at UCL</strong>.
+          My experience spans research, data analysis, organisational projects and cross-cultural teamwork.
+          I’m exploring opportunities across people analytics, research, business analysis and work design.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="https://www.linkedin.com/in/nino-tsikhistavi" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="portrait-wrap">
+        <img class="portrait" src="nini_tsikhistavi.jpg" alt="Portrait of Nino Tsikhistavi" width="1552" height="1680">
+        <figcaption class="portrait-note">Psychology × people × evidence</figcaption>
+      </figure>
+    </header>
 
-    <section id="works" aria-labelledby="works-h">
-      <p class="eyebrow"><span id="works-h" role="heading" aria-level="2">Works</span></p>
+    <div class="focus-strip" role="group" aria-label="Professional focus">
+      <div class="focus-item"><strong>Research &amp; insight</strong><span>Survey design, analysis and clear reporting</span></div>
+      <div class="focus-item"><strong>People &amp; organisations</strong><span>Employee experience, HR and work design</span></div>
+      <div class="focus-item"><strong>Collaboration</strong><span>Cross-cultural work, teaching and leadership</span></div>
+    </div>
 
-      <p class="sub" style="margin-top:0">Data visualisation portfolio</p>
-      <article class="item">
-        <p class="meta">Project 1</p>
-        <h3 class="ph">[PLACEHOLDER: chart title]</h3>
-        <p><strong>Question the chart answers:</strong> <span class="ph">[PLACEHOLDER: one-line question]</span></p>
-        <p><strong>Data source:</strong> <span class="ph">[PLACEHOLDER: data source]</span></p>
-        <div class="soon">Chart coming soon</div>
-      </article>
-
-      <p class="sub">Other work and features</p>
-      <article class="item">
-        <p class="meta">Teaching</p>
-        <h3>French exam study guide</h3>
-        <p class="muted">A study guide for an Intermediate French exam, made while I was a Teaching Assistant at Trinity College (Jan 2025 &ndash; May 2025).</p>
-        <div class="soon">Study guide file coming soon</div>
-      </article>
-      <article class="item">
-        <p class="meta">International House, Trinity College</p>
-        <h3>Co-President of International House</h3>
-        <p class="muted">Co-President (2024 &ndash; 2025) and Social Chair (2021 &ndash; 2023) of International House at Trinity College.</p>
-        <ul class="links">
-          <li><a href="https://trinitytripod.com/arts/senior-spotlight-international-house-presidents-francesco-castagna-and-nini-tsikhistavi/" target="_blank" rel="noopener noreferrer">Senior Spotlight: International House Presidents (Trinity Tripod)</a></li>
-          <li><a href="https://trinitytripod.com/arts/i-houses-13th-international-show/" target="_blank" rel="noopener noreferrer">I-House&rsquo;s 13th International Show (Trinity Tripod)</a></li>
-          <li>Instagram handle for International House news: <strong>@trinity.ihouse</strong> <span class="tag">Link coming soon</span></li>
-        </ul>
-      </article>
-    </section>
-
-    <section id="projects" aria-labelledby="projects-h">
-      <p class="eyebrow"><span id="projects-h" role="heading" aria-level="2">Projects</span></p>
-      <p class="project-note">A few pieces of work I&rsquo;m proud of. More details coming soon.</p>
-      <!-- Replace each starter with a project title, a short description, and (if available) a link. Remove any unused starters. -->
-      <article class="item">
-        <p class="meta">Project 01</p>
-        <h3>Add a project title</h3>
-        <p class="project-prompt"><strong>What was the question or challenge?</strong> Add one sentence of context.</p>
-        <p class="project-prompt"><strong>What did you do?</strong> Describe your contribution and the outcome.</p>
-      </article>
-      <article class="item">
-        <p class="meta">Project 02</p>
-        <h3>Add a project title</h3>
-        <p class="project-prompt"><strong>What was the question or challenge?</strong> Add one sentence of context.</p>
-        <p class="project-prompt"><strong>What did you do?</strong> Describe your contribution and the outcome.</p>
-      </article>
-      <article class="item">
-        <p class="meta">Project 03</p>
-        <h3>Add a project title</h3>
-        <p class="project-prompt"><strong>What was the question or challenge?</strong> Add one sentence of context.</p>
-        <p class="project-prompt"><strong>What did you do?</strong> Describe your contribution and the outcome.</p>
-      </article>
-    </section>
-
-    <section id="about" aria-labelledby="about-h">
-      <p class="eyebrow"><span id="about-h" role="heading" aria-level="2">About me</span></p>
-      <p>I am an MSc People Analytics and Human-Centric Management student at University College London (UCL). Before that I studied Psychology at Trinity College in Hartford, Connecticut, where I developed a strong foundation in research, data analysis and understanding people.</p>
-      <p>In my work so far I have supported a cross-border deal for an ASX-listed company at a private investment firm, working across cultures and seniority levels. At UCL I co-designed and presented a 2028 HR operating model for Metivo (BASF Group), balancing cost targets, AI adoption and employee experience.</p>
-      <p><strong>Languages:</strong> <span class="muted">Georgian (native); English, French and Russian (fluent); Spanish (basic).</span></p>
-      <p><strong>Interests:</strong> <span class="muted">music, swimming, writing, international literature, languages, cultural exchange.</span></p>
-    </section>
-
-    <section id="cv" aria-labelledby="cv-h">
-      <p class="eyebrow"><span id="cv-h" role="heading" aria-level="2">CV</span></p>
-      <p class="muted">CV download coming soon</p>
-
-      <p class="sub">Education</p>
-      <div class="row">
-        <div class="when">Sept 2026 &ndash; Sept 2027</div>
+    <section id="work" aria-labelledby="work-title">
+      <div class="section-heading">
+        <p class="section-label">Selected work</p>
         <div>
+          <h2 id="work-title">A mix of people, research and business questions.</h2>
+          <p class="section-intro">A few examples of how I bring structure to complex questions, work with evidence and communicate ideas.</p>
+        </div>
+      </div>
+      <div class="work-grid">
+        <article class="work-card featured">
+          <p class="card-label">Organisation design · UCL × Metivo</p>
+          <h3>A future-ready HR operating model</h3>
+          <p>Co-designed and presented a 2028 HR operating model, balancing cost targets, AI adoption and employee experience as part of a UCL hackathon team.</p>
+          <p class="card-meta">Team project · October 2026</p>
+        </article>
+        <article class="work-card">
+          <p class="card-label">Research · Trinity College</p>
+          <h3>Understanding student engagement with AI</h3>
+          <p>Co-designed and distributed an undergraduate survey, contributed to SPSS analysis and interpretation, and helped turn findings into a written discussion and recommendations.</p>
+          <p class="card-meta">Social Psychology Lab · September–December 2024</p>
+        </article>
+        <article class="work-card">
+          <p class="card-label">Measurement &amp; wellbeing</p>
+          <h3>From psychological theory to survey measures</h3>
+          <p>Developed and tested survey items for a student impostor-syndrome scale, and contributed to research on social media use and wellbeing.</p>
+          <p class="card-meta">Research design · Data collection · Analysis</p>
+        </article>
+        <article class="work-card">
+          <p class="card-label">Data visualisation · Course exercise</p>
+          <h3>Exploring the Big Mac index</h3>
+          <p>An interactive course exercise exploring how raw and GDP-adjusted Big Mac price comparisons vary across countries. The chart recreates a course target and is not an Economist publication.</p>
+          <a href="big-mac-study.html">Open the interactive chart <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <p class="attribution">
+        Chart data: <a href="https://github.com/TheEconomist/big-mac-data" target="_blank" rel="noopener noreferrer">The Economist Big Mac index</a>
+        (<a href="https://github.com/TheEconomist/big-mac-data/blob/master/LICENCE" target="_blank" rel="noopener noreferrer">MIT licence</a>).
+        Course exercise; no endorsement by The Economist.
+      </p>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-title">
+      <div class="section-heading">
+        <p class="section-label">Experience</p>
+        <div>
+          <h2 id="experience-title">Working with people, evidence and moving parts.</h2>
+          <p class="section-intro">Professional, research, teaching and leadership experience across investment, higher education and student communities.</p>
+        </div>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item">
+          <p class="date">June 2025 – August 2026</p>
+          <div>
+            <h3>Assistant to the Founder</h3>
+            <p class="org">Park Capital Management LLC · Tbilisi, Georgia</p>
+            <ul>
+              <li>Supported a cross-border transaction involving ASX-listed Krakatoa Resources and Georgian portfolio company Caucasus Minerals.</li>
+              <li>Helped prepare a contract and supported email negotiations with the Australian team; worked closely with the founder on portfolio and business decisions.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <p class="date">September – December 2024</p>
+          <div>
+            <h3>Researcher</h3>
+            <p class="org">Social Psychology Lab · Trinity College</p>
+            <ul>
+              <li>Contributed to survey research on student AI use, psychometric scale development and social media use and wellbeing.</li>
+              <li>Worked across literature review, item development, data collection, analysis and research writing.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <p class="date">January – May 2025</p>
+          <div>
+            <h3>Research Assistant</h3>
+            <p class="org">ReMIND Lab · Trinity College</p>
+            <ul>
+              <li>Recruited and screened participants, administered neuropsychological test batteries and recorded behavioural data.</li>
+              <li>Contributed to discussions on experimental design and data quality in weekly lab meetings.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <p class="date">January – May 2025</p>
+          <div>
+            <h3>Teaching Assistant, Intermediate French</h3>
+            <p class="org">Trinity College · Hartford, Connecticut</p>
+            <ul>
+              <li>Led small-group practice, held office hours and created supplemental study materials.</li>
+              <li>Tracked coursework and flagged recurring student difficulties to the instructor.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <p class="date">2021 – 2025</p>
+          <div>
+            <h3>Co-President (2024–2025); Social Chair (2021–2023)</h3>
+            <p class="org">International House · Trinity College</p>
+            <ul>
+              <li>Organised 14 cultural events in two months, coordinating logistics and collaboration with other student groups.</li>
+              <li>Built onboarding and handover materials to support continuity between student leadership teams.</li>
+            </ul>
+            <p class="card-meta"><a href="https://trinitytripod.com/arts/senior-spotlight-international-house-presidents-francesco-castagna-and-nini-tsikhistavi/" target="_blank" rel="noopener noreferrer">Read the Trinity Tripod profile <span aria-hidden="true">↗</span></a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="education" aria-labelledby="education-title">
+      <div class="section-heading">
+        <p class="section-label">Education</p>
+        <div>
+          <h2 id="education-title">A foundation in psychology, growing into people analytics.</h2>
+        </div>
+      </div>
+      <div class="education-grid">
+        <article class="plain-card">
+          <p class="card-label">September 2026 – September 2027</p>
           <h3>MSc People Analytics and Human-Centric Management</h3>
-          <p class="muted" style="margin:0">University College London (UCL), London</p>
-          <ul>
-            <li>Modules: People Analytics; Data Visualisation (Python); Strategic HRM; Sustainable Work Design</li>
-            <li>Metivo &times; UCL HR Hackathon (Oct 2026): co-designed and presented a 2028 HR operating model for Metivo (BASF Group), balancing cost targets, AI adoption and employee experience</li>
-          </ul>
-        </div>
-      </div>
-      <div class="row">
-        <div class="when">Sept 2021 &ndash; May 2025</div>
-        <div>
+          <p>University College London (UCL) · London</p>
+          <p>Relevant study: people analytics, data visualisation with Python, strategic HRM and sustainable work design.</p>
+        </article>
+        <article class="plain-card">
+          <p class="card-label">September 2021 – May 2025</p>
           <h3>BSc Psychology</h3>
-          <p class="muted" style="margin:0">Trinity College, Hartford, CT, USA</p>
-          <ul>
-            <li>Faculty Honours (semester GPA 3.67+/4.0) in four semesters</li>
-            <li>Semester abroad at the University of Edinburgh, UK (Sept &ndash; Dec 2022)</li>
-            <li>Modules: Research Design and Analysis; Social Psychology (with Lab); Cultural Psychology</li>
-          </ul>
-        </div>
+          <p>Trinity College · Hartford, Connecticut</p>
+          <p>Faculty Honours in four semesters. Semester abroad at the University of Edinburgh in 2022.</p>
+        </article>
       </div>
-
-      <p class="sub">Experience</p>
-      <div class="row">
-        <div class="when">Jun 2025 &ndash; Aug 2026</div>
-        <div>
-          <h3>Assistant to the Founder</h3>
-          <p class="muted" style="margin:0">Park Capital Management LLC, Tbilisi, Georgia (private investment company)</p>
-          <ul>
-            <li>Supported a cross-border deal for ASX-listed Krakatoa Resources to acquire up to 80% of portfolio company Caucasus Minerals, a Georgian mining exploration business</li>
-            <li>Helped prepare the contract and supported the founder&rsquo;s email negotiations with Krakatoa&rsquo;s Australian team</li>
-            <li>Worked closely with the founder, optimising the portfolio and regularly discussing business decisions</li>
-          </ul>
-        </div>
-      </div>
-      <div class="row">
-        <div class="when">Jan 2025 &ndash; May 2025</div>
-        <div>
-          <h3>Teaching Assistant, Intermediate French</h3>
-          <p class="muted" style="margin:0">Trinity College, Hartford, CT, USA</p>
-          <ul>
-            <li>Held weekly office hours and supported small-group speaking practice for students; created study materials</li>
-            <li>Tracked coursework, sent reminders and flagged common student difficulties to the instructor ahead of exams</li>
-          </ul>
-        </div>
-      </div>
-
-      <p class="sub">Research experience</p>
-      <div class="row">
-        <div class="when">Sept 2024 &ndash; Dec 2024</div>
-        <div>
-          <h3>Researcher</h3>
-          <p class="muted" style="margin:0">Social Psychology Lab, Trinity College</p>
-          <ul>
-            <li>Ran primary research end to end: co-designed and distributed a survey on AI use to undergraduates, then co-wrote the results and implications</li>
-            <li>Wrote theory-based items to develop and test a new psychometric scale measuring student impostor syndrome</li>
-            <li>Helped convert open-ended survey responses into quantitative data in a study on social media use and FoMO</li>
-          </ul>
-        </div>
-      </div>
-      <div class="row">
-        <div class="when">Jan 2025 &ndash; May 2025</div>
-        <div>
-          <h3>Research Assistant</h3>
-          <p class="muted" style="margin:0">ReMIND Lab, Trinity College</p>
-          <ul>
-            <li>Recruited and screened participants for a study on post-concussion cognition in domestic violence survivors</li>
-            <li>Contributed to weekly lab meetings on experimental design and resolving data quality issues</li>
-          </ul>
-        </div>
-      </div>
-
-      <p class="sub">Leadership</p>
-      <div class="row">
-        <div class="when">Sept 2021 &ndash; May 2025</div>
-        <div>
-          <h3>Co-President (2024 &ndash; 2025); Social Chair (2021 &ndash; 2023)</h3>
-          <p class="muted" style="margin:0">International House, Trinity College</p>
-          <ul>
-            <li>Organised 14 cultural events in two months, including The International Show, collaborating with other student organisations</li>
-            <li>Became a trusted first point of contact for newer international students; built close relationships with the board</li>
-          </ul>
-        </div>
-      </div>
-
-      <p class="sub">Skills &amp; interests</p>
-      <dl>
-        <dt>Data &amp; research</dt>
-        <dd>Excel; PowerPoint; SPSS; Python (currently learning, UCL MSc); survey and psychometric scale design; statistical analysis; data visualisation; literature review; report writing</dd>
-        <dt>Software</dt>
-        <dd>Word; Excel; PowerPoint; Google Workspace; Canva</dd>
-        <dt>Languages</dt>
-        <dd>Georgian (native); English, French and Russian (fluent); Spanish (basic)</dd>
-        <dt>Interests</dt>
-        <dd>Music, swimming, writing, international literature, languages, cultural exchange</dd>
-      </dl>
     </section>
 
-    <section id="contact" aria-labelledby="contact-h">
-      <p class="eyebrow"><span id="contact-h" role="heading" aria-level="2">Contact</span></p>
-      <p>The best way to reach me is through LinkedIn.</p>
-      <p><a href="https://www.linkedin.com/in/nino-tsikhistavi" target="_blank" rel="noopener noreferrer"><strong>Nino Tsikhistavi on LinkedIn</strong></a></p>
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="section-heading">
+        <p class="section-label">Skills</p>
+        <div>
+          <h2 id="skills-title">Tools and strengths.</h2>
+        </div>
+      </div>
+      <div class="skill-grid">
+        <article class="plain-card">
+          <h3>Research &amp; analysis</h3>
+          <p>Survey design, psychometric measurement, SPSS, statistical interpretation, literature review and research writing.</p>
+        </article>
+        <article class="plain-card">
+          <h3>Data &amp; communication</h3>
+          <p>Excel, PowerPoint, data visualisation and turning findings into clear recommendations.</p>
+        </article>
+        <article class="plain-card">
+          <h3>People &amp; delivery</h3>
+          <p>Stakeholder communication, cross-cultural collaboration, facilitation, onboarding and event coordination.</p>
+        </article>
+      </div>
     </section>
 
+    <section id="about" aria-labelledby="about-title">
+      <div class="section-heading">
+        <p class="section-label">A little more</p>
+        <div>
+          <h2 id="about-title">Curious about how people and systems work.</h2>
+          <div class="about-copy">
+            <p>I bring together a psychology background and a growing toolkit in people analytics. I enjoy making sense of evidence, asking better questions and helping teams make thoughtful decisions.</p>
+            <p class="language-line"><strong>Languages:</strong> Georgian (native); English, French and Russian (fluent); Spanish (conversational).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="contact-panel">
+        <div>
+          <p class="section-label">Get in touch</p>
+          <h2 id="contact-title">Let’s talk about people, data and better work.</h2>
+          <p>I’m glad to connect with recruiters and teams working across people analytics, research, business analysis and work design. You can reach me on LinkedIn or by email; for a direct message, use the Message option on my LinkedIn profile if it’s available to you.</p>
+        </div>
+        <div class="contact-links">
+          <a class="button" href="https://www.linkedin.com/in/nino-tsikhistavi" target="_blank" rel="noopener noreferrer">Connect or message on LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="mailto:ninotsikhistavi13@gmail.com?subject=Recruiter%20enquiry">Email Nino</a>
+          <p class="contact-email"><a href="mailto:ninotsikhistavi13@gmail.com">ninotsikhistavi13@gmail.com</a><br><a href="mailto:nino.tsikhistavi.26@ucl.ac.uk">nino.tsikhistavi.26@ucl.ac.uk</a></p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 Nino Tsikhistavi</p>
-    <p>Built with the help of generative AI; content and decisions are my own.</p>
+    <div class="footer-inner">
+      <p>© 2026 Nino Tsikhistavi</p>
+      <p>Built with the help of generative AI; content and decisions are my own.</p>
+    </div>
   </footer>
-</div>
 </body>
 </html>
