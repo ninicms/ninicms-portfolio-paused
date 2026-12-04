@@ -6,8 +6,9 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
   <script>
-    if (new URLSearchParams(window.location.search).get("view") === "paper") {
-      document.documentElement.dataset.theme = "paper";
+    const requestedView = new URLSearchParams(window.location.search).get("view");
+    if (requestedView === "paper" || requestedView === "notebook") {
+      document.documentElement.dataset.theme = requestedView;
     }
   </script>
   <title>Nino Tsikhistavi | People Analytics</title>
@@ -500,12 +501,27 @@
     .theme-label-paper,
     .paper-byline,
     .paper-caption { display: none; }
+    .notebook-topbar,
+    .notebook-input,
+    .notebook-output-label { display: none; }
     .theme-return { display: none; }
     .theme-links {
       display: flex;
       flex-wrap: wrap;
       gap: 6px 20px;
     }
+    html[data-theme="paper"] a,
+    html[data-theme="paper"] button,
+    html[data-theme="notebook"] a,
+    html[data-theme="notebook"] button {
+      transition: color .16s ease, background-color .16s ease, border-color .16s ease, text-decoration-thickness .16s ease;
+    }
+    html[data-theme="paper"] .nav-links a:hover,
+    html[data-theme="paper"] .theme-links a:hover,
+    html[data-theme="notebook"] .nav-links a:hover,
+    html[data-theme="notebook"] .theme-links a:hover { color: var(--accent); text-decoration: underline; }
+    html[data-theme="paper"] .theme-return:hover,
+    html[data-theme="notebook"] .theme-return:hover { background: var(--surface); text-decoration: underline; }
 
     html[data-theme="paper"] {
       --bg: #fcfbf8;
@@ -513,13 +529,15 @@
       --text: #30343a;
       --muted: #555b63;
       --accent: #263d58;
+      --surface: #f2f0eb;
       --border: #d8d5ce;
       --focus: #14213d;
+      --serif: "Times New Roman", Times, serif;
       --content: 720px;
       --gutter: 32px;
       --radius: 0px;
     }
-    html[data-theme="paper"] body { font-family: var(--serif); font-size: 17px; line-height: 1.68; }
+    html[data-theme="paper"] body { font: 16px/2 var(--serif); }
     html[data-theme="paper"] .container { width: min(100% - 2 * var(--gutter), 720px); }
     html[data-theme="paper"] .site-header { border-bottom-color: var(--border); }
     html[data-theme="paper"] .header-inner { min-height: 68px; }
@@ -527,31 +545,49 @@
     html[data-theme="paper"] .nav-links { gap: 14px; }
     html[data-theme="paper"] .nav-links a { font-family: var(--sans); font-size: 12px; }
     html[data-theme="paper"] .cv-link { font-family: var(--sans); font-size: 12px; }
+    html[data-theme="paper"] .cv-link,
+    html[data-theme="paper"] .cv-link.outline {
+      padding-inline: 0;
+      border-color: transparent;
+      background: transparent;
+      color: var(--accent);
+      text-decoration: underline;
+    }
     html[data-theme="paper"] main { padding-bottom: 48px; }
     html[data-theme="paper"] .hero {
-      grid-template-columns: minmax(0, 1fr) 180px;
-      gap: 28px;
-      align-items: start;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
       padding-block: 58px 48px;
     }
-    html[data-theme="paper"] .hero-copy-block { grid-column: 1; }
-    html[data-theme="paper"] .portrait-wrap { grid-column: 2; }
+    html[data-theme="paper"] .hero-copy-block { grid-column: 1; text-align: center; }
+    html[data-theme="paper"] .portrait-wrap { grid-column: 1; width: 144px; margin: 0 auto; }
     html[data-theme="paper"] .eyebrow { font-size: 11px; }
-    html[data-theme="paper"] .hero h1 { margin-bottom: 4px; font-size: 52px; }
+    html[data-theme="paper"] .hero h1 {
+      margin-bottom: 4px;
+      font: 700 26px/1.35 var(--serif);
+      letter-spacing: 0;
+    }
     html[data-theme="paper"] .paper-byline {
       display: block;
       margin-bottom: 24px;
       color: var(--muted);
-      font: 400 13px/1.5 var(--sans);
+      font: 400 16px/2 var(--serif);
     }
-    html[data-theme="paper"] .hero-pitch { font-size: 18px; }
-    html[data-theme="paper"] .hero-welcome { font-size: 17px; }
-    html[data-theme="paper"] .hero-copy { font-size: 16px; }
-    html[data-theme="paper"] main > section { padding-block: 38px 44px; }
-    html[data-theme="paper"] .section-title { margin-bottom: 22px; font-size: 30px; }
+    html[data-theme="paper"] .hero-pitch,
+    html[data-theme="paper"] .hero-welcome,
+    html[data-theme="paper"] .hero-copy { text-align: left; font-size: 16px; line-height: 2; }
+    html[data-theme="paper"] .hero-actions { justify-content: center; }
+    html[data-theme="paper"] main > section { border-top: 0; padding-block: 30px 38px; }
+    html[data-theme="paper"] .section-title {
+      margin-bottom: 22px;
+      font: 700 16px/2 var(--serif);
+      letter-spacing: 0;
+      text-align: center;
+    }
     html[data-theme="paper"] .theme-label-default { display: none; }
     html[data-theme="paper"] .theme-label-paper { display: inline; }
-    html[data-theme="paper"] .glance-title { font: italic 15px/1.5 var(--serif); }
+    html[data-theme="paper"] .glance-title { font: italic 16px/2 var(--serif); text-align: left; }
     html[data-theme="paper"] .glance-line {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -562,24 +598,26 @@
       padding: 8px 10px 8px 0;
       border: 0;
       border-bottom: 1px solid var(--border);
-      font: 15px/1.5 var(--serif);
+      font: 16px/2 var(--serif);
     }
     html[data-theme="paper"] .glance-line li:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--border); }
-    html[data-theme="paper"] .focus-line { font-size: 15px; }
+    html[data-theme="paper"] .focus-line { font-size: 16px; line-height: 2; }
     html[data-theme="paper"] .project-feature {
       display: flex;
       flex-direction: column;
       gap: 18px;
       padding-bottom: 26px;
+      border-bottom: 0;
     }
     html[data-theme="paper"] .project-feature > img { width: 100%; }
     html[data-theme="paper"] .project-feature h3,
-    html[data-theme="paper"] .project-row h3 { font-size: 23px; }
+    html[data-theme="paper"] .project-row h3 { font: 700 16px/2 var(--serif); }
     html[data-theme="paper"] .project-feature-copy > p:not(.project-type):not(.project-meta):not(.paper-caption) {
       max-width: none;
       font-size: 16px;
+      line-height: 2;
     }
-    html[data-theme="paper"] .project-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-block: 20px; }
+    html[data-theme="paper"] .project-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-block: 16px; border-bottom: 0; }
     html[data-theme="paper"] .project-thumb,
     html[data-theme="paper"] .project-main,
     html[data-theme="paper"] .project-row .project-meta { grid-column: 1; }
@@ -598,8 +636,11 @@
       color: var(--muted);
       font: italic 14px/1.5 var(--serif);
     }
+    html[data-theme="paper"] .timeline,
+    html[data-theme="paper"] .education-list,
+    html[data-theme="paper"] .skill-list { border-top: 0; }
     html[data-theme="paper"] .timeline-item,
-    html[data-theme="paper"] .education-item { grid-template-columns: 145px minmax(0, 1fr); gap: 22px; }
+    html[data-theme="paper"] .education-item { grid-template-columns: 145px minmax(0, 1fr); gap: 22px; border-bottom: 0; }
     html[data-theme="paper"] .date,
     html[data-theme="paper"] .education-date { grid-column: 1; }
     html[data-theme="paper"] .timeline-copy,
@@ -611,17 +652,24 @@
     html[data-theme="paper"] .education-copy p,
     html[data-theme="paper"] .skill-group p,
     html[data-theme="paper"] .about-copy,
-    html[data-theme="paper"] .contact-layout { font-size: 16px; }
+    html[data-theme="paper"] .contact-layout { font-size: 16px; line-height: 2; }
     html[data-theme="paper"] .skill-list { grid-template-columns: 1fr; gap: 0; }
-    html[data-theme="paper"] .skill-group { padding-block: 16px; border-bottom: 1px solid var(--border); }
+    html[data-theme="paper"] .skill-group { padding-block: 12px; border-bottom: 0; }
     html[data-theme="paper"] .about-copy { grid-column: 1 / -1; max-width: 620px; }
+    html[data-theme="paper"] .language-line { border-top: 0; }
     html[data-theme="paper"] .contact-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
     html[data-theme="paper"] .contact-layout h2,
     html[data-theme="paper"] .contact-copy,
     html[data-theme="paper"] .contact-links { grid-column: 1; }
+    html[data-theme="paper"] .contact-layout h2 {
+      margin: 0 0 22px;
+      font: 700 16px/2 var(--serif);
+      text-align: center;
+    }
     html[data-theme="paper"] .contact-links { flex-direction: row; flex-wrap: wrap; gap: 8px 18px; }
     html[data-theme="paper"] .footer-inner { flex-direction: column; align-items: flex-start; font-family: var(--sans); }
-    html[data-theme="paper"] .theme-return {
+    html[data-theme="paper"] .theme-return,
+    html[data-theme="notebook"] .theme-return {
       position: fixed;
       z-index: 20;
       right: 20px;
@@ -643,12 +691,10 @@
     }
     @media (max-width: 760px) {
       html[data-theme="paper"] { --gutter: 20px; }
-      html[data-theme="paper"] .hero { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 42px 38px; }
+      html[data-theme="paper"] .hero { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-block: 42px 38px; }
       html[data-theme="paper"] .hero-copy-block,
       html[data-theme="paper"] .portrait-wrap { grid-column: 1; }
-      html[data-theme="paper"] .portrait-wrap { width: min(100%, 300px); }
-      html[data-theme="paper"] .portrait { max-height: 330px; object-fit: cover; object-position: center 35%; }
-      html[data-theme="paper"] .hero h1 { font-size: 44px; }
+      html[data-theme="paper"] .portrait-wrap { width: 120px; }
       html[data-theme="paper"] main > section { padding-block: 34px 38px; }
       html[data-theme="paper"] .timeline-item,
       html[data-theme="paper"] .education-item { grid-template-columns: minmax(0, 1fr); gap: 4px; }
@@ -664,13 +710,170 @@
       html[data-theme="paper"] .glance-line { grid-template-columns: 1fr; }
       html[data-theme="paper"] .glance-line li:nth-child(even) { padding-left: 0; border-left: 0; }
     }
+    html[data-theme="notebook"] body { color: var(--text); font-family: var(--sans); }
+    html[data-theme="notebook"] .notebook-topbar {
+      display: block;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font: 400 12px/1.4 var(--mono);
+    }
+    html[data-theme="notebook"] .notebook-topbar-inner {
+      display: flex;
+      min-height: 42px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    html[data-theme="notebook"] .notebook-status { white-space: nowrap; }
+    html[data-theme="notebook"] .notebook-status-dot { color: #68717d; }
+    html[data-theme="notebook"] main { padding-bottom: 64px; }
+    html[data-theme="notebook"] .hero {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 14px 18px;
+      align-items: start;
+      padding-block: 42px 48px;
+    }
+    html[data-theme="notebook"] .hero .notebook-input,
+    html[data-theme="notebook"] main > section .notebook-input { grid-column: 1 / -1; }
+    html[data-theme="notebook"] .hero-copy-block,
+    html[data-theme="notebook"] .portrait-wrap { grid-column: 2; }
+    html[data-theme="notebook"] .portrait-wrap { width: min(100%, 360px); }
+    html[data-theme="notebook"] .hero h1 { font-size: clamp(42px, 5vw, 62px); }
+    html[data-theme="notebook"] main > section {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 14px 18px;
+      padding-block: 38px 48px;
+    }
+    html[data-theme="notebook"] main > section > :not(.notebook-input) { grid-column: 2; min-width: 0; }
+    html[data-theme="notebook"] .notebook-input {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+      margin: 0;
+    }
+    html[data-theme="notebook"] .notebook-prompt {
+      padding-top: 11px;
+      color: var(--muted);
+      font: 400 12px/1.5 var(--mono);
+      text-align: right;
+      white-space: nowrap;
+    }
+    html[data-theme="notebook"] .notebook-input code {
+      display: block;
+      min-width: 0;
+      padding: 11px 14px;
+      overflow: hidden;
+      border: 1px solid #d6e2ec;
+      border-radius: 3px;
+      background: #f6f8fa;
+      color: var(--text);
+      font: 400 16px/1.55 var(--mono);
+      overflow-wrap: anywhere;
+      animation: notebook-type .6s steps(36, end) both;
+    }
+    html[data-theme="notebook"] .notebook-function { color: #1f5fad; font-size: 18px; font-weight: 600; }
+    html[data-theme="notebook"] .notebook-string { color: #2e7d32; font-size: 12px; }
+    html[data-theme="notebook"] .notebook-comment { color: #5b6575; font-size: 12px; }
+    html[data-theme="notebook"] .section-title,
+    html[data-theme="notebook"] .contact-layout h2 {
+      position: absolute !important;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    html[data-theme="notebook"] .notebook-output-label {
+      display: block;
+      margin: 0 0 8px;
+      color: var(--muted);
+      font: 400 12px/1.5 var(--mono);
+    }
+    html[data-theme="notebook"] .hero > :not(.notebook-input),
+    html[data-theme="notebook"] main > section > :not(.notebook-input) {
+      opacity: 0;
+      animation: notebook-output .24s ease .6s forwards;
+    }
+    html[data-theme="notebook"] .glance-line {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--border);
+    }
+    html[data-theme="notebook"] .glance-line li,
+    html[data-theme="notebook"] .glance-line li:first-child {
+      padding: 9px 12px 9px 0;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
+    }
+    html[data-theme="notebook"] .glance-line li:nth-child(even) {
+      padding-left: 12px;
+      border-left: 1px solid var(--border);
+    }
+    html[data-theme="notebook"] .project-feature { display: flex; flex-direction: column; gap: 16px; }
+    html[data-theme="notebook"] .project-feature .notebook-output-label { margin-bottom: -8px; }
+    html[data-theme="notebook"] .project-row { align-items: start; }
+    html[data-theme="notebook"] .project-main,
+    html[data-theme="notebook"] .project-thumb { min-width: 0; }
+    html[data-theme="notebook"] .about-layout { grid-template-columns: minmax(0, 1fr); }
+    html[data-theme="notebook"] .about-copy { grid-column: 1; }
+    html[data-theme="notebook"] .project-thumb .notebook-output-label { margin-bottom: 7px; }
+    html[data-theme="notebook"] .footer-inner { font-family: var(--sans); }
+    @keyframes notebook-type {
+      from { clip-path: inset(0 100% 0 0); }
+      to { clip-path: inset(0 0 0 0); }
+    }
+    @keyframes notebook-output {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @media (max-width: 760px) {
+      html[data-theme="notebook"] main > section,
+      html[data-theme="notebook"] .hero { grid-template-columns: 52px minmax(0, 1fr); gap: 12px; }
+      html[data-theme="notebook"] .notebook-input { grid-template-columns: 52px minmax(0, 1fr); gap: 12px; }
+      html[data-theme="notebook"] .hero-copy-block,
+      html[data-theme="notebook"] .portrait-wrap { grid-column: 2; }
+      html[data-theme="notebook"] .portrait-wrap { width: min(100%, 300px); }
+      html[data-theme="notebook"] .project-row,
+      html[data-theme="notebook"] .project-row:not(.has-image) { grid-template-columns: minmax(0, 1fr); }
+      html[data-theme="notebook"] .project-thumb,
+      html[data-theme="notebook"] .project-main,
+      html[data-theme="notebook"] .project-row .project-meta { grid-column: 1; }
+    }
+    @media (max-width: 420px) {
+      html[data-theme="notebook"] .glance-line { grid-template-columns: minmax(0, 1fr); }
+      html[data-theme="notebook"] .glance-line li:nth-child(even) { padding-left: 0; border-left: 0; }
+      html[data-theme="notebook"] .notebook-status { font-size: 10px; }
+      html[data-theme="notebook"] .notebook-input code { font-size: 14px; }
+      html[data-theme="notebook"] .notebook-function { font-size: 15px; }
+      html[data-theme="notebook"] .notebook-string,
+      html[data-theme="notebook"] .notebook-comment { font-size: 10px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html.theme-transition body { animation: none; }
+      html[data-theme="paper"] a,
+      html[data-theme="paper"] button,
+      html[data-theme="notebook"] a,
+      html[data-theme="notebook"] button { transition: none; }
+      html[data-theme="notebook"] .notebook-input code,
+      html[data-theme="notebook"] .hero > :not(.notebook-input),
+      html[data-theme="notebook"] main > section > :not(.notebook-input) { animation: none; opacity: 1; }
     }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="notebook-topbar" aria-label="Notebook status">
+    <div class="notebook-topbar-inner container">
+      <span>nino_tsikhistavi.ipynb</span>
+      <span class="notebook-status">Python 3 <span class="notebook-status-dot" aria-hidden="true">●</span> Idle</span>
+    </div>
+  </div>
   <header class="site-header">
     <div class="header-inner container">
       <a class="wordmark" href="#home">Nino Tsikhistavi</a>
@@ -694,6 +897,10 @@
 
   <main id="main" class="container">
     <header class="hero" id="home">
+      <div class="notebook-input" aria-hidden="true">
+        <span class="notebook-prompt">In [1]:</span>
+        <code><span class="notebook-function">profile</span>() <span class="notebook-comment"># people, data and better work</span></code>
+      </div>
       <div class="hero-copy-block">
         <p class="eyebrow">People analytics · London</p>
         <h1>Nino Tsikhistavi</h1>
@@ -716,18 +923,11 @@
       </figure>
     </header>
 
-    <section id="glance" aria-labelledby="glance-title">
-      <h2 class="section-title glance-title" id="glance-title"><span class="theme-label-default">At a glance</span><span class="theme-label-paper">Table 1. At a glance</span></h2>
-      <ul class="glance-line">
-        <li><strong>5</strong> selected projects</li>
-        <li><strong>2</strong> research labs</li>
-        <li><strong>5</strong> languages: Georgian, English, French, Russian, Spanish</li>
-        <li><strong>3</strong> countries: Georgia, US, UK</li>
-      </ul>
-      <p class="focus-line"><strong>Research &amp; insight:</strong> Survey design, analysis and clear reporting · <strong>People &amp; organisations:</strong> Employee experience, HR and work design · <strong>Collaboration:</strong> Cross-cultural work, teaching and leadership</p>
-    </section>
-
     <section id="about" aria-labelledby="about-title">
+      <div class="notebook-input" aria-hidden="true">
+        <span class="notebook-prompt">In [2]:</span>
+        <code><span class="notebook-function">about</span>()</code>
+      </div>
       <h2 class="section-title" id="about-title"><span class="theme-label-default">About</span><span class="theme-label-paper">1. Abstract</span></h2>
       <div class="about-layout">
         <div class="about-copy">
@@ -737,11 +937,32 @@
       </div>
     </section>
 
+    <section id="glance" aria-labelledby="glance-title">
+      <div class="notebook-input" aria-hidden="true">
+        <span class="notebook-prompt">In [3]:</span>
+        <code><span class="notebook-function">at_a_glance</span>()</code>
+      </div>
+      <h2 class="section-title glance-title" id="glance-title"><span class="theme-label-default">At a glance</span><span class="theme-label-paper">Table 1. At a glance</span></h2>
+      <p class="notebook-output-label" aria-hidden="true">Out [3]:</p>
+      <ul class="glance-line">
+        <li><strong>5</strong> selected projects</li>
+        <li><strong>2</strong> research labs</li>
+        <li><strong>5</strong> languages: Georgian, English, French, Russian, Spanish</li>
+        <li><strong>3</strong> countries: Georgia, US, UK</li>
+      </ul>
+      <p class="focus-line"><strong>Research &amp; insight:</strong> Survey design, analysis and clear reporting · <strong>People &amp; organisations:</strong> Employee experience, HR and work design · <strong>Collaboration:</strong> Cross-cultural work, teaching and leadership</p>
+    </section>
+
     <section id="work" aria-labelledby="work-title">
+      <div class="notebook-input" aria-hidden="true">
+        <span class="notebook-prompt">In [4]:</span>
+        <code><span class="notebook-function">selected_work</span>(<span class="notebook-string">"selected projects"</span>)</code>
+      </div>
       <h2 class="section-title" id="work-title"><span class="theme-label-default">Selected work</span><span class="theme-label-paper">2. Results</span></h2>
       <p class="section-intro">A few examples of how I bring structure to complex questions, work with evidence and communicate ideas.</p>
 
       <article class="project-feature">
+        <p class="notebook-output-label" aria-hidden="true">Out [4]:</p>
         <img src="assets/early-resignation-chart.jpg" alt="Early resignation rates by recruitment source in a course case dataset, with eligible-hire counts" width="820" height="424" loading="lazy" decoding="async">
         <div class="project-feature-copy">
           <p class="project-type">People analytics · UCL course case</p>
@@ -755,6 +976,7 @@
       <ol class="project-list">
         <li class="project-row">
           <div class="project-main">
+            <p class="notebook-output-label" aria-hidden="true">Out [5]:</p>
             <h3>A future-ready HR operating model</h3>
             <p class="project-summary">Co-designed and presented a 2028 HR operating model, balancing cost targets, AI adoption and employee experience as part of a UCL hackathon team.</p>
             <p class="paper-caption">Figure 2. A future-ready HR operating model.</p>
@@ -763,6 +985,7 @@
         </li>
         <li class="project-row">
           <div class="project-main">
+            <p class="notebook-output-label" aria-hidden="true">Out [6]:</p>
             <h3>Understanding student engagement with AI</h3>
             <p class="project-summary">Co-designed and distributed an undergraduate survey, contributed to SPSS analysis and interpretation, and helped turn findings into a written discussion and recommendations.</p>
             <p class="paper-caption">Figure 3. Understanding student engagement with AI.</p>
@@ -771,6 +994,7 @@
         </li>
         <li class="project-row">
           <div class="project-main">
+            <p class="notebook-output-label" aria-hidden="true">Out [7]:</p>
             <h3>From psychological theory to survey measures</h3>
             <p class="project-summary">Developed and tested survey items for a student impostor-syndrome scale, and contributed to research on social media use and wellbeing.</p>
             <p class="paper-caption">Figure 4. From psychological theory to survey measures.</p>
@@ -779,6 +1003,7 @@
         </li>
         <li class="project-row has-image">
           <div class="project-thumb">
+            <p class="notebook-output-label" aria-hidden="true">Out [8]:</p>
             <img src="assets/big-mac-index-chart.jpg" alt="Big Mac valuation by country compared with the US dollar, July 2026" width="660" height="746" loading="lazy" decoding="async">
           </div>
           <div class="project-main">
@@ -797,6 +1022,10 @@
     </section>
 
     <section id="experience" aria-labelledby="experience-title">
+      <div class="notebook-input" aria-hidden="true">
+        <span class="notebook-prompt">In [5]:</span>
+        <code><span class="notebook-function">experience</span>()</code>
+      </div>
       <h2 class="section-title" id="experience-title"><span class="theme-label-default">Experience</span><span class="theme-label-paper">3. Prior work</span></h2>
       <p class="section-intro">Professional, research, teaching and leadership experience across investment, higher education and student communities.</p>
       <div class="timeline">
@@ -860,6 +1089,10 @@
     </section>
 
     <section id="education" aria-labelledby="education-title">
+      <div class="notebook-input" aria-hidden="true">
+        <span class="notebook-prompt">In [6]:</span>
+        <code><span class="notebook-function">education</span>()</code>
+      </div>
       <h2 class="section-title" id="education-title"><span class="theme-label-default">Education</span><span class="theme-label-paper">4. Education</span></h2>
       <div class="education-list">
         <article class="education-item">
@@ -882,6 +1115,10 @@
     </section>
 
     <section id="skills" aria-labelledby="skills-title">
+      <div class="notebook-input" aria-hidden="true">
+        <span class="notebook-prompt">In [7]:</span>
+        <code><span class="notebook-function">skills</span>()</code>
+      </div>
       <h2 class="section-title" id="skills-title"><span class="theme-label-default">Skills</span><span class="theme-label-paper">5. Methods</span></h2>
       <div class="skill-list">
         <article class="skill-group">
@@ -900,6 +1137,10 @@
     </section>
 
     <section id="contact" aria-labelledby="contact-title">
+      <div class="notebook-input" aria-hidden="true">
+        <span class="notebook-prompt">In [8]:</span>
+        <code><span class="notebook-function">contact</span>()</code>
+      </div>
       <div class="contact-layout">
         <h2 id="contact-title"><span class="theme-label-default">Contact</span><span class="theme-label-paper">6. Correspondence</span></h2>
         <p class="contact-copy">I’m glad to connect with recruiters and teams working across people analytics, research, business analysis and work design. You can reach me on LinkedIn or by email; for a direct message, use the Message option on my LinkedIn profile if it’s available to you.</p>
@@ -920,6 +1161,7 @@
       <p class="footer-note">Built with the help of generative AI; content and decisions are my own.</p>
       <nav class="theme-links" aria-label="Alternative page views">
         <a href="?view=paper" data-view-link="paper">Read this page as a research paper</a>
+        <a href="?view=notebook" data-view-link="notebook">Open as a Python notebook</a>
       </nav>
     </div>
   </footer>
@@ -957,10 +1199,10 @@
     let themeTransitionTimer;
 
     function setTheme(theme, updateAddress = false) {
-      const nextTheme = theme === "paper" ? "paper" : "default";
+      const nextTheme = theme === "paper" || theme === "notebook" ? theme : "default";
       if (updateAddress) {
         const address = new URL(window.location.href);
-        if (nextTheme === "paper") address.searchParams.set("view", "paper");
+        if (nextTheme === "paper" || nextTheme === "notebook") address.searchParams.set("view", nextTheme);
         else address.searchParams.delete("view");
         window.history.pushState({}, "", address);
       }
