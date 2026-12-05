@@ -235,7 +235,10 @@
       padding-block: 4px 34px;
       border-bottom: 1px solid var(--border);
     }
-    .project-feature > img { grid-column: 1 / span 5; }
+    .project-feature-image {
+      grid-column: 1 / span 5;
+      margin: 0;
+    }
     .project-feature img {
       width: 100%;
       height: auto;
@@ -271,7 +274,7 @@
       padding-block: 22px;
       border-bottom: 1px solid var(--border);
     }
-    .project-thumb { grid-column: 1 / span 2; }
+    .project-thumb { grid-column: 1 / span 2; margin: 0; }
     .project-thumb img {
       width: 100%;
       height: 108px;
@@ -391,7 +394,7 @@
       .hero-copy-block { grid-column: 1 / span 7; }
       .portrait-wrap { grid-column: 9 / -1; }
       .project-feature { gap: 24px; }
-      .project-feature > img { grid-column: 1 / span 6; }
+      .project-feature-image { grid-column: 1 / span 6; }
       .project-feature-copy { grid-column: 7 / -1; }
       .project-row { gap: 18px; }
       .project-row:not(.has-image) .project-main { grid-column: 1 / span 7; }
@@ -458,9 +461,9 @@
       .glance-line li { padding: 5px 12px; }
       .glance-line li:first-child { padding-left: 0; }
       .project-feature { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-bottom: 26px; }
-      .project-feature > img,
+      .project-feature-image,
       .project-feature-copy { grid-column: 1; }
-      .project-feature img { max-height: 280px; object-fit: cover; object-position: top; }
+      .project-feature-image img { max-height: 280px; object-fit: cover; object-position: top; }
       .project-row,
       .project-row:not(.has-image) { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-block: 18px; }
       .project-thumb,
@@ -500,15 +503,140 @@
 
     .theme-label-paper,
     .paper-byline,
-    .paper-caption { display: none; }
+    .paper-caption,
+    .paper-glance-table { display: none; }
     .notebook-topbar,
     .notebook-input,
     .notebook-output-label { display: none; }
     .theme-return { display: none; }
-    .theme-links {
+    .notebook-cell-output { display: contents; }
+    .paper-scene,
+    .paper-book { display: contents; }
+    .paper-stationery,
+    .paper-staple,
+    .paper-turn-instructions,
+    .view-transition-surface { display: none; }
+    .view-switch-placement { margin: 12px 0 0; }
+    .view-switch-link {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--border);
+      color: var(--accent);
+      font: 500 12px/1.5 var(--mono);
+      text-decoration: none;
+      transition: border-color .2s ease, color .2s ease;
+    }
+    .view-switch-link::after {
+      position: absolute;
+      right: 0;
+      bottom: -1px;
+      left: 0;
+      height: 2px;
+      transform: scaleX(0);
+      transform-origin: left center;
+      background: currentColor;
+      content: "";
+      transition: transform .24s cubic-bezier(.2,.8,.2,1);
+    }
+    .view-switch-link:hover::after,
+    .view-switch-link:focus-visible::after { transform: scaleX(1); }
+    .view-pager {
+      position: fixed;
+      z-index: 22;
+      bottom: 20px;
+      left: 20px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px 20px;
+      min-height: 48px;
+      align-items: center;
+      gap: 5px;
+      padding: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .view-pager button {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 2px;
+      background: transparent;
+      color: var(--accent);
+      font: 400 23px/1 var(--serif);
+      cursor: pointer;
+    }
+    .view-pager button:hover:not(:disabled) { text-decoration: underline; }
+    .view-pager button:disabled { color: var(--muted); opacity: .42; cursor: default; }
+    .view-pager-label {
+      display: grid;
+      min-width: 108px;
+      gap: 2px;
+      text-align: center;
+    }
+    .view-pager-name { color: var(--ink); font: 500 11px/1.25 var(--mono); }
+    .view-pager-count { color: var(--muted); font: 400 9px/1.2 var(--mono); }
+    .paper-page-nav { display: none; }
+    html[data-theme="paper"] .view-switch-link[data-view-link="paper"],
+    html[data-theme="notebook"] .view-switch-link[data-view-link="notebook"] { display: none; }
+    html[data-theme="default"] .scroll-reveal {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+      transition: opacity .56s cubic-bezier(.2,.65,.3,1), transform .56s cubic-bezier(.2,.65,.3,1);
+    }
+    html[data-theme="default"] .scroll-reveal.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    .view-transition-surface {
+      position: fixed;
+      z-index: 1000;
+      inset: 0;
+      overflow: hidden;
+      background: #fff;
+      pointer-events: none;
+      transform: translate3d(100%, 0, 0);
+      will-change: transform;
+    }
+    .view-transition-surface::after {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #14213d;
+      font: 500 12px/1.5 var(--mono);
+      letter-spacing: .12em;
+      content: "PORTFOLIO";
+    }
+    html.view-transitioning .view-transition-surface {
+      display: block;
+      animation: view-swipe .82s cubic-bezier(.72,0,.28,1) both;
+    }
+    html.view-to-notebook .view-transition-surface {
+      background: #111820;
+    }
+    html.view-to-default .view-transition-surface {
+      background: #fff;
+    }
+    html.view-to-paper .view-transition-surface { background: #fcfbf8; }
+    html.view-to-paper .view-transition-surface::after { color: #263d58; content: "RESEARCH PAPER"; }
+    html.view-to-notebook .view-transition-surface::after { color: #d3dde7; content: "PYTHON NOTEBOOK"; }
+    html.view-to-default .view-transition-surface::after { content: "PORTFOLIO"; }
+    @keyframes view-swipe {
+      0% { transform: translate3d(100%, 0, 0); }
+      42%, 58% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-100%, 0, 0); }
+    }
+    .paper-page-nav {
+      display: none;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font: 400 11px/1.5 var(--mono);
     }
     html[data-theme="paper"] a,
     html[data-theme="paper"] button,
@@ -517,9 +645,8 @@
       transition: color .16s ease, background-color .16s ease, border-color .16s ease, text-decoration-thickness .16s ease;
     }
     html[data-theme="paper"] .nav-links a:hover,
-    html[data-theme="paper"] .theme-links a:hover,
     html[data-theme="notebook"] .nav-links a:hover,
-    html[data-theme="notebook"] .theme-links a:hover { color: var(--accent); text-decoration: underline; }
+    html[data-theme="notebook"] .view-switch-link:hover { color: var(--accent); text-decoration: underline; }
     html[data-theme="paper"] .theme-return:hover,
     html[data-theme="notebook"] .theme-return:hover { background: var(--surface); text-decoration: underline; }
 
@@ -536,6 +663,308 @@
       --content: 720px;
       --gutter: 32px;
       --radius: 0px;
+    }
+    html[data-theme="paper"] body { background: #4b3020; }
+    html[data-theme="paper"] .paper-scene {
+      position: relative;
+      display: block;
+      min-height: 100vh;
+      padding: 54px 20px 36px;
+      isolation: isolate;
+      perspective: 1500px;
+      background-color: #4b3020;
+      background-image:
+        repeating-linear-gradient(2deg, transparent 0 112px, rgb(24 14 8 / 13%) 113px 114px, transparent 118px 250px),
+        repeating-linear-gradient(2deg, rgb(236 207 174 / 3.5%) 0 1px, transparent 1px 30px);
+      background-size: 100% 720px, 100% 240px;
+    }
+    html[data-theme="paper"] .paper-turn-instructions {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      z-index: 3;
+      display: block;
+      width: min(calc(100% - 40px), 700px);
+      margin: 0;
+      transform: translateX(-50%);
+      color: #f0dfc7;
+      font: 400 11px/1.5 var(--mono);
+      letter-spacing: .02em;
+      text-align: center;
+    }
+    html[data-theme="paper"] .paper-book {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 700px);
+      margin: 0 auto;
+      transform: rotateX(2.2deg) rotateZ(-.55deg);
+      transform-origin: center center;
+      transform-style: preserve-3d;
+    }
+    html[data-theme="paper"] .paper-book::before {
+      position: absolute;
+      z-index: 0;
+      top: 27px;
+      right: 5.4%;
+      bottom: 9px;
+      left: 5.4%;
+      transform: translate(5px, 8px) rotate(.24deg);
+      border: 1px solid #c9c1b2;
+      background: repeating-linear-gradient(0deg, #eeeae1 0 2px, #d6d0c4 3px, #f5f2ea 4px);
+      box-shadow: 0 34px 46px rgb(15 8 5 / 46%), 0 4px 8px rgb(15 8 5 / 28%);
+      content: "";
+      pointer-events: none;
+    }
+    html[data-theme="paper"] .paper-book::after {
+      position: absolute;
+      z-index: 0;
+      top: 24px;
+      right: 5.7%;
+      bottom: 11px;
+      left: 5.7%;
+      transform: translate(2px, 4px) rotate(.12deg);
+      border: 1px solid #d5d0c5;
+      background: repeating-linear-gradient(0deg, #f5f2ea 0 2px, #ded9ce 3px, #faf8f2 4px);
+      content: "";
+      pointer-events: none;
+    }
+    html[data-theme="paper"] .paper-stationery {
+      position: absolute;
+      z-index: 1;
+      display: block;
+      inset: 0;
+      pointer-events: none;
+    }
+    html[data-theme="paper"] .paper-staple {
+      position: absolute;
+      z-index: 8;
+      top: 24px;
+      left: 44px;
+      display: block;
+      width: 23px;
+      height: 8px;
+      transform: rotate(-32deg);
+      border: 1px solid #838a8d;
+      border-bottom: 0;
+      border-radius: 3px 3px 0 0;
+      background: linear-gradient(180deg, #d6d8d6, #9ea3a3);
+      box-shadow: 0 1px 2px rgb(34 29 22 / 35%);
+      pointer-events: none;
+    }
+    html[data-theme="paper"] .paper-staple::before,
+    html[data-theme="paper"] .paper-staple::after {
+      position: absolute;
+      bottom: -4px;
+      width: 2px;
+      height: 5px;
+      background: linear-gradient(90deg, #818789, #c6c9c7);
+      content: "";
+    }
+    html[data-theme="paper"] .paper-staple::before { left: 1px; }
+    html[data-theme="paper"] .paper-staple::after { right: 1px; }
+    html[data-theme="paper"] .desk-pencil {
+      position: absolute;
+      top: 230px;
+      right: calc(50% - 435px);
+      width: 14px;
+      height: 184px;
+      transform: rotate(24deg);
+      border: 1px solid #9a7047;
+      border-radius: 4px 4px 2px 2px;
+      background: repeating-linear-gradient(90deg, #9a7047 0 1px, #d6b17b 2px 4px, #bd905d 5px 10px, #e2c697 11px 12px, #a77a4f 13px 14px);
+      box-shadow: 3px 9px 14px rgb(15 8 5 / 34%);
+    }
+    html[data-theme="paper"] .pencil-eraser {
+      position: absolute;
+      right: 0;
+      top: -11px;
+      left: 0;
+      height: 13px;
+      border: 1px solid #8a6054;
+      border-radius: 5px 5px 2px 2px;
+      background: linear-gradient(90deg, #9d6d5e, #c18b7a 45%, #936354);
+    }
+    html[data-theme="paper"] .pencil-ferrule {
+      position: absolute;
+      top: 2px;
+      right: 0;
+      left: 0;
+      height: 9px;
+      border-block: 1px solid #8e8d88;
+      background: repeating-linear-gradient(0deg, #b7b6af 0 2px, #d4d2cb 3px 4px);
+    }
+    html[data-theme="paper"] .pencil-lead {
+      position: absolute;
+      right: 0;
+      bottom: -11px;
+      left: 0;
+      height: 12px;
+      background: linear-gradient(90deg, #bd9b6b, #39332e 52%, #ad8b5e);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+    html[data-theme="paper"] .paper-page {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: min(100%, 760px);
+      min-height: min(74vh, 850px);
+      max-height: calc(100vh - 116px);
+      margin: 0 auto 28px;
+      padding: 72px 72px 68px;
+      overflow: auto;
+      border: 1px solid #e6e1d6;
+      background:
+        repeating-linear-gradient(0deg, rgb(105 88 64 / 1.2%) 0 1px, transparent 1px 4px),
+        linear-gradient(90deg, rgb(142 121 89 / 6%), transparent 11%, transparent 90%, rgb(142 121 89 / 5%)),
+        linear-gradient(180deg, #fffefa, #fcfaf5 70%, #f9f6ef);
+      box-shadow: 0 30px 56px rgb(15 8 5 / 34%), 0 5px 12px rgb(15 8 5 / 24%);
+      scrollbar-color: #b6a58c #eeeae1;
+      scrollbar-width: thin;
+      font-kerning: normal;
+      text-rendering: optimizeLegibility;
+    }
+    html[data-theme="paper"] .paper-page::after {
+      position: absolute;
+      z-index: 8;
+      inset: 0;
+      transform: rotateY(180deg);
+      border: 1px solid #e4dfd4;
+      background: linear-gradient(90deg, #eee9dd, #f8f5ed 16%, #f1ede4);
+      content: "";
+      pointer-events: none;
+      backface-visibility: hidden;
+    }
+    html[data-theme="paper"].paper-pagination .paper-page::before {
+      position: absolute;
+      z-index: 7;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 25%, rgb(35 25 16 / 20%) 50%, transparent 75%);
+      content: "";
+      opacity: 0;
+      pointer-events: none;
+    }
+    html[data-theme="paper"].paper-pagination .paper-book {
+      aspect-ratio: .835;
+      min-height: 0;
+      margin-block: 0;
+    }
+    html[data-theme="paper"].paper-pagination .paper-book::before {
+      top: 26px;
+      bottom: 12px;
+    }
+    html[data-theme="paper"].paper-pagination .paper-page {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      z-index: 1;
+      width: min(calc(100% - 48px), 620px);
+      height: calc(100% - 36px);
+      min-height: 0;
+      max-height: none;
+      margin: 0;
+      padding: 48px clamp(28px, 6vw, 56px);
+      overflow: auto;
+      visibility: hidden;
+      transform: translateX(-50%);
+      transform-origin: left center;
+      backface-visibility: hidden;
+      transform-style: preserve-3d;
+      touch-action: pan-y;
+    }
+    html[data-theme="paper"].paper-pagination .paper-page.is-current,
+    html[data-theme="paper"].paper-pagination .paper-page.is-next {
+      will-change: transform;
+    }
+    html[data-theme="paper"].paper-pagination .paper-page.is-current {
+      z-index: 3;
+      visibility: visible;
+      transform: translate3d(-50%, 0, 0) rotateZ(-.12deg);
+    }
+    html[data-theme="paper"].paper-pagination .paper-page.is-next {
+      z-index: 2;
+      visibility: visible;
+      transform: translate3d(calc(-50% + 5px), 0, 0) rotateZ(.25deg);
+    }
+    html[data-theme="paper"].paper-pagination .paper-page.is-turning-forward {
+      z-index: 4;
+      visibility: visible;
+      will-change: transform;
+      animation: page-turn-forward 900ms cubic-bezier(.22,.72,.2,1) both;
+    }
+    html[data-theme="paper"].paper-pagination .paper-page.is-turning-back {
+      z-index: 4;
+      visibility: visible;
+      transform-origin: right center;
+      will-change: transform;
+      animation: page-turn-back 900ms cubic-bezier(.22,.72,.2,1) both;
+    }
+    html[data-theme="paper"].paper-pagination .paper-page.is-turning-forward::before,
+    html[data-theme="paper"].paper-pagination .paper-page.is-turning-back::before {
+      will-change: opacity;
+      animation: page-turn-shade 900ms ease-in-out both;
+    }
+    html[data-theme="paper"].paper-pagination .paper-page.is-dragging-forward,
+    html[data-theme="paper"].paper-pagination .paper-page.is-dragging-back {
+      z-index: 4;
+      visibility: visible;
+      animation: none;
+      transition: none;
+    }
+    html[data-theme="paper"].paper-pagination .paper-page.is-dragging-forward {
+      transform-origin: left center;
+      transform: translate3d(-50%, 0, 0) rotateY(var(--drag-angle, 0deg));
+    }
+    html[data-theme="paper"].paper-pagination .paper-page.is-dragging-back {
+      transform-origin: right center;
+      transform: translate3d(-50%, 0, 0) rotateY(var(--drag-angle, 0deg));
+    }
+    html[data-theme="paper"].paper-pagination .paper-page.is-dragging {
+      user-select: none;
+      cursor: grabbing;
+      will-change: transform;
+    }
+    html[data-theme="paper"].paper-pagination .paper-page.is-dragging-forward::before,
+    html[data-theme="paper"].paper-pagination .paper-page.is-dragging-back::before {
+      opacity: var(--drag-shadow-opacity, 0);
+    }
+    html[data-theme="paper"].paper-pagination .paper-page.is-turn-target {
+      z-index: 2;
+      visibility: visible;
+      transform: translate3d(calc(-50% + 5px), 0, 0) rotateZ(.25deg);
+    }
+    html[data-theme="paper"] .site-header,
+    html[data-theme="paper"] .notebook-topbar { display: none; }
+    html[data-theme="paper"] .paper-page-nav {
+      position: absolute;
+      top: 28px;
+      right: 64px;
+      left: 64px;
+      z-index: 5;
+      display: flex;
+      justify-content: space-between;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      color: #777064;
+      font: 400 9px/1.3 var(--serif);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+    html[data-theme="paper"] .paper-running-head { font-variant: small-caps; }
+    html[data-theme="paper"].paper-pagination .paper-page-count { font: 400 10px/1.3 var(--sans); letter-spacing: 0; }
+    @keyframes page-turn-forward {
+      from { transform: translate3d(-50%, 0, 0) rotateY(var(--turn-start-angle, 0deg)); }
+      to { transform: translate3d(-50%, 0, 0) rotateY(-180deg); }
+    }
+    @keyframes page-turn-back {
+      from { transform: translate3d(-50%, 0, 0) rotateY(var(--turn-start-angle, 0deg)); }
+      to { transform: translate3d(-50%, 0, 0) rotateY(180deg); }
+    }
+    @keyframes page-turn-shade {
+      from { opacity: var(--turn-start-shadow, 0); }
+      38% { opacity: .28; }
+      to { opacity: 0; }
     }
     html[data-theme="paper"] body { font: 16px/2 var(--serif); }
     html[data-theme="paper"] .container { width: min(100% - 2 * var(--gutter), 720px); }
@@ -562,7 +991,13 @@
     }
     html[data-theme="paper"] .hero-copy-block { grid-column: 1; text-align: center; }
     html[data-theme="paper"] .portrait-wrap { grid-column: 1; width: 144px; margin: 0 auto; }
-    html[data-theme="paper"] .eyebrow { font-size: 11px; }
+    html[data-theme="paper"] .eyebrow {
+      margin-bottom: 20px;
+      color: var(--text);
+      font: italic 16px/2 var(--serif);
+      letter-spacing: 0;
+      text-transform: none;
+    }
     html[data-theme="paper"] .hero h1 {
       margin-bottom: 4px;
       font: 700 26px/1.35 var(--serif);
@@ -574,6 +1009,7 @@
       color: var(--muted);
       font: 400 16px/2 var(--serif);
     }
+    html[data-theme="paper"] .paper-byline span { display: block; }
     html[data-theme="paper"] .hero-pitch,
     html[data-theme="paper"] .hero-welcome,
     html[data-theme="paper"] .hero-copy { text-align: left; font-size: 16px; line-height: 2; }
@@ -588,19 +1024,42 @@
     html[data-theme="paper"] .theme-label-default { display: none; }
     html[data-theme="paper"] .theme-label-paper { display: inline; }
     html[data-theme="paper"] .glance-title { font: italic 16px/2 var(--serif); text-align: left; }
-    html[data-theme="paper"] .glance-line {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      border-top: 1px solid var(--border);
+    html[data-theme="paper"] .glance-title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
-    html[data-theme="paper"] .glance-line li,
-    html[data-theme="paper"] .glance-line li:first-child {
-      padding: 8px 10px 8px 0;
-      border: 0;
-      border-bottom: 1px solid var(--border);
+    html[data-theme="paper"] .glance-line { display: none; }
+    html[data-theme="paper"] .paper-glance-table {
+      display: table;
+      width: 100%;
+      margin: 0;
+      border-top: 1px solid #252525;
+      border-bottom: 1px solid #252525;
+      border-collapse: collapse;
+      color: var(--text);
+      font: 16px/1.5 var(--serif);
+      text-align: left;
+    }
+    html[data-theme="paper"] .paper-glance-table caption {
+      margin-bottom: 8px;
+      color: var(--ink);
       font: 16px/2 var(--serif);
+      text-align: left;
     }
-    html[data-theme="paper"] .glance-line li:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--border); }
+    html[data-theme="paper"] .paper-glance-table caption strong,
+    html[data-theme="paper"] .paper-glance-table caption em { display: block; }
+    html[data-theme="paper"] .paper-glance-table caption strong { font-weight: 700; }
+    html[data-theme="paper"] .paper-glance-table caption em { margin-top: 4px; font-style: italic; }
+    html[data-theme="paper"] .paper-glance-table thead { border-bottom: 1px solid #555; }
+    html[data-theme="paper"] .paper-glance-table th,
+    html[data-theme="paper"] .paper-glance-table td { padding: 7px 10px; border: 0; vertical-align: top; }
+    html[data-theme="paper"] .paper-glance-table th { font-weight: 700; }
+    html[data-theme="paper"] .paper-glance-table tbody th { width: 42%; font-weight: 400; }
+    html[data-theme="paper"] .paper-glance-table tbody td { text-align: left; }
     html[data-theme="paper"] .focus-line { font-size: 16px; line-height: 2; }
     html[data-theme="paper"] .project-feature {
       display: flex;
@@ -609,7 +1068,31 @@
       padding-bottom: 26px;
       border-bottom: 0;
     }
-    html[data-theme="paper"] .project-feature > img { width: 100%; }
+    html[data-theme="paper"] .project-feature-image { width: 100%; margin: 0; }
+    html[data-theme="paper"] .portrait {
+      padding: 4px;
+      border: 1px solid #d7d0c3;
+      background: #fff;
+      box-shadow: 0 2px 6px rgb(52 43 31 / 14%);
+    }
+    html[data-theme="paper"] .project-feature-image img,
+    html[data-theme="paper"] .project-thumb img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: none;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      object-fit: contain;
+    }
+    html[data-theme="paper"] .project-thumb img {
+      height: auto;
+      max-height: 360px;
+      object-fit: contain;
+      object-position: top;
+    }
     html[data-theme="paper"] .project-feature h3,
     html[data-theme="paper"] .project-row h3 { font: 700 16px/2 var(--serif); }
     html[data-theme="paper"] .project-feature-copy > p:not(.project-type):not(.project-meta):not(.paper-caption) {
@@ -632,9 +1115,14 @@
     }
     html[data-theme="paper"] .paper-caption {
       display: block;
-      margin: 8px 0 0;
+      margin: 0 0 10px;
       color: var(--muted);
-      font: italic 14px/1.5 var(--serif);
+      font: 16px/2 var(--serif);
+    }
+    html[data-theme="paper"] .paper-caption strong,
+    html[data-theme="paper"] .paper-caption em { display: block; }
+    html[data-theme="paper"] .paper-caption strong { color: var(--ink); font-weight: 700; }
+    html[data-theme="paper"] .paper-caption em { margin-top: 2px; font-style: italic; }
     }
     html[data-theme="paper"] .timeline,
     html[data-theme="paper"] .education-list,
@@ -684,13 +1172,31 @@
       font: 500 13px/1.3 var(--sans);
       text-decoration: none;
     }
-    html.theme-transition body { animation: theme-fade .4s ease both; }
-    @keyframes theme-fade {
-      from { opacity: .76; }
-      to { opacity: 1; }
-    }
     @media (max-width: 760px) {
+      html[data-theme="paper"] .view-pager,
+      html[data-theme="notebook"] .view-pager { bottom: 70px; left: 12px; }
       html[data-theme="paper"] { --gutter: 20px; }
+      html[data-theme="paper"] .paper-scene { padding: 58px 10px 40px; }
+      html[data-theme="paper"].paper-pagination .paper-book {
+        aspect-ratio: .78;
+        min-height: 0;
+      }
+      html[data-theme="paper"].paper-pagination .paper-page {
+        top: 12px;
+        width: calc(100% - 24px);
+        height: calc(100% - 24px);
+        padding: 36px 22px 30px;
+      }
+      html[data-theme="paper"] .paper-staple {
+        top: 14px;
+        left: 18px;
+      }
+      html[data-theme="paper"] .paper-page { padding: 48px 22px 36px; }
+      html[data-theme="paper"] .paper-page-nav {
+        top: 18px;
+        right: 22px;
+        left: 22px;
+      }
       html[data-theme="paper"] .hero { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-block: 42px 38px; }
       html[data-theme="paper"] .hero-copy-block,
       html[data-theme="paper"] .portrait-wrap { grid-column: 1; }
@@ -707,27 +1213,71 @@
       html[data-theme="paper"] .theme-return { right: 12px; bottom: 12px; }
     }
     @media (max-width: 420px) {
-      html[data-theme="paper"] .glance-line { grid-template-columns: 1fr; }
-      html[data-theme="paper"] .glance-line li:nth-child(even) { padding-left: 0; border-left: 0; }
+      html[data-theme="paper"].paper-pagination .paper-book { aspect-ratio: .785; }
     }
-    html[data-theme="notebook"] body { color: var(--text); font-family: var(--sans); }
+    html[data-theme="notebook"] {
+      color-scheme: dark;
+      --bg: #111820;
+      --ink: #e6edf3;
+      --text: #d3dde7;
+      --muted: #9eacba;
+      --accent: #9cc4ff;
+      --surface: #1b2632;
+      --border: #394958;
+      --focus: #c4dcff;
+      --notebook-gutter: 72px;
+      --notebook-gap: 18px;
+    }
+    html[data-theme="notebook"] body { color: var(--text); background: var(--bg); font-family: var(--sans); }
+    html[data-theme="notebook"] .skip-link { z-index: 40; background: #e6edf3; color: #111820; }
+    html[data-theme="notebook"] .site-header { display: none; }
+    html[data-theme="notebook"] .cv-link,
+    html[data-theme="notebook"] .cv-link:hover,
+    html[data-theme="notebook"] .work-link,
+    html[data-theme="notebook"] .work-link:hover {
+      border-color: #9cc4ff;
+      background: #9cc4ff;
+      color: #111820;
+    }
     html[data-theme="notebook"] .notebook-topbar {
+      position: sticky;
+      z-index: 30;
+      top: 0;
       display: block;
       border-bottom: 1px solid var(--border);
-      background: #fff;
+      background: rgb(17 24 32 / 96%);
       color: var(--muted);
       font: 400 12px/1.4 var(--mono);
+      backdrop-filter: blur(12px);
     }
     html[data-theme="notebook"] .notebook-topbar-inner {
       display: flex;
-      min-height: 42px;
+      min-height: 48px;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
+    html[data-theme="notebook"] .notebook-run-hint {
+      margin: 0 auto;
+      padding-block: 7px 9px;
+      border-top: 1px solid #29333e;
+      color: var(--muted);
+      font: 400 11px/1.5 var(--sans);
+    }
+    html[data-theme="notebook"] .notebook-run-hint kbd {
+      padding: 1px 4px;
+      border: 1px solid #455363;
+      border-radius: 3px;
+      background: #1d232c;
+      color: #e6edf3;
+      font: 400 10px/1.4 var(--mono);
+    }
+    html[data-theme="notebook"] .notebook-path { color: #e6edf3; }
+    html[data-theme="notebook"] .notebook-folder { color: var(--muted); }
     html[data-theme="notebook"] .notebook-status { white-space: nowrap; }
-    html[data-theme="notebook"] .notebook-status-dot { color: #68717d; }
-    html[data-theme="notebook"] main { padding-bottom: 64px; }
+    html[data-theme="notebook"] .notebook-status-dot { color: #78c091; }
+    html[data-theme="notebook"] main { padding-block: 34px 72px; }
+    html[data-theme="notebook"] main > section { border-top-color: #29333e; }
     html[data-theme="notebook"] .hero {
       display: grid;
       grid-template-columns: 72px minmax(0, 1fr);
@@ -754,7 +1304,35 @@
       gap: 18px;
       align-items: start;
       margin: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      cursor: text;
     }
+    html[data-theme="notebook"] .notebook-input:focus-visible code,
+    html[data-theme="notebook"] .notebook-input.is-selected code {
+      border-color: #82c7ff;
+      outline: 1px solid #82c7ff;
+      outline-offset: 1px;
+    }
+    html[data-theme="notebook"] .notebook-input.is-executed code {
+      border-left: 2px solid #78c091;
+      padding-left: 14px;
+    }
+    html[data-theme="notebook"] .notebook-cell-output { display: none; }
+    html[data-theme="notebook"] .notebook-cell-output.is-visible {
+      display: block;
+      animation: notebook-output .24s ease both;
+    }
+    html[data-theme="notebook"] .hero .notebook-cell-output.is-visible {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    html[data-theme="notebook"] .hero > .notebook-cell-output { grid-column: 2; }
+    html[data-theme="notebook"] .hero .notebook-cell-output > .hero-copy-block,
+    html[data-theme="notebook"] .hero .notebook-cell-output > .portrait-wrap { grid-column: 1; }
     html[data-theme="notebook"] .notebook-prompt {
       padding-top: 11px;
       color: var(--muted);
@@ -765,19 +1343,19 @@
     html[data-theme="notebook"] .notebook-input code {
       display: block;
       min-width: 0;
-      padding: 11px 14px;
+      padding: 12px 15px;
       overflow: hidden;
-      border: 1px solid #d6e2ec;
-      border-radius: 3px;
-      background: #f6f8fa;
+      border: 1px solid #303a46;
+      border-radius: 4px;
+      background: #1d232c;
       color: var(--text);
       font: 400 16px/1.55 var(--mono);
       overflow-wrap: anywhere;
       animation: notebook-type .6s steps(36, end) both;
     }
-    html[data-theme="notebook"] .notebook-function { color: #1f5fad; font-size: 18px; font-weight: 600; }
-    html[data-theme="notebook"] .notebook-string { color: #2e7d32; font-size: 12px; }
-    html[data-theme="notebook"] .notebook-comment { color: #5b6575; font-size: 12px; }
+    html[data-theme="notebook"] .notebook-function { color: #82c7ff; font-size: 18px; font-weight: 600; }
+    html[data-theme="notebook"] .notebook-string { color: #a5d6a7; font-size: 12px; }
+    html[data-theme="notebook"] .notebook-comment { color: #a9b5c2; font-size: 12px; }
     html[data-theme="notebook"] .section-title,
     html[data-theme="notebook"] .contact-layout h2 {
       position: absolute !important;
@@ -790,15 +1368,13 @@
     }
     html[data-theme="notebook"] .notebook-output-label {
       display: block;
-      margin: 0 0 8px;
+      width: var(--notebook-gutter);
+      margin: 0 0 8px calc(-1 * (var(--notebook-gutter) + var(--notebook-gap)));
       color: var(--muted);
       font: 400 12px/1.5 var(--mono);
+      text-align: right;
     }
-    html[data-theme="notebook"] .hero > :not(.notebook-input),
-    html[data-theme="notebook"] main > section > :not(.notebook-input) {
-      opacity: 0;
-      animation: notebook-output .24s ease .6s forwards;
-    }
+    html[data-theme="notebook"] .hero > .notebook-output-label { grid-column: 2; }
     html[data-theme="notebook"] .glance-line {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -815,15 +1391,39 @@
       padding-left: 12px;
       border-left: 1px solid var(--border);
     }
+    html[data-theme="notebook"] .portrait {
+      border: 1px solid #394958;
+      border-radius: 3px;
+      background: #e9e3d8;
+    }
     html[data-theme="notebook"] .project-feature { display: flex; flex-direction: column; gap: 16px; }
+    html[data-theme="notebook"] .project-feature-image img,
+    html[data-theme="notebook"] .project-thumb img {
+      border: 1px solid #394958;
+      background: #fff;
+    }
+    html[data-theme="notebook"] .project-thumb img {
+      height: auto;
+      max-height: 420px;
+      object-fit: contain;
+      object-position: top;
+    }
     html[data-theme="notebook"] .project-feature .notebook-output-label { margin-bottom: -8px; }
     html[data-theme="notebook"] .project-row { align-items: start; }
+    html[data-theme="notebook"] .project-row.has-image {
+      grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+      align-items: start;
+    }
+    html[data-theme="notebook"] .project-row.has-image .project-thumb { grid-column: 1; grid-row: 1 / span 2; }
+    html[data-theme="notebook"] .project-row.has-image .project-main,
+    html[data-theme="notebook"] .project-row.has-image .project-meta { grid-column: 2; }
     html[data-theme="notebook"] .project-main,
     html[data-theme="notebook"] .project-thumb { min-width: 0; }
     html[data-theme="notebook"] .about-layout { grid-template-columns: minmax(0, 1fr); }
     html[data-theme="notebook"] .about-copy { grid-column: 1; }
     html[data-theme="notebook"] .project-thumb .notebook-output-label { margin-bottom: 7px; }
     html[data-theme="notebook"] .footer-inner { font-family: var(--sans); }
+    html[data-theme="notebook"] .view-switch-link { color: var(--accent); }
     @keyframes notebook-type {
       from { clip-path: inset(0 100% 0 0); }
       to { clip-path: inset(0 0 0 0); }
@@ -835,44 +1435,81 @@
     @media (max-width: 760px) {
       html[data-theme="notebook"] main > section,
       html[data-theme="notebook"] .hero { grid-template-columns: 52px minmax(0, 1fr); gap: 12px; }
+      html[data-theme="notebook"] {
+        --notebook-gutter: 52px;
+        --notebook-gap: 12px;
+      }
       html[data-theme="notebook"] .notebook-input { grid-template-columns: 52px minmax(0, 1fr); gap: 12px; }
       html[data-theme="notebook"] .hero-copy-block,
       html[data-theme="notebook"] .portrait-wrap { grid-column: 2; }
       html[data-theme="notebook"] .portrait-wrap { width: min(100%, 300px); }
       html[data-theme="notebook"] .project-row,
-      html[data-theme="notebook"] .project-row:not(.has-image) { grid-template-columns: minmax(0, 1fr); }
+      html[data-theme="notebook"] .project-row:not(.has-image),
+      html[data-theme="notebook"] .project-row.has-image { grid-template-columns: minmax(0, 1fr); }
       html[data-theme="notebook"] .project-thumb,
       html[data-theme="notebook"] .project-main,
       html[data-theme="notebook"] .project-row .project-meta { grid-column: 1; }
+      html[data-theme="notebook"] .project-row.has-image .project-thumb { grid-row: auto; }
     }
     @media (max-width: 420px) {
       html[data-theme="notebook"] .glance-line { grid-template-columns: minmax(0, 1fr); }
       html[data-theme="notebook"] .glance-line li:nth-child(even) { padding-left: 0; border-left: 0; }
       html[data-theme="notebook"] .notebook-status { font-size: 10px; }
+      html[data-theme="notebook"] .notebook-path { font-size: 10px; }
       html[data-theme="notebook"] .notebook-input code { font-size: 14px; }
       html[data-theme="notebook"] .notebook-function { font-size: 15px; }
       html[data-theme="notebook"] .notebook-string,
       html[data-theme="notebook"] .notebook-comment { font-size: 10px; }
     }
+    @media (max-width: 360px) {
+      html[data-theme="notebook"] .notebook-topbar-inner { flex-wrap: wrap; justify-content: flex-start; gap: 2px 12px; padding-block: 6px; }
+      html[data-theme="notebook"] .notebook-status { margin-left: auto; }
+    }
+    @media (max-width: 900px) {
+      html[data-theme="paper"] .desk-pencil { display: none; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      html.theme-transition body { animation: none; }
+      html.view-transitioning .view-transition-surface,
+      html[data-theme="paper"].paper-pagination .paper-page.is-turning-forward,
+      html[data-theme="paper"].paper-pagination .paper-page.is-turning-back,
+      html[data-theme="paper"].paper-pagination .paper-page.is-turning-forward::before,
+      html[data-theme="paper"].paper-pagination .paper-page.is-turning-back::before { animation: none; }
+      html[data-theme="default"] .scroll-reveal,
+      html[data-theme="default"] .scroll-reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
       html[data-theme="paper"] a,
       html[data-theme="paper"] button,
       html[data-theme="notebook"] a,
       html[data-theme="notebook"] button { transition: none; }
       html[data-theme="notebook"] .notebook-input code,
-      html[data-theme="notebook"] .hero > :not(.notebook-input),
-      html[data-theme="notebook"] main > section > :not(.notebook-input) { animation: none; opacity: 1; }
+      html[data-theme="notebook"] .notebook-cell-output.is-visible { animation: none; opacity: 1; }
     }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="notebook-topbar" aria-label="Notebook status">
-    <div class="notebook-topbar-inner container">
-      <span>nino_tsikhistavi.ipynb</span>
-      <span class="notebook-status">Python 3 <span class="notebook-status-dot" aria-hidden="true">●</span> Idle</span>
+  <div class="paper-scene">
+    <div class="paper-stationery" aria-hidden="true">
+      <span class="desk-pencil">
+        <span class="pencil-eraser"></span>
+        <span class="pencil-ferrule"></span>
+        <span class="pencil-lead"></span>
+      </span>
     </div>
+    <p class="paper-turn-instructions">Click or drag a page edge, swipe horizontally, or use the arrow keys.</p>
+    <div class="paper-book">
+    <span class="paper-staple" aria-hidden="true"></span>
+    <div class="notebook-topbar" role="banner" aria-label="Notebook toolbar">
+    <div class="notebook-topbar-inner container">
+        <div class="notebook-path"><span class="notebook-folder">Notebook</span> / <strong>nino_tsikhistavi.ipynb</strong></div>
+        <span class="notebook-status"><span class="notebook-status-dot" aria-hidden="true">●</span> Python 3 (ipykernel) · Idle</span>
+    </div>
+      <p class="notebook-run-hint container" id="notebook-run-hint">
+        Click a cell, then press <kbd>Shift</kbd> + <kbd>Enter</kbd> to run it. Outputs are pre-rendered.
+      </p>
   </div>
   <header class="site-header">
     <div class="header-inner container">
@@ -896,15 +1533,17 @@
   </header>
 
   <main id="main" class="container">
-    <header class="hero" id="home">
-      <div class="notebook-input" aria-hidden="true">
+    <header class="hero paper-page" id="home">
+      <div class="notebook-input" role="group" tabindex="0" aria-label="Code cell 1" aria-describedby="notebook-run-hint" aria-keyshortcuts="Shift+Enter" aria-controls="notebook-output-1" data-notebook-cell="1">
         <span class="notebook-prompt">In [1]:</span>
         <code><span class="notebook-function">profile</span>() <span class="notebook-comment"># people, data and better work</span></code>
       </div>
+      <div class="notebook-cell-output" id="notebook-output-1">
+      <p class="notebook-output-label" aria-hidden="true">Out [1]:</p>
       <div class="hero-copy-block">
         <p class="eyebrow">People analytics · London</p>
         <h1>Nino Tsikhistavi</h1>
-        <p class="paper-byline">Nino Tsikhistavi · UCL School of Management · 2026</p>
+        <p class="paper-byline"><span>Nino Tsikhistavi</span><span>UCL School of Management</span><span>2026</span></p>
         <p class="hero-pitch">Psychology graduate studying people analytics at UCL. I use research methods and data to help organisations understand their people.</p>
         <p class="hero-welcome">Hi! I turn insight about people into clearer decisions at work.</p>
         <p class="hero-copy">
@@ -921,28 +1560,34 @@
       <figure class="portrait-wrap">
         <img class="portrait" src="assets/nino-tsikhistavi.jpg" alt="Portrait of Nino Tsikhistavi" width="1000" height="1082" fetchpriority="high">
       </figure>
+      </div>
     </header>
 
-    <section id="about" aria-labelledby="about-title">
-      <div class="notebook-input" aria-hidden="true">
+    <section class="paper-page" id="about" aria-labelledby="about-title">
+      <div class="notebook-input" role="group" tabindex="0" aria-label="Code cell 2" aria-describedby="notebook-run-hint" aria-keyshortcuts="Shift+Enter" aria-controls="notebook-output-2" data-notebook-cell="2">
         <span class="notebook-prompt">In [2]:</span>
         <code><span class="notebook-function">about</span>()</code>
       </div>
       <h2 class="section-title" id="about-title"><span class="theme-label-default">About</span><span class="theme-label-paper">1. Abstract</span></h2>
+      <div class="notebook-cell-output" id="notebook-output-2">
+      <p class="notebook-output-label" aria-hidden="true">Out [2]:</p>
       <div class="about-layout">
         <div class="about-copy">
           <p>I bring together a psychology background and a growing toolkit in people analytics. I enjoy making sense of evidence, asking better questions and helping teams make thoughtful decisions.</p>
           <p class="language-line"><strong>Languages:</strong> Georgian (native); English, French and Russian (fluent); Spanish (conversational).</p>
         </div>
       </div>
+
+      </div>
     </section>
 
-    <section id="glance" aria-labelledby="glance-title">
-      <div class="notebook-input" aria-hidden="true">
+    <section class="paper-page" id="glance" aria-labelledby="glance-title">
+      <div class="notebook-input" role="group" tabindex="0" aria-label="Code cell 3" aria-describedby="notebook-run-hint" aria-keyshortcuts="Shift+Enter" aria-controls="notebook-output-3" data-notebook-cell="3">
         <span class="notebook-prompt">In [3]:</span>
         <code><span class="notebook-function">at_a_glance</span>()</code>
       </div>
       <h2 class="section-title glance-title" id="glance-title"><span class="theme-label-default">At a glance</span><span class="theme-label-paper">Table 1. At a glance</span></h2>
+      <div class="notebook-cell-output" id="notebook-output-3">
       <p class="notebook-output-label" aria-hidden="true">Out [3]:</p>
       <ul class="glance-line">
         <li><strong>5</strong> selected projects</li>
@@ -950,66 +1595,78 @@
         <li><strong>5</strong> languages: Georgian, English, French, Russian, Spanish</li>
         <li><strong>3</strong> countries: Georgia, US, UK</li>
       </ul>
+      <table class="paper-glance-table">
+        <caption><strong>Table 1</strong><em>At a glance</em></caption>
+        <thead>
+          <tr><th scope="col">Measure</th><th scope="col">Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Selected projects</th><td>5</td></tr>
+          <tr><th scope="row">Research labs</th><td>2</td></tr>
+          <tr><th scope="row">Languages</th><td>5: Georgian, English, French, Russian, Spanish</td></tr>
+          <tr><th scope="row">Countries lived and studied in</th><td>3: Georgia, US, UK</td></tr>
+        </tbody>
+      </table>
       <p class="focus-line"><strong>Research &amp; insight:</strong> Survey design, analysis and clear reporting · <strong>People &amp; organisations:</strong> Employee experience, HR and work design · <strong>Collaboration:</strong> Cross-cultural work, teaching and leadership</p>
+
+      </div>
     </section>
 
-    <section id="work" aria-labelledby="work-title">
-      <div class="notebook-input" aria-hidden="true">
+    <section class="paper-page" id="work" aria-labelledby="work-title">
+      <div class="notebook-input" role="group" tabindex="0" aria-label="Code cell 4" aria-describedby="notebook-run-hint" aria-keyshortcuts="Shift+Enter" aria-controls="notebook-output-4" data-notebook-cell="4">
         <span class="notebook-prompt">In [4]:</span>
         <code><span class="notebook-function">selected_work</span>(<span class="notebook-string">"selected projects"</span>)</code>
       </div>
       <h2 class="section-title" id="work-title"><span class="theme-label-default">Selected work</span><span class="theme-label-paper">2. Results</span></h2>
+      <div class="notebook-cell-output" id="notebook-output-4">
       <p class="section-intro">A few examples of how I bring structure to complex questions, work with evidence and communicate ideas.</p>
 
       <article class="project-feature">
         <p class="notebook-output-label" aria-hidden="true">Out [4]:</p>
-        <img src="assets/early-resignation-chart.jpg" alt="Early resignation rates by recruitment source in a course case dataset, with eligible-hire counts" width="820" height="424" loading="lazy" decoding="async">
+          <figure class="project-feature-image">
+            <figcaption class="paper-caption"><strong>Figure 1</strong><em>Why do employees resign early?</em></figcaption>
+            <img src="assets/early-resignation-chart.jpg" alt="Early resignation rates by recruitment source in a course case dataset, with eligible-hire counts" width="820" height="424" loading="lazy" decoding="async">
+          </figure>
         <div class="project-feature-copy">
           <p class="project-type">People analytics · UCL course case</p>
           <h3><a href="people-analytics-case.html">Why do employees resign early?</a></h3>
           <p>Explored patterns in a course case dataset, comparing early resignation rates by recruitment source, overtime and commute. The interactive summary uses group-level results only.</p>
           <p class="project-meta">People analytics course case · group-level results</p>
-          <p class="paper-caption">Figure 1. Why do employees resign early?</p>
         </div>
       </article>
 
       <ol class="project-list">
         <li class="project-row">
           <div class="project-main">
-            <p class="notebook-output-label" aria-hidden="true">Out [5]:</p>
             <h3>A future-ready HR operating model</h3>
             <p class="project-summary">Co-designed and presented a 2028 HR operating model, balancing cost targets, AI adoption and employee experience as part of a UCL hackathon team.</p>
-            <p class="paper-caption">Figure 2. A future-ready HR operating model.</p>
           </div>
           <p class="project-meta">UCL × Metivo · Group project · October 2026</p>
         </li>
         <li class="project-row">
           <div class="project-main">
-            <p class="notebook-output-label" aria-hidden="true">Out [6]:</p>
             <h3>Understanding student engagement with AI</h3>
             <p class="project-summary">Co-designed and distributed an undergraduate survey, contributed to SPSS analysis and interpretation, and helped turn findings into a written discussion and recommendations.</p>
-            <p class="paper-caption">Figure 3. Understanding student engagement with AI.</p>
+            <p class="view-switch-placement"><a class="view-switch-link" href="?view=paper" data-view-link="paper">Read these psychology projects as a research paper</a></p>
           </div>
           <p class="project-meta">Social Psychology Lab · SPSS · September–December 2024</p>
         </li>
         <li class="project-row">
           <div class="project-main">
-            <p class="notebook-output-label" aria-hidden="true">Out [7]:</p>
             <h3>From psychological theory to survey measures</h3>
             <p class="project-summary">Developed and tested survey items for a student impostor-syndrome scale, and contributed to research on social media use and wellbeing.</p>
-            <p class="paper-caption">Figure 4. From psychological theory to survey measures.</p>
           </div>
           <p class="project-meta">Research design · Data collection · Analysis</p>
         </li>
         <li class="project-row has-image">
-          <div class="project-thumb">
-            <p class="notebook-output-label" aria-hidden="true">Out [8]:</p>
+          <figure class="project-thumb">
+            <figcaption class="paper-caption"><strong>Figure 2</strong><em>Exploring the Big Mac index.</em></figcaption>
             <img src="assets/big-mac-index-chart.jpg" alt="Big Mac valuation by country compared with the US dollar, July 2026" width="660" height="746" loading="lazy" decoding="async">
-          </div>
+          </figure>
           <div class="project-main">
             <h3><a href="big-mac-study.html">Exploring the Big Mac index</a></h3>
             <p class="project-summary">An interactive course exercise exploring how raw and GDP-adjusted Big Mac price comparisons vary across countries. The chart recreates a course target and is not an Economist publication.</p>
-            <p class="paper-caption">Figure 5. Exploring the Big Mac index.</p>
+            <p class="view-switch-placement"><a class="view-switch-link" href="?view=notebook" data-view-link="notebook">Open this data work as a Python notebook</a></p>
           </div>
           <p class="project-meta">Plotly · Data visualisation · Course exercise</p>
         </li>
@@ -1019,14 +1676,18 @@
         (<a href="https://github.com/TheEconomist/big-mac-data/blob/master/LICENCE" target="_blank" rel="noopener noreferrer">MIT licence</a>).
         Course exercise; no endorsement by The Economist.
       </p>
+
+      </div>
     </section>
 
-    <section id="experience" aria-labelledby="experience-title">
-      <div class="notebook-input" aria-hidden="true">
+    <section class="paper-page" id="experience" aria-labelledby="experience-title">
+      <div class="notebook-input" role="group" tabindex="0" aria-label="Code cell 5" aria-describedby="notebook-run-hint" aria-keyshortcuts="Shift+Enter" aria-controls="notebook-output-5" data-notebook-cell="5">
         <span class="notebook-prompt">In [5]:</span>
         <code><span class="notebook-function">experience</span>()</code>
       </div>
       <h2 class="section-title" id="experience-title"><span class="theme-label-default">Experience</span><span class="theme-label-paper">3. Prior work</span></h2>
+      <div class="notebook-cell-output" id="notebook-output-5">
+      <p class="notebook-output-label" aria-hidden="true">Out [5]:</p>
       <p class="section-intro">Professional, research, teaching and leadership experience across investment, higher education and student communities.</p>
       <div class="timeline">
         <article class="timeline-item">
@@ -1086,14 +1747,18 @@
           </div>
         </article>
       </div>
+
+      </div>
     </section>
 
-    <section id="education" aria-labelledby="education-title">
-      <div class="notebook-input" aria-hidden="true">
+    <section class="paper-page" id="education" aria-labelledby="education-title">
+      <div class="notebook-input" role="group" tabindex="0" aria-label="Code cell 6" aria-describedby="notebook-run-hint" aria-keyshortcuts="Shift+Enter" aria-controls="notebook-output-6" data-notebook-cell="6">
         <span class="notebook-prompt">In [6]:</span>
         <code><span class="notebook-function">education</span>()</code>
       </div>
       <h2 class="section-title" id="education-title"><span class="theme-label-default">Education</span><span class="theme-label-paper">4. Education</span></h2>
+      <div class="notebook-cell-output" id="notebook-output-6">
+      <p class="notebook-output-label" aria-hidden="true">Out [6]:</p>
       <div class="education-list">
         <article class="education-item">
           <p class="education-date">September 2026 – September 2027</p>
@@ -1112,14 +1777,18 @@
           </div>
         </article>
       </div>
+
+      </div>
     </section>
 
-    <section id="skills" aria-labelledby="skills-title">
-      <div class="notebook-input" aria-hidden="true">
+    <section class="paper-page" id="skills" aria-labelledby="skills-title">
+      <div class="notebook-input" role="group" tabindex="0" aria-label="Code cell 7" aria-describedby="notebook-run-hint" aria-keyshortcuts="Shift+Enter" aria-controls="notebook-output-7" data-notebook-cell="7">
         <span class="notebook-prompt">In [7]:</span>
         <code><span class="notebook-function">skills</span>()</code>
       </div>
       <h2 class="section-title" id="skills-title"><span class="theme-label-default">Skills</span><span class="theme-label-paper">5. Methods</span></h2>
+      <div class="notebook-cell-output" id="notebook-output-7">
+      <p class="notebook-output-label" aria-hidden="true">Out [7]:</p>
       <div class="skill-list">
         <article class="skill-group">
           <h3>Research &amp; analysis</h3>
@@ -1134,13 +1803,17 @@
           <p>Stakeholder communication, cross-cultural collaboration, facilitation, onboarding and event coordination.</p>
         </article>
       </div>
+
+      </div>
     </section>
 
-    <section id="contact" aria-labelledby="contact-title">
-      <div class="notebook-input" aria-hidden="true">
+    <section class="paper-page" id="contact" aria-labelledby="contact-title">
+      <div class="notebook-input" role="group" tabindex="0" aria-label="Code cell 8" aria-describedby="notebook-run-hint" aria-keyshortcuts="Shift+Enter" aria-controls="notebook-output-8" data-notebook-cell="8">
         <span class="notebook-prompt">In [8]:</span>
         <code><span class="notebook-function">contact</span>()</code>
       </div>
+      <div class="notebook-cell-output" id="notebook-output-8">
+      <p class="notebook-output-label" aria-hidden="true">Out [8]:</p>
       <div class="contact-layout">
         <h2 id="contact-title"><span class="theme-label-default">Contact</span><span class="theme-label-paper">6. Correspondence</span></h2>
         <p class="contact-copy">I’m glad to connect with recruiters and teams working across people analytics, research, business analysis and work design. You can reach me on LinkedIn or by email; for a direct message, use the Message option on my LinkedIn profile if it’s available to you.</p>
@@ -1151,21 +1824,38 @@
           <p><a href="mailto:nino.tsikhistavi.26@ucl.ac.uk">nino.tsikhistavi.26@ucl.ac.uk</a></p>
         </div>
       </div>
+
+      </div>
     </section>
+
   </main>
 
-  <footer>
+  <footer class="paper-page" id="site-footer">
+    <div class="notebook-input" role="group" tabindex="0" aria-label="Code cell 9" aria-describedby="notebook-run-hint" aria-keyshortcuts="Shift+Enter" aria-controls="notebook-output-9" data-notebook-cell="9">
+      <span class="notebook-prompt">In [9]:</span>
+      <code><span class="notebook-function">footer</span>()</code>
+    </div>
+    <div class="notebook-cell-output" id="notebook-output-9">
+    <p class="notebook-output-label" aria-hidden="true">Out [9]:</p>
     <div class="footer-inner container">
       <p>Nino Tsikhistavi · London · Last updated December 2026</p>
       <p>Set in Newsreader and IBM Plex</p>
       <p class="footer-note">Built with the help of generative AI; content and decisions are my own.</p>
-      <nav class="theme-links" aria-label="Alternative page views">
-        <a href="?view=paper" data-view-link="paper">Read this page as a research paper</a>
-        <a href="?view=notebook" data-view-link="notebook">Open as a Python notebook</a>
-      </nav>
+    </div>
     </div>
   </footer>
+    </div>
+  </div>
   <a class="theme-return" href="?view=default" data-view-link="default">← Back to normal view</a>
+  <nav class="view-pager" aria-label="Portfolio view navigation">
+    <button type="button" data-view-step="-1" aria-label="Previous view" disabled>←</button>
+    <span class="view-pager-label" aria-live="polite" aria-atomic="true">
+      <span class="view-pager-name">Portfolio</span>
+      <span class="view-pager-count">1 of 3</span>
+    </span>
+    <button type="button" data-view-step="1" aria-label="Next view: Research paper">→</button>
+  </nav>
+  <span class="view-transition-surface" aria-hidden="true"></span>
   <script>
     const menuButton = document.querySelector(".menu-toggle");
     const navigation = document.querySelector("#primary-navigation");
@@ -1196,9 +1886,190 @@
 
     const themeLinks = document.querySelectorAll("[data-view-link]");
     const themeRoot = document.documentElement;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const viewSequence = ["default", "paper", "notebook"];
+    const viewNames = ["Portfolio", "Research paper", "Python notebook"];
+    const viewPager = document.querySelector(".view-pager");
+    const viewPagerName = viewPager.querySelector(".view-pager-name");
+    const viewPagerCount = viewPager.querySelector(".view-pager-count");
+    const previousViewButton = viewPager.querySelector('[data-view-step="-1"]');
+    const nextViewButton = viewPager.querySelector('[data-view-step="1"]');
+    const paperBook = document.querySelector(".paper-book");
+    const paperPages = [...paperBook.querySelectorAll(".paper-page")];
     let themeTransitionTimer;
+    let themeTransitionFrame;
+    let pageTurnTimer;
+    let currentPaperPage = -1;
+    let activePagePointer = null;
+    let wheelTurnAccumulator = 0;
+    let wheelTurnResetTimer;
+    let wheelTurnCooldown = false;
+    const revealTargets = [...document.querySelectorAll(".hero, main > section, footer")];
+    let scrollRevealObserver = null;
 
-    function setTheme(theme, updateAddress = false) {
+    function updateViewPager(theme = themeRoot.dataset.theme) {
+      const currentIndex = Math.max(0, viewSequence.indexOf(theme));
+      viewPagerName.textContent = viewNames[currentIndex];
+      viewPagerCount.textContent = `${currentIndex + 1} of ${viewSequence.length}`;
+      previousViewButton.disabled = currentIndex === 0;
+      nextViewButton.disabled = currentIndex === viewSequence.length - 1;
+      previousViewButton.setAttribute(
+        "aria-label",
+        currentIndex === 0 ? "First view" : `Previous view: ${viewNames[currentIndex - 1]}`
+      );
+      nextViewButton.setAttribute(
+        "aria-label",
+        currentIndex === viewSequence.length - 1 ? "Last view" : `Next view: ${viewNames[currentIndex + 1]}`
+      );
+    }
+
+    updateViewPager();
+    viewPager.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      const button = event.target.closest("button[data-view-step]");
+      if (!(button instanceof HTMLButtonElement) || button.disabled) return;
+      const currentIndex = viewSequence.indexOf(themeRoot.dataset.theme);
+      const nextIndex = currentIndex + Number(button.dataset.viewStep);
+      if (nextIndex < 0 || nextIndex >= viewSequence.length) return;
+      setTheme(viewSequence[nextIndex], true);
+    });
+
+    function setDefaultScrollReveals(enabled) {
+      scrollRevealObserver?.disconnect();
+      scrollRevealObserver = null;
+      revealTargets.forEach((target) => target.classList.remove("scroll-reveal", "is-visible"));
+      if (!enabled || reducedMotion.matches || !("IntersectionObserver" in window)) return;
+
+      scrollRevealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: .06 });
+
+      revealTargets.forEach((target) => {
+        target.classList.add("scroll-reveal");
+        scrollRevealObserver.observe(target);
+      });
+    }
+
+    setDefaultScrollReveals(themeRoot.dataset.theme === "default");
+    reducedMotion.addEventListener("change", () => {
+      setDefaultScrollReveals(themeRoot.dataset.theme === "default");
+    });
+
+    function updatePaperPage(index) {
+      currentPaperPage = index;
+      paperPages.forEach((page, pageIndex) => {
+        page.classList.remove("is-current", "is-next", "is-turn-target", "is-turning-forward", "is-turning-back");
+        page.classList.remove("is-dragging-forward", "is-dragging-back", "is-dragging");
+        page.style.removeProperty("--drag-angle");
+        page.style.removeProperty("--drag-shadow-opacity");
+        page.style.removeProperty("--turn-start-angle");
+        page.style.removeProperty("--turn-start-shadow");
+        if (pageIndex === index) {
+          page.classList.add("is-current");
+          page.removeAttribute("aria-hidden");
+          page.inert = false;
+          page.setAttribute("tabindex", "0");
+          page.setAttribute("aria-keyshortcuts", "ArrowLeft ArrowRight");
+        } else {
+          page.setAttribute("aria-hidden", "true");
+          page.inert = true;
+          page.setAttribute("tabindex", "-1");
+          page.removeAttribute("aria-keyshortcuts");
+          if (pageIndex === index + 1) page.classList.add("is-next");
+        }
+
+        const pageCount = page.querySelector(".paper-page-count");
+        if (pageCount) {
+          pageCount.textContent = String(pageIndex + 1);
+          pageCount.setAttribute("aria-label", `Page ${pageIndex + 1} of ${paperPages.length}`);
+        }
+      });
+    }
+
+    function initializePaperPages(preferredIndex = 0) {
+      themeRoot.classList.add("paper-pagination");
+      paperPages.forEach((page) => {
+        if (page.querySelector(".paper-page-nav")) return;
+        const nav = document.createElement("div");
+        nav.className = "paper-page-nav";
+        nav.setAttribute("role", "group");
+        nav.setAttribute("aria-label", "Manuscript running head and page number");
+
+        const runningHead = document.createElement("span");
+        runningHead.className = "paper-running-head";
+        runningHead.textContent = "Nino Tsikhistavi";
+        const count = document.createElement("span");
+        count.className = "paper-page-count";
+        count.setAttribute("aria-live", "polite");
+
+        nav.append(runningHead, count);
+        page.prepend(nav);
+      });
+      updatePaperPage(Math.max(0, Math.min(preferredIndex, paperPages.length - 1)));
+    }
+
+    function resetPaperPages() {
+      window.clearTimeout(pageTurnTimer);
+      window.clearTimeout(wheelTurnResetTimer);
+      activePagePointer = null;
+      wheelTurnAccumulator = 0;
+      wheelTurnCooldown = false;
+      currentPaperPage = -1;
+      themeRoot.classList.remove("paper-pagination");
+      paperPages.forEach((page) => {
+        page.classList.remove("is-current", "is-next", "is-turn-target", "is-turning-forward", "is-turning-back");
+        page.classList.remove("is-dragging-forward", "is-dragging-back", "is-dragging");
+        page.removeAttribute("aria-hidden");
+        page.removeAttribute("tabindex");
+        page.removeAttribute("aria-keyshortcuts");
+        page.inert = false;
+        page.style.removeProperty("--drag-angle");
+        page.style.removeProperty("--drag-shadow-opacity");
+        page.style.removeProperty("--turn-start-angle");
+        page.style.removeProperty("--turn-start-shadow");
+      });
+    }
+
+    function turnToPaperPage(index, focusTarget = null, startAngle = 0) {
+      if (index < 0 || index >= paperPages.length) return;
+      if (currentPaperPage < 0) initializePaperPages(index);
+      if (paperPages.some((page) => page.classList.contains("is-turning-forward") || page.classList.contains("is-turning-back"))) return;
+      window.clearTimeout(pageTurnTimer);
+
+      const targetPage = paperPages[index];
+      const moveFocus = () => {
+        const element = focusTarget instanceof HTMLElement ? focusTarget : targetPage;
+        if (element !== targetPage) {
+          element.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "nearest" });
+          element.setAttribute("tabindex", "-1");
+        }
+        element.focus({ preventScroll: true });
+      };
+
+      if (index === currentPaperPage || reducedMotion.matches) {
+        updatePaperPage(index);
+        moveFocus();
+        return;
+      }
+
+      const previousPage = paperPages[currentPaperPage];
+      paperPages.forEach((page) => page.classList.remove("is-turn-target", "is-turning-forward", "is-turning-back"));
+      targetPage.classList.add("is-turn-target");
+      previousPage.style.setProperty("--turn-start-angle", `${startAngle}deg`);
+      previousPage.style.setProperty("--turn-start-shadow", String(Math.min(.28, Math.abs(startAngle) / 180 * .28)));
+      previousPage.classList.add(index > currentPaperPage ? "is-turning-forward" : "is-turning-back");
+
+      pageTurnTimer = window.setTimeout(() => {
+        updatePaperPage(index);
+        moveFocus();
+      }, 920);
+    }
+
+    function setTheme(theme, updateAddress = false, paperPageIndex = 0) {
       const nextTheme = theme === "paper" || theme === "notebook" ? theme : "default";
       if (updateAddress) {
         const address = new URL(window.location.href);
@@ -1208,12 +2079,33 @@
       }
 
       window.clearTimeout(themeTransitionTimer);
-      themeRoot.classList.add("theme-transition");
-      window.requestAnimationFrame(() => {
+      window.cancelAnimationFrame(themeTransitionFrame);
+      themeRoot.classList.remove("view-transitioning", "view-to-default", "view-to-paper", "view-to-notebook");
+      if (themeRoot.dataset.theme === nextTheme) {
+        if (nextTheme === "paper") initializePaperPages(paperPageIndex);
+        return;
+      }
+
+      const applyTheme = () => {
         themeRoot.dataset.theme = nextTheme;
+        if (nextTheme === "paper") initializePaperPages(paperPageIndex);
+        else resetPaperPages();
+        updateViewPager(nextTheme);
+        setDefaultScrollReveals(nextTheme === "default");
+      };
+      if (reducedMotion.matches) {
+        applyTheme();
+        return;
+      }
+
+      themeRoot.classList.add("view-transitioning", `view-to-${nextTheme}`);
+      themeTransitionFrame = window.requestAnimationFrame(() => {
         themeTransitionTimer = window.setTimeout(() => {
-          themeRoot.classList.remove("theme-transition");
-        }, 420);
+          applyTheme();
+          themeTransitionTimer = window.setTimeout(() => {
+            themeRoot.classList.remove("view-transitioning", "view-to-default", "view-to-paper", "view-to-notebook");
+          }, 440);
+        }, 410);
       });
     }
 
@@ -1221,12 +2113,159 @@
       link.addEventListener("click", (event) => {
         if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        setTheme(link.dataset.viewLink, true);
+        const currentTheme = themeRoot.dataset.theme;
+        const nextTheme = link.dataset.viewLink;
+        const paperPage = link.closest(".paper-page");
+        const paperPageIndex = paperPages.indexOf(paperPage);
+        const focusTarget = nextTheme === "default"
+          ? document.querySelector(`.view-switch-link[data-view-link="${currentTheme}"]`)
+          : document.querySelector(".theme-return");
+        setTheme(link.dataset.viewLink, true, paperPageIndex < 0 ? 0 : paperPageIndex);
+        window.requestAnimationFrame(() => focusTarget?.focus({ preventScroll: true }));
       });
     });
 
     window.addEventListener("popstate", () => {
       setTheme(new URLSearchParams(window.location.search).get("view"));
+    });
+
+    document.addEventListener("click", (event) => {
+      if (themeRoot.dataset.theme !== "paper" || !(event.target instanceof Element)) return;
+      const link = event.target.closest('a[href^="#"]');
+      if (!(link instanceof HTMLAnchorElement)) return;
+      const target = document.querySelector(link.hash);
+      if (!(target instanceof HTMLElement)) return;
+
+      if (target.id === "main") {
+        event.preventDefault();
+        turnToPaperPage(0, paperPages[0]);
+        return;
+      }
+
+      const pageIndex = paperPages.indexOf(target.closest(".paper-page"));
+      if (pageIndex < 0) return;
+      event.preventDefault();
+      turnToPaperPage(pageIndex, target);
+    });
+
+    paperBook.addEventListener("pointerdown", (event) => {
+      if (themeRoot.dataset.theme !== "paper" || currentPaperPage < 0 || event.button !== 0 || event.isPrimary === false || activePagePointer) return;
+      if (event.target instanceof Element && event.target.closest("a, button, input, textarea, select, .paper-page-nav, [contenteditable='true']")) return;
+      const page = event.target instanceof Element ? event.target.closest(".paper-page") : null;
+      if (!(page instanceof HTMLElement) || page !== paperPages[currentPaperPage]) return;
+      if (paperPages.some((paperPage) => paperPage.classList.contains("is-turning-forward") || paperPage.classList.contains("is-turning-back"))) return;
+
+      const rect = page.getBoundingClientRect();
+      const edgeSize = Math.min(56, rect.width * .12);
+      const direction = event.clientX >= rect.right - edgeSize ? 1 : event.clientX <= rect.left + edgeSize ? -1 : 0;
+      if (!direction || currentPaperPage + direction < 0 || currentPaperPage + direction >= paperPages.length) return;
+
+      event.preventDefault();
+      const nextPage = paperPages[currentPaperPage + direction];
+      nextPage.classList.add("is-turn-target");
+      page.setPointerCapture(event.pointerId);
+      activePagePointer = {
+        pointerId: event.pointerId,
+        page,
+        direction,
+        startX: event.clientX,
+        startY: event.clientY,
+        width: rect.width,
+        angle: 0
+      };
+    });
+
+    paperBook.addEventListener("pointermove", (event) => {
+      if (!activePagePointer || event.pointerId !== activePagePointer.pointerId) return;
+      const drag = activePagePointer;
+      const deltaX = event.clientX - drag.startX;
+      const deltaY = event.clientY - drag.startY;
+      if (Math.abs(deltaY) > 12 && Math.abs(deltaY) > Math.abs(deltaX)) {
+        drag.page.classList.remove("is-dragging-forward", "is-dragging-back", "is-dragging");
+        drag.page.style.removeProperty("--drag-angle");
+        drag.page.style.removeProperty("--drag-shadow-opacity");
+        paperPages[currentPaperPage + drag.direction].classList.remove("is-turn-target");
+        drag.page.releasePointerCapture(drag.pointerId);
+        activePagePointer = null;
+        return;
+      }
+
+      if (Math.abs(deltaX) < 8) return;
+      const progress = Math.min(1, Math.max(0, drag.direction === 1 ? -deltaX / drag.width : deltaX / drag.width));
+      drag.angle = (drag.direction === 1 ? -1 : 1) * 180 * progress;
+      drag.page.classList.add(drag.direction === 1 ? "is-dragging-forward" : "is-dragging-back", "is-dragging");
+      drag.page.style.setProperty("--drag-angle", `${drag.angle}deg`);
+      drag.page.style.setProperty("--drag-shadow-opacity", String(Math.min(.28, progress * .42)));
+      event.preventDefault();
+    });
+
+    function finishPagePointer(event, cancelled = false) {
+      if (!activePagePointer || event.pointerId !== activePagePointer.pointerId) return;
+      const drag = activePagePointer;
+      const deltaX = event.clientX - drag.startX;
+      const deltaY = event.clientY - drag.startY;
+      const directedDistance = drag.direction === 1 ? -deltaX : deltaX;
+      const clickAtEdge = Math.abs(deltaX) < 8 && Math.abs(deltaY) < 8;
+      const shouldTurn = !cancelled && (clickAtEdge || directedDistance >= Math.max(42, drag.width * .12));
+
+      drag.page.classList.remove("is-dragging-forward", "is-dragging-back", "is-dragging");
+      drag.page.style.removeProperty("--drag-angle");
+      drag.page.style.removeProperty("--drag-shadow-opacity");
+      if (drag.page.hasPointerCapture(drag.pointerId)) drag.page.releasePointerCapture(drag.pointerId);
+      activePagePointer = null;
+      if (shouldTurn) turnToPaperPage(currentPaperPage + drag.direction, null, drag.angle);
+      else paperPages.forEach((page) => page.classList.remove("is-turn-target"));
+    }
+
+    paperBook.addEventListener("pointerup", (event) => finishPagePointer(event));
+    paperBook.addEventListener("pointercancel", (event) => finishPagePointer(event, true));
+
+    paperBook.addEventListener("wheel", (event) => {
+      if (themeRoot.dataset.theme !== "paper" || currentPaperPage < 0 || wheelTurnCooldown || Math.abs(event.deltaX) < Math.abs(event.deltaY) * 1.2) return;
+      const direction = event.deltaX > 0 ? 1 : -1;
+      if (currentPaperPage + direction < 0 || currentPaperPage + direction >= paperPages.length) return;
+      event.preventDefault();
+      if (Math.sign(wheelTurnAccumulator) !== direction) wheelTurnAccumulator = 0;
+      wheelTurnAccumulator += event.deltaX;
+      window.clearTimeout(wheelTurnResetTimer);
+      wheelTurnResetTimer = window.setTimeout(() => { wheelTurnAccumulator = 0; }, 180);
+      if (Math.abs(wheelTurnAccumulator) < 48) return;
+
+      wheelTurnAccumulator = 0;
+      wheelTurnCooldown = true;
+      turnToPaperPage(currentPaperPage + direction);
+      window.setTimeout(() => { wheelTurnCooldown = false; }, 920);
+    }, { passive: false });
+
+    document.addEventListener("keydown", (event) => {
+      if (themeRoot.dataset.theme !== "paper" || currentPaperPage < 0 || (event.key !== "ArrowLeft" && event.key !== "ArrowRight") || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.target instanceof Element && event.target.closest("a, button, input, textarea, select, [contenteditable='true']")) return;
+      const direction = event.key === "ArrowRight" ? 1 : -1;
+      if (currentPaperPage + direction < 0 || currentPaperPage + direction >= paperPages.length) return;
+      event.preventDefault();
+      turnToPaperPage(currentPaperPage + direction);
+    });
+
+    if (themeRoot.dataset.theme === "paper") initializePaperPages();
+
+    const notebookCells = [...document.querySelectorAll(".notebook-input[data-notebook-cell]")];
+    notebookCells.forEach((cell, index) => {
+      cell.addEventListener("focus", () => {
+        notebookCells.forEach((otherCell) => otherCell.classList.remove("is-selected"));
+        cell.classList.add("is-selected");
+      });
+      cell.addEventListener("click", () => cell.focus({ preventScroll: true }));
+      cell.addEventListener("keydown", (event) => {
+        if (themeRoot.dataset.theme !== "notebook" || event.key !== "Enter" || !event.shiftKey || event.altKey || event.ctrlKey || event.metaKey) return;
+        event.preventDefault();
+        const outputId = cell.getAttribute("aria-controls");
+        const output = document.getElementById(outputId);
+        if (!(output instanceof HTMLElement)) throw new Error(`Missing output for notebook cell ${index + 1}`);
+        output.classList.add("is-visible");
+        cell.classList.add("is-executed");
+        const nextCell = notebookCells[index + 1];
+        if (nextCell) nextCell.focus({ preventScroll: true });
+      });
     });
   </script>
 </body>

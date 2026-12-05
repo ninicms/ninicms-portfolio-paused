@@ -24,3 +24,25 @@
 - `9dcd054` — Show more of portrait bottom
 
 The earlier conversation also included requests to organize screenshots from Desktop/Documents; their completion status is not recorded in these website work notes.
+
+## December 5, 2026 — View and paper refinements
+
+### Research-paper view
+
+- Keep the portfolio's real content; the paper presentation is not a claim that the site is a scholarly study and must not gain invented research details or citations.
+- The paper view shows the facts once, in its APA-inspired Table 1. The default and notebook views retain the facts list. Current figures: 5 selected projects; 2 research labs; 5 languages (Georgian, English, French, Russian, Spanish); 3 countries (Georgia, US, UK).
+- The paper scene uses a darker walnut base (`#4b3020`) with restrained CSS grain, a stapled paper stack, and a diagonally placed pencil. The pencil is hidden on narrower screens to avoid crowding.
+- Page turns remain available through page-edge drag/click, horizontal trackpad gestures, and arrow keys. The turn was shortened to 900ms, with current/next pages prepared for transform compositing and unnecessary page scrolling removed. Browser frame-rate/screenshot verification was unavailable; check the real interaction in a browser.
+
+### View switching and motion
+
+- The on-screen view navigator follows a fixed left-to-right order: **Portfolio → Research paper → Python notebook**. It identifies the current view, disables arrows at either end, and keeps the separate “Back to normal view” link.
+- Every theme switch, including returning to a previous view, must move left. The implementation uses one explicit right-to-left wipe and swaps the theme while the wipe covers the screen, avoiding browser-dependent back-navigation direction.
+- The default view has gentle section reveals on scroll only. They are subtle (opacity and a small vertical shift), use `IntersectionObserver`, and are disabled for `prefers-reduced-motion`. Paper and notebook views do not use these scroll reveals.
+- Keep all theme switching within the same static HTML/CSS/vanilla-JavaScript page; no framework, build step, or npm dependencies.
+
+### Future content and asset updates
+
+- Nino will provide future changes to copy, projects, charts/figures, PDFs, and links. Treat those updates as authoritative and apply them consistently across the default, research-paper, and Python-notebook views.
+- Keep figure captions/numbers, table facts, alt text, case-study links, and CV links accurate and synchronized; never fabricate a chart or project detail. Check responsive layout and the view transitions after content or asset changes.
+- Session preview used: `http://127.0.0.1:8765/`.
