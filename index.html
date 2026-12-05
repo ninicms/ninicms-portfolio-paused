@@ -1,404 +1,1551 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="default">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#edf6fb">
-  <title>Nino Tsikhistavi | People, Research &amp; Data</title>
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    const requestedView = new URLSearchParams(window.location.search).get("view");
+    if (requestedView === "paper" || requestedView === "notebook") {
+      document.documentElement.dataset.theme = requestedView;
+    }
+  </script>
+  <title>Nino Tsikhistavi | People Analytics</title>
   <meta name="description" content="Nino Tsikhistavi is an MSc People Analytics and Human-Centric Management student at UCL, with experience in research, data analysis and people-focused work.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
-      --paper: #edf6fb;
-      --surface: #deedf7;
-      --ink: #123b55;
-      --muted: #3f6278;
-      --line: #b9d2e0;
-      --blue: #15577c;
-      --blue-dark: #123b55;
-      --blue-pale: #d2e6f2;
-      --orange: #a64c1d;
-      --orange-pale: #f8ece3;
-      --focus: #15577c;
-      --serif: Georgia, "Times New Roman", serif;
-      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --bg: #ffffff;
+      --ink: #14213d;
+      --text: #3a4556;
+      --muted: #5b6575;
+      --accent: #1f3a5f;
+      --surface: #edf6fb;
+      --border: #d6e2ec;
+      --focus: #14213d;
+      --serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --content: 1120px;
+      --gutter: 32px;
+      --radius: 3px;
     }
 
-    * { box-sizing: border-box; }
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 6rem;
-      -webkit-text-size-adjust: 100%;
-    }
+    *,
+    *::before,
+    *::after { box-sizing: border-box; }
+
+    html { scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font: 1rem/1.7 var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 var(--sans);
       -webkit-font-smoothing: antialiased;
     }
-    a {
-      color: var(--blue);
-      text-decoration-thickness: 1px;
-      text-underline-offset: .2em;
-    }
-    a:hover { color: var(--blue-dark); text-decoration-thickness: 2px; }
-    a:focus-visible, button:focus-visible {
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible,
+    button:focus-visible {
       outline: 3px solid var(--focus);
-      outline-offset: 4px;
-      border-radius: 3px;
+      outline-offset: 3px;
+      border-radius: var(--radius);
     }
-    img { max-width: 100%; }
+    img { display: block; max-width: 100%; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 {
+      color: var(--ink);
+      font-family: var(--serif);
+      font-weight: 400;
+    }
+    .container {
+      width: min(100% - 2 * var(--gutter), var(--content));
+      margin-inline: auto;
+    }
+
     .skip-link {
       position: absolute;
       z-index: 20;
-      top: .5rem;
-      left: .5rem;
+      top: 8px;
+      left: 8px;
       transform: translateY(-160%);
-      padding: .65rem 1rem;
-      border-radius: .4rem;
-      background: var(--blue-dark);
-      color: white;
+      padding: 8px 12px;
+      background: var(--ink);
+      color: #fff;
     }
-    .skip-link:focus { transform: translateY(0); color: white; }
-    .site-header {
-      position: sticky;
-      z-index: 10;
-      top: 0;
-      border-bottom: 1px solid var(--line);
-      background: rgb(237 246 251 / 94%);
-      backdrop-filter: blur(12px);
-    }
-    .header-inner, main, .footer-inner {
-      width: min(100% - 3rem, 70rem);
-      margin-inline: auto;
-    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .site-header { border-bottom: 1px solid var(--border); }
     .header-inner {
-      min-height: 4.5rem;
       display: flex;
+      min-height: 76px;
       align-items: center;
       justify-content: space-between;
-      gap: 1.5rem;
+      gap: 24px;
     }
     .wordmark {
+      flex: 0 0 auto;
       color: var(--ink);
-      font-weight: 750;
+      font: 500 25px/1 var(--serif);
       text-decoration: none;
       white-space: nowrap;
     }
-    nav ul {
+    .header-actions {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: flex-end;
-      gap: .3rem 1.3rem;
+      gap: 20px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2vw, 26px);
       margin: 0;
       padding: 0;
       list-style: none;
     }
-    nav a {
-      color: var(--muted);
-      font-size: .94rem;
-      font-weight: 600;
+    .nav-links a {
+      color: var(--text);
+      font-size: 14px;
       text-decoration: none;
+      white-space: nowrap;
     }
-    nav a:hover { color: var(--blue-dark); text-decoration: underline; }
-    main { padding-bottom: 5rem; }
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(15rem, 1fr);
-      align-items: center;
-      gap: clamp(2rem, 6vw, 5rem);
-      padding: clamp(4rem, 9vw, 7.5rem) 0 5rem;
+    .nav-links a:hover { color: var(--accent); text-decoration: underline; }
+    .menu-toggle {
+      display: none;
+      min-height: 40px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--ink);
+      font: 500 14px/1 var(--sans);
+      cursor: pointer;
     }
-    .kicker, .section-label {
-      margin: 0 0 .9rem;
-      color: var(--orange);
-      font-size: .78rem;
-      font-weight: 800;
-      letter-spacing: .14em;
-      line-height: 1.4;
-      text-transform: uppercase;
-    }
-    h1, h2, h3, p { margin-top: 0; }
-    h1 {
-      max-width: 12ch;
-      margin-bottom: 1rem;
-      font: 500 clamp(3rem, 7vw, 5.2rem)/.99 var(--serif);
-      letter-spacing: -.055em;
-    }
-    .hero-title {
-      max-width: 38rem;
-      margin-bottom: 1.3rem;
-      color: var(--blue-dark);
-      font-size: clamp(1.25rem, 2.4vw, 1.7rem);
-      font-weight: 650;
-      line-height: 1.38;
-      letter-spacing: -.025em;
-    }
-    .hero-copy {
-      max-width: 42rem;
-      margin-bottom: 1.6rem;
-      color: var(--muted);
-      font-size: 1.08rem;
-    }
-    .hero-copy strong { color: var(--ink); }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
-    .button {
+    .cv-link {
       display: inline-flex;
-      min-height: 2.9rem;
+      min-height: 42px;
       align-items: center;
       justify-content: center;
-      gap: .5rem;
-      padding: .65rem 1rem;
-      border: 1px solid var(--blue);
-      border-radius: .45rem;
-      background: var(--blue);
-      color: white;
-      font-weight: 700;
+      padding: 8px 14px;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.25;
+      text-align: center;
       text-decoration: none;
-      transition: background-color .15s ease, transform .15s ease;
+      white-space: nowrap;
     }
-    .button:hover { background: var(--blue-dark); color: white; transform: translateY(-1px); }
-    .button.secondary { background: transparent; color: var(--blue-dark); }
-    .button.secondary:hover { background: var(--blue-pale); }
-    .portrait-wrap {
-      position: relative;
-      width: min(100%, 28rem);
-      justify-self: end;
+    .cv-link:hover { background: var(--ink); color: #fff; }
+    .cv-link.outline { background: transparent; color: var(--accent); }
+    .cv-link.outline:hover { background: var(--bg); text-decoration: underline; }
+
+    main { padding-bottom: 64px; }
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 32px;
+      align-items: center;
+      padding-block: 84px 68px;
+    }
+    .hero-copy-block { grid-column: 1 / span 7; }
+    .portrait-wrap { grid-column: 9 / -1; margin: 0; }
+    .portrait {
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius);
+    }
+    .eyebrow {
+      margin-bottom: 16px;
+      color: var(--muted);
+      font: 500 12px/1.5 var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      margin-bottom: 18px;
+      font: 400 clamp(44px, 6.3vw, 72px)/.98 var(--serif);
+      letter-spacing: -.035em;
+    }
+    .hero-pitch {
+      max-width: 660px;
+      margin-bottom: 12px;
+      color: var(--ink);
+      font-size: clamp(18px, 2vw, 21px);
+      line-height: 1.5;
+    }
+    .hero-welcome {
+      margin-bottom: 12px;
+      color: var(--text);
+      font: 400 18px/1.45 var(--serif);
+    }
+    .hero-copy { max-width: 650px; margin-bottom: 22px; }
+    .hero-copy strong { color: var(--ink); }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    .work-link { font-weight: 500; }
+
+    main > section {
+      border-top: 1px solid var(--border);
+      padding-block: 56px 64px;
+    }
+    .section-title {
+      margin-bottom: 24px;
+      font: 400 clamp(30px, 4vw, 36px)/1.12 var(--serif);
+      letter-spacing: -.02em;
+    }
+    .section-intro { max-width: 710px; margin: -8px 0 28px; }
+
+    .glance-title { margin-bottom: 16px; font-size: 25px; }
+    .glance-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
       margin: 0;
-      padding: .75rem;
-      border: 1px solid var(--line);
-      border-radius: 1rem;
-      background: var(--surface);
-      box-shadow: 0 .6rem 1.5rem rgb(18 59 85 / 8%);
+      padding: 0;
+      list-style: none;
     }
-    .portrait-wrap::before {
+    .glance-line li {
+      padding: 2px 18px;
+      color: var(--text);
+      font-size: 14px;
+    }
+    .glance-line li:first-child { padding-left: 0; }
+    .glance-line li + li { border-left: 1px solid var(--border); }
+    .glance-line strong { color: var(--ink); font-weight: 600; }
+    .focus-line {
+      max-width: 990px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .focus-line strong { color: var(--text); font-weight: 500; }
+
+    .project-feature {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 32px;
+      align-items: start;
+      padding-block: 4px 34px;
+      border-bottom: 1px solid var(--border);
+    }
+    .project-feature-image {
+      grid-column: 1 / span 5;
+      margin: 0;
+    }
+    .project-feature img {
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius);
+    }
+    .project-feature-copy { grid-column: 7 / -1; }
+    .project-type,
+    .project-meta {
+      margin-bottom: 10px;
+      color: var(--muted);
+      font: 400 12px/1.5 var(--mono);
+    }
+    .project-feature h3,
+    .project-row h3 {
+      margin-bottom: 8px;
+      font: 500 25px/1.2 var(--serif);
+    }
+    .project-feature h3 a,
+    .project-row h3 a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .project-feature h3 a:hover,
+    .project-row h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+    .project-feature-copy > p:not(.project-type):not(.project-meta) { max-width: 560px; margin-bottom: 14px; }
+
+    .project-list { margin: 0; padding: 0; list-style: none; }
+    .project-row {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      align-items: center;
+      padding-block: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .project-thumb { grid-column: 1 / span 2; margin: 0; }
+    .project-thumb img {
+      width: 100%;
+      height: 108px;
+      border-radius: var(--radius);
+      object-fit: cover;
+      object-position: center;
+    }
+    .project-main { grid-column: span 7; }
+    .project-row:not(.has-image) .project-main { grid-column: 1 / span 8; }
+    .project-row h3 { margin-bottom: 6px; font-size: 21px; }
+    .project-row .project-summary { margin: 0; color: var(--text); font-size: 14px; line-height: 1.5; }
+    .project-row .project-meta { grid-column: span 3; margin: 0; }
+    .project-row:not(.has-image) .project-meta { grid-column: 10 / -1; }
+    .attribution { margin: 18px 0 0; color: var(--muted); font-size: 13px; }
+
+    .timeline { border-top: 1px solid var(--border); }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      padding-block: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .date {
+      grid-column: 1 / span 2;
+      margin: 3px 0 0;
+      color: var(--muted);
+      font: 400 12px/1.6 var(--mono);
+    }
+    .timeline-copy { grid-column: 4 / -1; }
+    .timeline-item h3 { margin-bottom: 2px; font-size: 16px; font-weight: 600; line-height: 1.45; }
+    .org { margin-bottom: 8px; color: var(--muted); font-size: 14px; }
+    .timeline-item ul { margin: 0; padding-left: 19px; color: var(--text); }
+    .timeline-item li { padding-left: 3px; margin-bottom: 4px; }
+    .card-meta { margin: 8px 0 0; font-size: 13px; }
+    .card-meta a { margin-right: 14px; }
+
+    .education-list { border-top: 1px solid var(--border); }
+    .education-item {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      padding-block: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .education-date {
+      grid-column: 1 / span 2;
+      margin: 2px 0 0;
+      color: var(--muted);
+      font: 400 12px/1.6 var(--mono);
+    }
+    .education-copy { grid-column: 4 / -1; }
+    .education-copy h3 { margin-bottom: 4px; font: 500 22px/1.25 var(--serif); }
+    .education-copy p { margin-bottom: 6px; font-size: 14px; }
+    .education-copy p:last-child { margin-bottom: 0; }
+
+    .skill-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      border-top: 1px solid var(--border);
+    }
+    .skill-group { padding-top: 18px; }
+    .skill-group h3 { margin-bottom: 8px; font: 500 20px/1.25 var(--serif); }
+    .skill-group p { margin: 0; font-size: 14px; }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .about-copy { grid-column: 4 / span 5; max-width: 530px; }
+    .about-copy p { margin-bottom: 16px; }
+    .language-line { padding-top: 14px; border-top: 1px solid var(--border); font-size: 14px; }
+    .language-line strong { color: var(--ink); }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+    .contact-layout h2 { grid-column: 1 / span 3; margin: 0; font: 400 30px/1.15 var(--serif); }
+    .contact-copy { grid-column: 5 / span 5; margin: 0; }
+    .contact-links {
+      grid-column: 11 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      min-width: 0;
+      font-size: 14px;
+    }
+    .contact-links p { min-width: 0; max-width: 100%; margin: 0; overflow-wrap: anywhere; }
+    .contact-links a { overflow-wrap: anywhere; }
+
+    footer { border-top: 1px solid var(--border); }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 24px;
+      padding-block: 18px 24px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .footer-inner p { margin: 0; }
+    .footer-note { font-size: 11px; }
+
+    @media (max-width: 900px) {
+      :root { --gutter: 28px; }
+      .header-inner { gap: 14px; }
+      .header-actions { gap: 12px; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 13px; }
+      .hero-copy-block { grid-column: 1 / span 7; }
+      .portrait-wrap { grid-column: 9 / -1; }
+      .project-feature { gap: 24px; }
+      .project-feature-image { grid-column: 1 / span 6; }
+      .project-feature-copy { grid-column: 7 / -1; }
+      .project-row { gap: 18px; }
+      .project-row:not(.has-image) .project-main { grid-column: 1 / span 7; }
+      .project-row:not(.has-image) .project-meta { grid-column: 9 / -1; }
+      .project-main { grid-column: span 6; }
+      .project-row .project-meta { grid-column: span 4; }
+      .contact-layout h2 { grid-column: 1 / span 3; }
+      .contact-copy { grid-column: 4 / span 5; }
+      .contact-links { grid-column: 9 / -1; }
+    }
+    @media (max-width: 760px) {
+      :root { --gutter: 20px; }
+      html { scroll-padding-top: 16px; }
+      .header-inner { min-height: 68px; flex-wrap: wrap; gap: 0; }
+      .header-actions { width: 100%; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+      .header-download { order: 1; }
+      .nav-wrap { position: static; order: 2; flex: 0 0 100%; }
+      .nav-links {
+        position: static;
+        display: flex;
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 4px 16px;
+        padding: 8px 0 0;
+      }
+      .nav-links a { padding: 5px 0; font-size: 15px; }
+      .js .header-inner { flex-wrap: nowrap; gap: 12px; }
+      .js .header-actions { width: auto; flex-wrap: nowrap; }
+      .js .nav-wrap { position: relative; order: 0; flex: 0 0 auto; }
+      .js .menu-toggle { display: inline-flex; }
+      .wordmark { font-size: 22px; }
+      .js .nav-links {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 0;
+        display: none;
+        width: min(290px, calc(100vw - 40px));
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 0;
+        padding: 7px 12px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+      }
+      .js .nav-links.is-open { display: flex; }
+      .js .nav-links a { display: block; padding: 10px 2px; font-size: 15px; }
+      .js .nav-links li + li { border-top: 1px solid var(--border); }
+      .menu-toggle { padding-inline: 9px; }
+      .header-download { min-height: 40px; padding: 8px 7px; font-size: 11px; }
+      main { padding-bottom: 48px; }
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        padding-block: 52px 44px;
+      }
+      .hero-copy-block,
+      .portrait-wrap { grid-column: 1; }
+      .portrait-wrap { width: min(100%, 380px); }
+      .hero h1 { font-size: 44px; }
+      .hero-pitch { font-size: 18px; }
+      main > section { padding-block: 44px 48px; }
+      .section-title { margin-bottom: 20px; font-size: 32px; }
+      .glance-line { gap: 0; }
+      .glance-line li { padding: 5px 12px; }
+      .glance-line li:first-child { padding-left: 0; }
+      .project-feature { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-bottom: 26px; }
+      .project-feature-image,
+      .project-feature-copy { grid-column: 1; }
+      .project-feature-image img { max-height: 280px; object-fit: cover; object-position: top; }
+      .project-row,
+      .project-row:not(.has-image) { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-block: 18px; }
+      .project-thumb,
+      .project-main,
+      .project-row:not(.has-image) .project-main,
+      .project-row .project-meta,
+      .project-row:not(.has-image) .project-meta { grid-column: 1; }
+      .project-thumb { max-width: 190px; }
+      .project-thumb img { height: 100px; }
+      .timeline-item,
+      .education-item { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-block: 18px; }
+      .date,
+      .timeline-copy,
+      .education-date,
+      .education-copy { grid-column: 1; }
+      .date,
+      .education-date { grid-row: 1; }
+      .skill-list { grid-template-columns: 1fr; gap: 4px; }
+      .skill-group { padding-block: 15px; border-bottom: 1px solid var(--border); }
+      .about-copy { grid-column: 1 / -1; }
+      .contact-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      .contact-layout h2,
+      .contact-copy,
+      .contact-links { grid-column: 1; }
+      .contact-links { flex-direction: row; flex-wrap: wrap; gap: 8px 16px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 380px) {
+      .js .header-inner { flex-wrap: wrap; gap: 8px; padding-block: 8px; }
+      .js .header-actions { width: 100%; justify-content: space-between; }
+      .js .nav-links { right: auto; left: 0; }
+      .glance-line { display: grid; grid-template-columns: 1fr; }
+      .glance-line li,
+      .glance-line li:first-child { padding-inline: 0; }
+      .glance-line li + li { border-left: 0; }
+    }
+
+    .theme-label-paper,
+    .paper-byline,
+    .paper-caption,
+    .paper-glance-table { display: none; }
+    .notebook-topbar,
+    .notebook-input,
+    .notebook-output-label { display: none; }
+    .theme-return { display: none; }
+    .notebook-cell-output { display: contents; }
+    .paper-scene,
+    .paper-book { display: contents; }
+    .paper-stationery,
+    .paper-staple,
+    .paper-turn-instructions,
+    .view-transition-surface { display: none; }
+    .view-switch-placement { margin: 12px 0 0; }
+    .view-switch-link {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--border);
+      color: var(--accent);
+      font: 500 12px/1.5 var(--mono);
+      text-decoration: none;
+      transition: border-color .2s ease, color .2s ease;
+    }
+    .view-switch-link::after {
       position: absolute;
-      inset: -.4rem;
-      border: 2px dotted var(--blue);
-      border-radius: 1.35rem;
+      right: 0;
+      bottom: -1px;
+      left: 0;
+      height: 2px;
+      transform: scaleX(0);
+      transform-origin: left center;
+      background: currentColor;
       content: "";
-      opacity: .45;
+      transition: transform .24s cubic-bezier(.2,.8,.2,1);
+    }
+    .view-switch-link:hover::after,
+    .view-switch-link:focus-visible::after { transform: scaleX(1); }
+    .view-pager {
+      position: fixed;
+      z-index: 22;
+      bottom: 20px;
+      left: 20px;
+      display: flex;
+      min-height: 48px;
+      align-items: center;
+      gap: 5px;
+      padding: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .view-pager button {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 2px;
+      background: transparent;
+      color: var(--accent);
+      font: 400 23px/1 var(--serif);
+      cursor: pointer;
+    }
+    .view-pager button:hover:not(:disabled) { text-decoration: underline; }
+    .view-pager button:disabled { color: var(--muted); opacity: .42; cursor: default; }
+    .view-pager-label {
+      display: grid;
+      min-width: 108px;
+      gap: 2px;
+      text-align: center;
+    }
+    .view-pager-name { color: var(--ink); font: 500 11px/1.25 var(--mono); }
+    .view-pager-count { color: var(--muted); font: 400 9px/1.2 var(--mono); }
+    .paper-page-nav { display: none; }
+    html[data-theme="paper"] .view-switch-link[data-view-link="paper"],
+    html[data-theme="notebook"] .view-switch-link[data-view-link="notebook"] { display: none; }
+    html[data-theme="default"] .scroll-reveal {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+      transition: opacity .56s cubic-bezier(.2,.65,.3,1), transform .56s cubic-bezier(.2,.65,.3,1);
+    }
+    html[data-theme="default"] .scroll-reveal.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    .view-transition-surface {
+      position: fixed;
+      z-index: 1000;
+      inset: 0;
+      overflow: hidden;
+      background: #fff;
+      pointer-events: none;
+      transform: translate3d(100%, 0, 0);
+      will-change: transform;
+    }
+    .view-transition-surface::after {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #14213d;
+      font: 500 12px/1.5 var(--mono);
+      letter-spacing: .12em;
+      content: "PORTFOLIO";
+    }
+    html.view-transitioning .view-transition-surface {
+      display: block;
+      animation: view-swipe .82s cubic-bezier(.72,0,.28,1) both;
+    }
+    html.view-to-notebook .view-transition-surface {
+      background: #111820;
+    }
+    html.view-to-default .view-transition-surface {
+      background: #fff;
+    }
+    html.view-to-paper .view-transition-surface { background: #fcfbf8; }
+    html.view-to-paper .view-transition-surface::after { color: #263d58; content: "RESEARCH PAPER"; }
+    html.view-to-notebook .view-transition-surface::after { color: #d3dde7; content: "PYTHON NOTEBOOK"; }
+    html.view-to-default .view-transition-surface::after { content: "PORTFOLIO"; }
+    @keyframes view-swipe {
+      0% { transform: translate3d(100%, 0, 0); }
+      42%, 58% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-100%, 0, 0); }
+    }
+    .paper-page-nav {
+      display: none;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font: 400 11px/1.5 var(--mono);
+    }
+    html[data-theme="paper"] a,
+    html[data-theme="paper"] button,
+    html[data-theme="notebook"] a,
+    html[data-theme="notebook"] button {
+      transition: color .16s ease, background-color .16s ease, border-color .16s ease, text-decoration-thickness .16s ease;
+    }
+    html[data-theme="paper"] .nav-links a:hover,
+    html[data-theme="notebook"] .nav-links a:hover,
+    html[data-theme="notebook"] .view-switch-link:hover { color: var(--accent); text-decoration: underline; }
+    html[data-theme="paper"] .theme-return:hover,
+    html[data-theme="notebook"] .theme-return:hover { background: var(--surface); text-decoration: underline; }
+
+    html[data-theme="paper"] {
+      --bg: #fcfbf8;
+      --ink: #17202d;
+      --text: #30343a;
+      --muted: #555b63;
+      --accent: #263d58;
+      --surface: #f2f0eb;
+      --border: #d8d5ce;
+      --focus: #14213d;
+      --serif: "Times New Roman", Times, serif;
+      --content: 720px;
+      --gutter: 32px;
+      --radius: 0px;
+    }
+    html[data-theme="paper"] body { background: #4b3020; }
+    html[data-theme="paper"] .paper-scene {
+      position: relative;
+      display: block;
+      min-height: 100vh;
+      padding: 54px 20px 36px;
+      isolation: isolate;
+      perspective: 1500px;
+      background-color: #4b3020;
+      background-image:
+        repeating-linear-gradient(2deg, transparent 0 112px, rgb(24 14 8 / 13%) 113px 114px, transparent 118px 250px),
+        repeating-linear-gradient(2deg, rgb(236 207 174 / 3.5%) 0 1px, transparent 1px 30px);
+      background-size: 100% 720px, 100% 240px;
+    }
+    html[data-theme="paper"] .paper-turn-instructions {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      z-index: 3;
+      display: block;
+      width: min(calc(100% - 40px), 700px);
+      margin: 0;
+      transform: translateX(-50%);
+      color: #f0dfc7;
+      font: 400 11px/1.5 var(--mono);
+      letter-spacing: .02em;
+      text-align: center;
+    }
+    html[data-theme="paper"] .paper-book {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 700px);
+      margin: 0 auto;
+      transform: rotateX(2.2deg) rotateZ(-.55deg);
+      transform-origin: center center;
+      transform-style: preserve-3d;
+    }
+    html[data-theme="paper"] .paper-book::before {
+      position: absolute;
+      z-index: 0;
+      top: 27px;
+      right: 5.4%;
+      bottom: 9px;
+      left: 5.4%;
+      transform: translate(5px, 8px) rotate(.24deg);
+      border: 1px solid #c9c1b2;
+      background: repeating-linear-gradient(0deg, #eeeae1 0 2px, #d6d0c4 3px, #f5f2ea 4px);
+      box-shadow: 0 34px 46px rgb(15 8 5 / 46%), 0 4px 8px rgb(15 8 5 / 28%);
+      content: "";
       pointer-events: none;
     }
-    .portrait {
+    html[data-theme="paper"] .paper-book::after {
+      position: absolute;
+      z-index: 0;
+      top: 24px;
+      right: 5.7%;
+      bottom: 11px;
+      left: 5.7%;
+      transform: translate(2px, 4px) rotate(.12deg);
+      border: 1px solid #d5d0c5;
+      background: repeating-linear-gradient(0deg, #f5f2ea 0 2px, #ded9ce 3px, #faf8f2 4px);
+      content: "";
+      pointer-events: none;
+    }
+    html[data-theme="paper"] .paper-stationery {
+      position: absolute;
+      z-index: 1;
+      display: block;
+      inset: 0;
+      pointer-events: none;
+    }
+    html[data-theme="paper"] .paper-staple {
+      position: absolute;
+      z-index: 8;
+      top: 24px;
+      left: 44px;
+      display: block;
+      width: 23px;
+      height: 8px;
+      transform: rotate(-32deg);
+      border: 1px solid #838a8d;
+      border-bottom: 0;
+      border-radius: 3px 3px 0 0;
+      background: linear-gradient(180deg, #d6d8d6, #9ea3a3);
+      box-shadow: 0 1px 2px rgb(34 29 22 / 35%);
+      pointer-events: none;
+    }
+    html[data-theme="paper"] .paper-staple::before,
+    html[data-theme="paper"] .paper-staple::after {
+      position: absolute;
+      bottom: -4px;
+      width: 2px;
+      height: 5px;
+      background: linear-gradient(90deg, #818789, #c6c9c7);
+      content: "";
+    }
+    html[data-theme="paper"] .paper-staple::before { left: 1px; }
+    html[data-theme="paper"] .paper-staple::after { right: 1px; }
+    html[data-theme="paper"] .desk-pencil {
+      position: absolute;
+      top: 230px;
+      right: calc(50% - 435px);
+      width: 14px;
+      height: 184px;
+      transform: rotate(24deg);
+      border: 1px solid #9a7047;
+      border-radius: 4px 4px 2px 2px;
+      background: repeating-linear-gradient(90deg, #9a7047 0 1px, #d6b17b 2px 4px, #bd905d 5px 10px, #e2c697 11px 12px, #a77a4f 13px 14px);
+      box-shadow: 3px 9px 14px rgb(15 8 5 / 34%);
+    }
+    html[data-theme="paper"] .pencil-eraser {
+      position: absolute;
+      right: 0;
+      top: -11px;
+      left: 0;
+      height: 13px;
+      border: 1px solid #8a6054;
+      border-radius: 5px 5px 2px 2px;
+      background: linear-gradient(90deg, #9d6d5e, #c18b7a 45%, #936354);
+    }
+    html[data-theme="paper"] .pencil-ferrule {
+      position: absolute;
+      top: 2px;
+      right: 0;
+      left: 0;
+      height: 9px;
+      border-block: 1px solid #8e8d88;
+      background: repeating-linear-gradient(0deg, #b7b6af 0 2px, #d4d2cb 3px 4px);
+    }
+    html[data-theme="paper"] .pencil-lead {
+      position: absolute;
+      right: 0;
+      bottom: -11px;
+      left: 0;
+      height: 12px;
+      background: linear-gradient(90deg, #bd9b6b, #39332e 52%, #ad8b5e);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+    html[data-theme="paper"] .paper-page {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: min(100%, 760px);
+      min-height: min(74vh, 850px);
+      max-height: calc(100vh - 116px);
+      margin: 0 auto 28px;
+      padding: 72px 72px 68px;
+      overflow: auto;
+      border: 1px solid #e6e1d6;
+      background:
+        repeating-linear-gradient(0deg, rgb(105 88 64 / 1.2%) 0 1px, transparent 1px 4px),
+        linear-gradient(90deg, rgb(142 121 89 / 6%), transparent 11%, transparent 90%, rgb(142 121 89 / 5%)),
+        linear-gradient(180deg, #fffefa, #fcfaf5 70%, #f9f6ef);
+      box-shadow: 0 30px 56px rgb(15 8 5 / 34%), 0 5px 12px rgb(15 8 5 / 24%);
+      scrollbar-color: #b6a58c #eeeae1;
+      scrollbar-width: thin;
+      font-kerning: normal;
+      text-rendering: optimizeLegibility;
+    }
+    html[data-theme="paper"] .paper-page::after {
+      position: absolute;
+      z-index: 8;
+      inset: 0;
+      transform: rotateY(180deg);
+      border: 1px solid #e4dfd4;
+      background: linear-gradient(90deg, #eee9dd, #f8f5ed 16%, #f1ede4);
+      content: "";
+      pointer-events: none;
+      backface-visibility: hidden;
+    }
+    html[data-theme="paper"].paper-pagination .paper-page::before {
+      position: absolute;
+      z-index: 7;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 25%, rgb(35 25 16 / 20%) 50%, transparent 75%);
+      content: "";
+      opacity: 0;
+      pointer-events: none;
+    }
+    html[data-theme="paper"].paper-pagination .paper-book {
+      aspect-ratio: .835;
+      min-height: 0;
+      margin-block: 0;
+    }
+    html[data-theme="paper"].paper-pagination .paper-book::before {
+      top: 26px;
+      bottom: 12px;
+    }
+    html[data-theme="paper"].paper-pagination .paper-page {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      z-index: 1;
+      width: min(calc(100% - 48px), 620px);
+      height: calc(100% - 36px);
+      min-height: 0;
+      max-height: none;
+      margin: 0;
+      padding: 48px clamp(28px, 6vw, 56px);
+      overflow: auto;
+      visibility: hidden;
+      transform: translateX(-50%);
+      transform-origin: left center;
+      backface-visibility: hidden;
+      transform-style: preserve-3d;
+      touch-action: pan-y;
+    }
+    html[data-theme="paper"].paper-pagination .paper-page.is-current,
+    html[data-theme="paper"].paper-pagination .paper-page.is-next {
+      will-change: transform;
+    }
+    html[data-theme="paper"].paper-pagination .paper-page.is-current {
+      z-index: 3;
+      visibility: visible;
+      transform: translate3d(-50%, 0, 0) rotateZ(-.12deg);
+    }
+    html[data-theme="paper"].paper-pagination .paper-page.is-next {
+      z-index: 2;
+      visibility: visible;
+      transform: translate3d(calc(-50% + 5px), 0, 0) rotateZ(.25deg);
+    }
+    html[data-theme="paper"].paper-pagination .paper-page.is-turning-forward {
+      z-index: 4;
+      visibility: visible;
+      will-change: transform;
+      animation: page-turn-forward 900ms cubic-bezier(.22,.72,.2,1) both;
+    }
+    html[data-theme="paper"].paper-pagination .paper-page.is-turning-back {
+      z-index: 4;
+      visibility: visible;
+      transform-origin: right center;
+      will-change: transform;
+      animation: page-turn-back 900ms cubic-bezier(.22,.72,.2,1) both;
+    }
+    html[data-theme="paper"].paper-pagination .paper-page.is-turning-forward::before,
+    html[data-theme="paper"].paper-pagination .paper-page.is-turning-back::before {
+      will-change: opacity;
+      animation: page-turn-shade 900ms ease-in-out both;
+    }
+    html[data-theme="paper"].paper-pagination .paper-page.is-dragging-forward,
+    html[data-theme="paper"].paper-pagination .paper-page.is-dragging-back {
+      z-index: 4;
+      visibility: visible;
+      animation: none;
+      transition: none;
+    }
+    html[data-theme="paper"].paper-pagination .paper-page.is-dragging-forward {
+      transform-origin: left center;
+      transform: translate3d(-50%, 0, 0) rotateY(var(--drag-angle, 0deg));
+    }
+    html[data-theme="paper"].paper-pagination .paper-page.is-dragging-back {
+      transform-origin: right center;
+      transform: translate3d(-50%, 0, 0) rotateY(var(--drag-angle, 0deg));
+    }
+    html[data-theme="paper"].paper-pagination .paper-page.is-dragging {
+      user-select: none;
+      cursor: grabbing;
+      will-change: transform;
+    }
+    html[data-theme="paper"].paper-pagination .paper-page.is-dragging-forward::before,
+    html[data-theme="paper"].paper-pagination .paper-page.is-dragging-back::before {
+      opacity: var(--drag-shadow-opacity, 0);
+    }
+    html[data-theme="paper"].paper-pagination .paper-page.is-turn-target {
+      z-index: 2;
+      visibility: visible;
+      transform: translate3d(calc(-50% + 5px), 0, 0) rotateZ(.25deg);
+    }
+    html[data-theme="paper"] .site-header,
+    html[data-theme="paper"] .notebook-topbar { display: none; }
+    html[data-theme="paper"] .paper-page-nav {
+      position: absolute;
+      top: 28px;
+      right: 64px;
+      left: 64px;
+      z-index: 5;
+      display: flex;
+      justify-content: space-between;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      color: #777064;
+      font: 400 9px/1.3 var(--serif);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+    html[data-theme="paper"] .paper-running-head { font-variant: small-caps; }
+    html[data-theme="paper"].paper-pagination .paper-page-count { font: 400 10px/1.3 var(--sans); letter-spacing: 0; }
+    @keyframes page-turn-forward {
+      from { transform: translate3d(-50%, 0, 0) rotateY(var(--turn-start-angle, 0deg)); }
+      to { transform: translate3d(-50%, 0, 0) rotateY(-180deg); }
+    }
+    @keyframes page-turn-back {
+      from { transform: translate3d(-50%, 0, 0) rotateY(var(--turn-start-angle, 0deg)); }
+      to { transform: translate3d(-50%, 0, 0) rotateY(180deg); }
+    }
+    @keyframes page-turn-shade {
+      from { opacity: var(--turn-start-shadow, 0); }
+      38% { opacity: .28; }
+      to { opacity: 0; }
+    }
+    html[data-theme="paper"] body { font: 16px/2 var(--serif); }
+    html[data-theme="paper"] .container { width: min(100% - 2 * var(--gutter), 720px); }
+    html[data-theme="paper"] .site-header { border-bottom-color: var(--border); }
+    html[data-theme="paper"] .header-inner { min-height: 68px; }
+    html[data-theme="paper"] .wordmark { font-size: 22px; }
+    html[data-theme="paper"] .nav-links { gap: 14px; }
+    html[data-theme="paper"] .nav-links a { font-family: var(--sans); font-size: 12px; }
+    html[data-theme="paper"] .cv-link { font-family: var(--sans); font-size: 12px; }
+    html[data-theme="paper"] .cv-link,
+    html[data-theme="paper"] .cv-link.outline {
+      padding-inline: 0;
+      border-color: transparent;
+      background: transparent;
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    html[data-theme="paper"] main { padding-bottom: 48px; }
+    html[data-theme="paper"] .hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+      padding-block: 58px 48px;
+    }
+    html[data-theme="paper"] .hero-copy-block { grid-column: 1; text-align: center; }
+    html[data-theme="paper"] .portrait-wrap { grid-column: 1; width: 144px; margin: 0 auto; }
+    html[data-theme="paper"] .eyebrow {
+      margin-bottom: 20px;
+      color: var(--text);
+      font: italic 16px/2 var(--serif);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    html[data-theme="paper"] .hero h1 {
+      margin-bottom: 4px;
+      font: 700 26px/1.35 var(--serif);
+      letter-spacing: 0;
+    }
+    html[data-theme="paper"] .paper-byline {
+      display: block;
+      margin-bottom: 24px;
+      color: var(--muted);
+      font: 400 16px/2 var(--serif);
+    }
+    html[data-theme="paper"] .paper-byline span { display: block; }
+    html[data-theme="paper"] .hero-pitch,
+    html[data-theme="paper"] .hero-welcome,
+    html[data-theme="paper"] .hero-copy { text-align: left; font-size: 16px; line-height: 2; }
+    html[data-theme="paper"] .hero-actions { justify-content: center; }
+    html[data-theme="paper"] main > section { border-top: 0; padding-block: 30px 38px; }
+    html[data-theme="paper"] .section-title {
+      margin-bottom: 22px;
+      font: 700 16px/2 var(--serif);
+      letter-spacing: 0;
+      text-align: center;
+    }
+    html[data-theme="paper"] .theme-label-default { display: none; }
+    html[data-theme="paper"] .theme-label-paper { display: inline; }
+    html[data-theme="paper"] .glance-title { font: italic 16px/2 var(--serif); text-align: left; }
+    html[data-theme="paper"] .glance-title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    html[data-theme="paper"] .glance-line { display: none; }
+    html[data-theme="paper"] .paper-glance-table {
+      display: table;
+      width: 100%;
+      margin: 0;
+      border-top: 1px solid #252525;
+      border-bottom: 1px solid #252525;
+      border-collapse: collapse;
+      color: var(--text);
+      font: 16px/1.5 var(--serif);
+      text-align: left;
+    }
+    html[data-theme="paper"] .paper-glance-table caption {
+      margin-bottom: 8px;
+      color: var(--ink);
+      font: 16px/2 var(--serif);
+      text-align: left;
+    }
+    html[data-theme="paper"] .paper-glance-table caption strong,
+    html[data-theme="paper"] .paper-glance-table caption em { display: block; }
+    html[data-theme="paper"] .paper-glance-table caption strong { font-weight: 700; }
+    html[data-theme="paper"] .paper-glance-table caption em { margin-top: 4px; font-style: italic; }
+    html[data-theme="paper"] .paper-glance-table thead { border-bottom: 1px solid #555; }
+    html[data-theme="paper"] .paper-glance-table th,
+    html[data-theme="paper"] .paper-glance-table td { padding: 7px 10px; border: 0; vertical-align: top; }
+    html[data-theme="paper"] .paper-glance-table th { font-weight: 700; }
+    html[data-theme="paper"] .paper-glance-table tbody th { width: 42%; font-weight: 400; }
+    html[data-theme="paper"] .paper-glance-table tbody td { text-align: left; }
+    html[data-theme="paper"] .focus-line { font-size: 16px; line-height: 2; }
+    html[data-theme="paper"] .project-feature {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-bottom: 26px;
+      border-bottom: 0;
+    }
+    html[data-theme="paper"] .project-feature-image { width: 100%; margin: 0; }
+    html[data-theme="paper"] .portrait {
+      padding: 4px;
+      border: 1px solid #d7d0c3;
+      background: #fff;
+      box-shadow: 0 2px 6px rgb(52 43 31 / 14%);
+    }
+    html[data-theme="paper"] .project-feature-image img,
+    html[data-theme="paper"] .project-thumb img {
       display: block;
       width: 100%;
       height: auto;
-      aspect-ratio: 5 / 4;
-      border-radius: .4rem;
-      object-fit: cover;
-      object-position: center 35%;
+      max-height: none;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      object-fit: contain;
     }
-    .focus-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-block: 1px solid var(--line);
+    html[data-theme="paper"] .project-thumb img {
+      height: auto;
+      max-height: 360px;
+      object-fit: contain;
+      object-position: top;
     }
-    .focus-item { padding: 1.2rem 1.4rem 1.2rem 0; }
-    .focus-item + .focus-item { padding-left: 1.4rem; border-left: 1px solid var(--line); }
-    .focus-item strong { display: block; color: var(--blue-dark); font-size: .98rem; }
-    .focus-item span { color: var(--muted); font-size: .9rem; }
-    section { padding-top: clamp(4.5rem, 8vw, 7rem); }
-    .section-heading {
-      display: grid;
-      grid-template-columns: minmax(10rem, .75fr) minmax(0, 1.5fr);
-      align-items: start;
-      gap: 2rem;
-      margin-bottom: 2rem;
+    html[data-theme="paper"] .project-feature h3,
+    html[data-theme="paper"] .project-row h3 { font: 700 16px/2 var(--serif); }
+    html[data-theme="paper"] .project-feature-copy > p:not(.project-type):not(.project-meta):not(.paper-caption) {
+      max-width: none;
+      font-size: 16px;
+      line-height: 2;
     }
-    .section-heading .section-label { margin-top: .5rem; }
-    h2 {
-      margin-bottom: .7rem;
-      font: 500 clamp(2rem, 4vw, 3rem)/1.08 var(--serif);
-      letter-spacing: -.035em;
+    html[data-theme="paper"] .project-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-block: 16px; border-bottom: 0; }
+    html[data-theme="paper"] .project-thumb,
+    html[data-theme="paper"] .project-main,
+    html[data-theme="paper"] .project-row .project-meta { grid-column: 1; }
+    html[data-theme="paper"] .project-thumb { max-width: 240px; }
+    html[data-theme="paper"] .project-row .project-summary { font-size: 16px; }
+    html[data-theme="paper"] .project-type,
+    html[data-theme="paper"] .project-meta,
+    html[data-theme="paper"] .date,
+    html[data-theme="paper"] .education-date {
+      font-family: var(--sans);
+      font-size: 12px;
     }
-    .section-intro { max-width: 43rem; margin-bottom: 0; color: var(--muted); }
-    .work-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
-    }
-    .work-card {
-      display: flex;
-      min-height: 15rem;
-      flex-direction: column;
-      padding: 1.5rem;
-      border: 1px solid var(--line);
-      border-radius: .65rem;
-      background: var(--surface);
-    }
-    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      .work-card {
-        transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-      }
-      .work-card:hover {
-        transform: translateY(-3px);
-        border-color: #96b8cd;
-        box-shadow: 0 .7rem 1.5rem rgb(18 59 85 / 9%);
-      }
-    }
-    .work-card.featured { background: var(--blue-dark); color: white; }
-    .work-card .card-label {
-      margin-bottom: .8rem;
-      color: var(--orange);
-      font-size: .76rem;
-      font-weight: 800;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-    .work-card.featured .card-label { color: #ffd0a8; }
-    .work-card h3 { margin-bottom: .6rem; font-size: 1.22rem; line-height: 1.35; }
-    .work-card p { margin-bottom: .85rem; color: var(--muted); }
-    .work-card.featured p { color: #e1eaee; }
-    .work-card .card-meta { margin-top: auto; margin-bottom: 0; font-size: .9rem; }
-    .work-card a { align-self: flex-start; margin-top: auto; font-weight: 700; }
-    .work-card.featured a { color: white; }
-    .attribution { margin: 1rem 0 0; color: var(--muted); font-size: .88rem; }
-    .attribution a { font-weight: 650; }
-    .timeline { border-top: 1px solid var(--line); }
-    .timeline-item {
-      display: grid;
-      grid-template-columns: 11rem minmax(0, 1fr);
-      gap: 2rem;
-      padding: 1.6rem 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .date { color: var(--muted); font-size: .92rem; font-weight: 650; font-variant-numeric: tabular-nums; }
-    .timeline-item h3 { margin-bottom: .1rem; font-size: 1.13rem; }
-    .org { margin-bottom: .5rem; color: var(--blue); font-weight: 650; }
-    .timeline-item ul { margin: .55rem 0 0; padding-left: 1.2rem; color: var(--muted); }
-    .timeline-item li { padding-left: .15rem; margin-bottom: .35rem; }
-    .timeline-item li::marker { color: var(--orange); }
-    .education-grid, .skill-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
-    }
-    .plain-card {
-      padding: 1.4rem;
-      border: 1px solid var(--line);
-      border-radius: .6rem;
-      background: var(--surface);
-    }
-    .plain-card .card-label {
-      margin-bottom: .45rem;
-      color: var(--orange);
-      font-size: .76rem;
-      font-weight: 800;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-    .plain-card h3 { margin-bottom: .25rem; font-size: 1.12rem; }
-    .plain-card p { margin-bottom: .4rem; color: var(--muted); }
-    .plain-card p:last-child { margin-bottom: 0; }
-    .skill-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .skill-grid .plain-card { padding: 1.2rem; }
-    .skill-grid h3 { color: var(--blue-dark); font-size: 1rem; }
-    .skill-grid p { margin: 0; color: var(--muted); font-size: .94rem; }
-    .about-copy {
-      max-width: 50rem;
+    html[data-theme="paper"] .paper-caption {
+      display: block;
+      margin: 0 0 10px;
       color: var(--muted);
-      font-size: 1.08rem;
+      font: 16px/2 var(--serif);
     }
-    .about-copy strong { color: var(--ink); }
-    .language-line { padding-top: 1rem; border-top: 1px solid var(--line); font-size: .97rem; }
-    .contact-panel {
-      display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(15rem, .7fr);
-      gap: 2rem;
+    html[data-theme="paper"] .paper-caption strong,
+    html[data-theme="paper"] .paper-caption em { display: block; }
+    html[data-theme="paper"] .paper-caption strong { color: var(--ink); font-weight: 700; }
+    html[data-theme="paper"] .paper-caption em { margin-top: 2px; font-style: italic; }
+    }
+    html[data-theme="paper"] .timeline,
+    html[data-theme="paper"] .education-list,
+    html[data-theme="paper"] .skill-list { border-top: 0; }
+    html[data-theme="paper"] .timeline-item,
+    html[data-theme="paper"] .education-item { grid-template-columns: 145px minmax(0, 1fr); gap: 22px; border-bottom: 0; }
+    html[data-theme="paper"] .date,
+    html[data-theme="paper"] .education-date { grid-column: 1; }
+    html[data-theme="paper"] .timeline-copy,
+    html[data-theme="paper"] .education-copy { grid-column: 2; }
+    html[data-theme="paper"] .timeline-item h3,
+    html[data-theme="paper"] .education-copy h3,
+    html[data-theme="paper"] .skill-group h3 { font-family: var(--serif); font-weight: 500; }
+    html[data-theme="paper"] .timeline-item ul,
+    html[data-theme="paper"] .education-copy p,
+    html[data-theme="paper"] .skill-group p,
+    html[data-theme="paper"] .about-copy,
+    html[data-theme="paper"] .contact-layout { font-size: 16px; line-height: 2; }
+    html[data-theme="paper"] .skill-list { grid-template-columns: 1fr; gap: 0; }
+    html[data-theme="paper"] .skill-group { padding-block: 12px; border-bottom: 0; }
+    html[data-theme="paper"] .about-copy { grid-column: 1 / -1; max-width: 620px; }
+    html[data-theme="paper"] .language-line { border-top: 0; }
+    html[data-theme="paper"] .contact-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    html[data-theme="paper"] .contact-layout h2,
+    html[data-theme="paper"] .contact-copy,
+    html[data-theme="paper"] .contact-links { grid-column: 1; }
+    html[data-theme="paper"] .contact-layout h2 {
+      margin: 0 0 22px;
+      font: 700 16px/2 var(--serif);
+      text-align: center;
+    }
+    html[data-theme="paper"] .contact-links { flex-direction: row; flex-wrap: wrap; gap: 8px 18px; }
+    html[data-theme="paper"] .footer-inner { flex-direction: column; align-items: flex-start; font-family: var(--sans); }
+    html[data-theme="paper"] .theme-return,
+    html[data-theme="notebook"] .theme-return {
+      position: fixed;
+      z-index: 20;
+      right: 20px;
+      bottom: 20px;
+      display: inline-flex;
+      min-height: 40px;
       align-items: center;
-      padding: clamp(1.5rem, 4vw, 3rem);
-      border-radius: .8rem;
-      background: var(--blue-dark);
-      color: white;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font: 500 13px/1.3 var(--sans);
+      text-decoration: none;
     }
-    .contact-panel .section-label { color: #ffd0a8; }
-    .contact-panel h2 { margin-bottom: .8rem; }
-    .contact-panel p { max-width: 38rem; margin-bottom: 0; color: #e1eaee; }
-    .contact-links { display: grid; gap: .65rem; }
-    .contact-links .button { border-color: white; background: white; color: var(--blue-dark); }
-    .contact-links .button:hover { background: var(--blue-pale); }
-    .contact-links .button.secondary { border-color: #b7d1de; background: transparent; color: white; }
-    .contact-links .button.secondary:hover { background: rgb(255 255 255 / 10%); }
-    .contact-email { margin-top: .25rem; color: #e1eaee; font-size: .9rem; text-align: center; }
-    .contact-email a { color: white; }
-    footer { border-top: 1px solid var(--line); }
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      padding-block: 1.5rem 2rem;
+    @media (max-width: 760px) {
+      html[data-theme="paper"] .view-pager,
+      html[data-theme="notebook"] .view-pager { bottom: 70px; left: 12px; }
+      html[data-theme="paper"] { --gutter: 20px; }
+      html[data-theme="paper"] .paper-scene { padding: 58px 10px 40px; }
+      html[data-theme="paper"].paper-pagination .paper-book {
+        aspect-ratio: .78;
+        min-height: 0;
+      }
+      html[data-theme="paper"].paper-pagination .paper-page {
+        top: 12px;
+        width: calc(100% - 24px);
+        height: calc(100% - 24px);
+        padding: 36px 22px 30px;
+      }
+      html[data-theme="paper"] .paper-staple {
+        top: 14px;
+        left: 18px;
+      }
+      html[data-theme="paper"] .paper-page { padding: 48px 22px 36px; }
+      html[data-theme="paper"] .paper-page-nav {
+        top: 18px;
+        right: 22px;
+        left: 22px;
+      }
+      html[data-theme="paper"] .hero { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-block: 42px 38px; }
+      html[data-theme="paper"] .hero-copy-block,
+      html[data-theme="paper"] .portrait-wrap { grid-column: 1; }
+      html[data-theme="paper"] .portrait-wrap { width: 120px; }
+      html[data-theme="paper"] main > section { padding-block: 34px 38px; }
+      html[data-theme="paper"] .timeline-item,
+      html[data-theme="paper"] .education-item { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+      html[data-theme="paper"] .date,
+      html[data-theme="paper"] .timeline-copy,
+      html[data-theme="paper"] .education-date,
+      html[data-theme="paper"] .education-copy { grid-column: 1; }
+      html[data-theme="paper"] .date,
+      html[data-theme="paper"] .education-date { grid-row: 1; }
+      html[data-theme="paper"] .theme-return { right: 12px; bottom: 12px; }
+    }
+    @media (max-width: 420px) {
+      html[data-theme="paper"].paper-pagination .paper-book { aspect-ratio: .785; }
+    }
+    html[data-theme="notebook"] {
+      color-scheme: dark;
+      --bg: #111820;
+      --ink: #e6edf3;
+      --text: #d3dde7;
+      --muted: #9eacba;
+      --accent: #9cc4ff;
+      --surface: #1b2632;
+      --border: #394958;
+      --focus: #c4dcff;
+      --notebook-gutter: 72px;
+      --notebook-gap: 18px;
+    }
+    html[data-theme="notebook"] body { color: var(--text); background: var(--bg); font-family: var(--sans); }
+    html[data-theme="notebook"] .skip-link { z-index: 40; background: #e6edf3; color: #111820; }
+    html[data-theme="notebook"] .site-header { display: none; }
+    html[data-theme="notebook"] .cv-link,
+    html[data-theme="notebook"] .cv-link:hover,
+    html[data-theme="notebook"] .work-link,
+    html[data-theme="notebook"] .work-link:hover {
+      border-color: #9cc4ff;
+      background: #9cc4ff;
+      color: #111820;
+    }
+    html[data-theme="notebook"] .notebook-topbar {
+      position: sticky;
+      z-index: 30;
+      top: 0;
+      display: block;
+      border-bottom: 1px solid var(--border);
+      background: rgb(17 24 32 / 96%);
       color: var(--muted);
-      font-size: .88rem;
+      font: 400 12px/1.4 var(--mono);
+      backdrop-filter: blur(12px);
     }
-    .footer-inner p { margin: 0; }
-    @media (prefers-reduced-motion: no-preference) {
-      .motion-ready .reveal-section {
-        opacity: 0;
-        transform: translateY(1rem);
-        transition: opacity .65s ease, transform .65s ease;
+    html[data-theme="notebook"] .notebook-topbar-inner {
+      display: flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    html[data-theme="notebook"] .notebook-run-hint {
+      margin: 0 auto;
+      padding-block: 7px 9px;
+      border-top: 1px solid #29333e;
+      color: var(--muted);
+      font: 400 11px/1.5 var(--sans);
+    }
+    html[data-theme="notebook"] .notebook-run-hint kbd {
+      padding: 1px 4px;
+      border: 1px solid #455363;
+      border-radius: 3px;
+      background: #1d232c;
+      color: #e6edf3;
+      font: 400 10px/1.4 var(--mono);
+    }
+    html[data-theme="notebook"] .notebook-path { color: #e6edf3; }
+    html[data-theme="notebook"] .notebook-folder { color: var(--muted); }
+    html[data-theme="notebook"] .notebook-status { white-space: nowrap; }
+    html[data-theme="notebook"] .notebook-status-dot { color: #78c091; }
+    html[data-theme="notebook"] main { padding-block: 34px 72px; }
+    html[data-theme="notebook"] main > section { border-top-color: #29333e; }
+    html[data-theme="notebook"] .hero {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 14px 18px;
+      align-items: start;
+      padding-block: 42px 48px;
+    }
+    html[data-theme="notebook"] .hero .notebook-input,
+    html[data-theme="notebook"] main > section .notebook-input { grid-column: 1 / -1; }
+    html[data-theme="notebook"] .hero-copy-block,
+    html[data-theme="notebook"] .portrait-wrap { grid-column: 2; }
+    html[data-theme="notebook"] .portrait-wrap { width: min(100%, 360px); }
+    html[data-theme="notebook"] .hero h1 { font-size: clamp(42px, 5vw, 62px); }
+    html[data-theme="notebook"] main > section {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 14px 18px;
+      padding-block: 38px 48px;
+    }
+    html[data-theme="notebook"] main > section > :not(.notebook-input) { grid-column: 2; min-width: 0; }
+    html[data-theme="notebook"] .notebook-input {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+      margin: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      cursor: text;
+    }
+    html[data-theme="notebook"] .notebook-input:focus-visible code,
+    html[data-theme="notebook"] .notebook-input.is-selected code {
+      border-color: #82c7ff;
+      outline: 1px solid #82c7ff;
+      outline-offset: 1px;
+    }
+    html[data-theme="notebook"] .notebook-input.is-executed code {
+      border-left: 2px solid #78c091;
+      padding-left: 14px;
+    }
+    html[data-theme="notebook"] .notebook-cell-output { display: none; }
+    html[data-theme="notebook"] .notebook-cell-output.is-visible {
+      display: block;
+      animation: notebook-output .24s ease both;
+    }
+    html[data-theme="notebook"] .hero .notebook-cell-output.is-visible {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    html[data-theme="notebook"] .hero > .notebook-cell-output { grid-column: 2; }
+    html[data-theme="notebook"] .hero .notebook-cell-output > .hero-copy-block,
+    html[data-theme="notebook"] .hero .notebook-cell-output > .portrait-wrap { grid-column: 1; }
+    html[data-theme="notebook"] .notebook-prompt {
+      padding-top: 11px;
+      color: var(--muted);
+      font: 400 12px/1.5 var(--mono);
+      text-align: right;
+      white-space: nowrap;
+    }
+    html[data-theme="notebook"] .notebook-input code {
+      display: block;
+      min-width: 0;
+      padding: 12px 15px;
+      overflow: hidden;
+      border: 1px solid #303a46;
+      border-radius: 4px;
+      background: #1d232c;
+      color: var(--text);
+      font: 400 16px/1.55 var(--mono);
+      overflow-wrap: anywhere;
+      animation: notebook-type .6s steps(36, end) both;
+    }
+    html[data-theme="notebook"] .notebook-function { color: #82c7ff; font-size: 18px; font-weight: 600; }
+    html[data-theme="notebook"] .notebook-string { color: #a5d6a7; font-size: 12px; }
+    html[data-theme="notebook"] .notebook-comment { color: #a9b5c2; font-size: 12px; }
+    html[data-theme="notebook"] .section-title,
+    html[data-theme="notebook"] .contact-layout h2 {
+      position: absolute !important;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    html[data-theme="notebook"] .notebook-output-label {
+      display: block;
+      width: var(--notebook-gutter);
+      margin: 0 0 8px calc(-1 * (var(--notebook-gutter) + var(--notebook-gap)));
+      color: var(--muted);
+      font: 400 12px/1.5 var(--mono);
+      text-align: right;
+    }
+    html[data-theme="notebook"] .hero > .notebook-output-label { grid-column: 2; }
+    html[data-theme="notebook"] .glance-line {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--border);
+    }
+    html[data-theme="notebook"] .glance-line li,
+    html[data-theme="notebook"] .glance-line li:first-child {
+      padding: 9px 12px 9px 0;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
+    }
+    html[data-theme="notebook"] .glance-line li:nth-child(even) {
+      padding-left: 12px;
+      border-left: 1px solid var(--border);
+    }
+    html[data-theme="notebook"] .portrait {
+      border: 1px solid #394958;
+      border-radius: 3px;
+      background: #e9e3d8;
+    }
+    html[data-theme="notebook"] .project-feature { display: flex; flex-direction: column; gap: 16px; }
+    html[data-theme="notebook"] .project-feature-image img,
+    html[data-theme="notebook"] .project-thumb img {
+      border: 1px solid #394958;
+      background: #fff;
+    }
+    html[data-theme="notebook"] .project-thumb img {
+      height: auto;
+      max-height: 420px;
+      object-fit: contain;
+      object-position: top;
+    }
+    html[data-theme="notebook"] .project-feature .notebook-output-label { margin-bottom: -8px; }
+    html[data-theme="notebook"] .project-row { align-items: start; }
+    html[data-theme="notebook"] .project-row.has-image {
+      grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+      align-items: start;
+    }
+    html[data-theme="notebook"] .project-row.has-image .project-thumb { grid-column: 1; grid-row: 1 / span 2; }
+    html[data-theme="notebook"] .project-row.has-image .project-main,
+    html[data-theme="notebook"] .project-row.has-image .project-meta { grid-column: 2; }
+    html[data-theme="notebook"] .project-main,
+    html[data-theme="notebook"] .project-thumb { min-width: 0; }
+    html[data-theme="notebook"] .about-layout { grid-template-columns: minmax(0, 1fr); }
+    html[data-theme="notebook"] .about-copy { grid-column: 1; }
+    html[data-theme="notebook"] .project-thumb .notebook-output-label { margin-bottom: 7px; }
+    html[data-theme="notebook"] .footer-inner { font-family: var(--sans); }
+    html[data-theme="notebook"] .view-switch-link { color: var(--accent); }
+    @keyframes notebook-type {
+      from { clip-path: inset(0 100% 0 0); }
+      to { clip-path: inset(0 0 0 0); }
+    }
+    @keyframes notebook-output {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @media (max-width: 760px) {
+      html[data-theme="notebook"] main > section,
+      html[data-theme="notebook"] .hero { grid-template-columns: 52px minmax(0, 1fr); gap: 12px; }
+      html[data-theme="notebook"] {
+        --notebook-gutter: 52px;
+        --notebook-gap: 12px;
       }
-      .motion-ready .reveal-section.is-visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      html[data-theme="notebook"] .notebook-input { grid-template-columns: 52px minmax(0, 1fr); gap: 12px; }
+      html[data-theme="notebook"] .hero-copy-block,
+      html[data-theme="notebook"] .portrait-wrap { grid-column: 2; }
+      html[data-theme="notebook"] .portrait-wrap { width: min(100%, 300px); }
+      html[data-theme="notebook"] .project-row,
+      html[data-theme="notebook"] .project-row:not(.has-image),
+      html[data-theme="notebook"] .project-row.has-image { grid-template-columns: minmax(0, 1fr); }
+      html[data-theme="notebook"] .project-thumb,
+      html[data-theme="notebook"] .project-main,
+      html[data-theme="notebook"] .project-row .project-meta { grid-column: 1; }
+      html[data-theme="notebook"] .project-row.has-image .project-thumb { grid-row: auto; }
     }
-    @media (max-width: 54rem) {
-      .hero { grid-template-columns: minmax(0, 1fr) minmax(12rem, .9fr); gap: 2.5rem; }
-      .section-heading { grid-template-columns: 1fr; gap: .2rem; }
-      .section-heading .section-label { margin-bottom: .3rem; }
-      .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 420px) {
+      html[data-theme="notebook"] .glance-line { grid-template-columns: minmax(0, 1fr); }
+      html[data-theme="notebook"] .glance-line li:nth-child(even) { padding-left: 0; border-left: 0; }
+      html[data-theme="notebook"] .notebook-status { font-size: 10px; }
+      html[data-theme="notebook"] .notebook-path { font-size: 10px; }
+      html[data-theme="notebook"] .notebook-input code { font-size: 14px; }
+      html[data-theme="notebook"] .notebook-function { font-size: 15px; }
+      html[data-theme="notebook"] .notebook-string,
+      html[data-theme="notebook"] .notebook-comment { font-size: 10px; }
     }
-    @media (max-width: 38rem) {
-      .header-inner, main, .footer-inner { width: min(100% - 2rem, 70rem); }
-      .header-inner { min-height: 4rem; align-items: flex-start; flex-direction: column; justify-content: center; gap: .3rem; padding-block: .65rem; }
-      nav { width: 100%; }
-      nav ul { justify-content: flex-start; gap: .2rem 1rem; }
-      nav a { font-size: .88rem; }
-      .hero { grid-template-columns: 1fr; gap: 2rem; padding-top: 3.5rem; }
-      .hero-copy { font-size: 1rem; }
-      .portrait-wrap { justify-self: start; margin-left: .5rem; }
-      .focus-strip { grid-template-columns: 1fr; }
-      .focus-item, .focus-item + .focus-item { padding: .8rem 0; border-left: 0; }
-      .focus-item + .focus-item { border-top: 1px solid var(--line); }
-      .work-grid, .education-grid, .skill-grid { grid-template-columns: 1fr; }
-      .work-card { min-height: 0; }
-      .timeline-item { grid-template-columns: 1fr; gap: .25rem; }
-      .contact-panel { grid-template-columns: 1fr; }
-      .footer-inner { flex-direction: column; }
+    @media (max-width: 360px) {
+      html[data-theme="notebook"] .notebook-topbar-inner { flex-wrap: wrap; justify-content: flex-start; gap: 2px 12px; padding-block: 6px; }
+      html[data-theme="notebook"] .notebook-status { margin-left: auto; }
+    }
+    @media (max-width: 900px) {
+      html[data-theme="paper"] .desk-pencil { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
+      html.view-transitioning .view-transition-surface,
+      html[data-theme="paper"].paper-pagination .paper-page.is-turning-forward,
+      html[data-theme="paper"].paper-pagination .paper-page.is-turning-back,
+      html[data-theme="paper"].paper-pagination .paper-page.is-turning-forward::before,
+      html[data-theme="paper"].paper-pagination .paper-page.is-turning-back::before { animation: none; }
+      html[data-theme="default"] .scroll-reveal,
+      html[data-theme="default"] .scroll-reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      html[data-theme="paper"] a,
+      html[data-theme="paper"] button,
+      html[data-theme="notebook"] a,
+      html[data-theme="notebook"] button { transition: none; }
+      html[data-theme="notebook"] .notebook-input code,
+      html[data-theme="notebook"] .notebook-cell-output.is-visible { animation: none; opacity: 1; }
     }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="paper-scene">
+    <div class="paper-stationery" aria-hidden="true">
+      <span class="desk-pencil">
+        <span class="pencil-eraser"></span>
+        <span class="pencil-ferrule"></span>
+        <span class="pencil-lead"></span>
+      </span>
+    </div>
+    <p class="paper-turn-instructions">Click or drag a page edge, swipe horizontally, or use the arrow keys.</p>
+    <div class="paper-book">
+    <span class="paper-staple" aria-hidden="true"></span>
+    <div class="notebook-topbar" role="banner" aria-label="Notebook toolbar">
+    <div class="notebook-topbar-inner container">
+        <div class="notebook-path"><span class="notebook-folder">Notebook</span> / <strong>nino_tsikhistavi.ipynb</strong></div>
+        <span class="notebook-status"><span class="notebook-status-dot" aria-hidden="true">●</span> Python 3 (ipykernel) · Idle</span>
+    </div>
+      <p class="notebook-run-hint container" id="notebook-run-hint">
+        Click a cell, then press <kbd>Shift</kbd> + <kbd>Enter</kbd> to run it. Outputs are pre-rendered.
+      </p>
+  </div>
   <header class="site-header">
-    <div class="header-inner">
+    <div class="header-inner container">
       <a class="wordmark" href="#home">Nino Tsikhistavi</a>
-      <nav aria-label="Main navigation">
-        <ul>
-          <li><a href="#work">Selected work</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+      <div class="header-actions">
+        <div class="nav-wrap">
+          <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu">Menu</button>
+          <nav aria-label="Main navigation">
+            <ul class="nav-links" id="primary-navigation">
+              <li><a href="#about"><span class="theme-label-default">About</span><span class="theme-label-paper">Abstract</span></a></li>
+              <li><a href="#work"><span class="theme-label-default">Selected work</span><span class="theme-label-paper">Results</span></a></li>
+              <li><a href="#experience"><span class="theme-label-default">Experience</span><span class="theme-label-paper">Prior work</span></a></li>
+              <li><a href="#skills"><span class="theme-label-default">Skills</span><span class="theme-label-paper">Methods</span></a></li>
+              <li><a href="#contact"><span class="theme-label-default">Contact</span><span class="theme-label-paper">Correspondence</span></a></li>
+            </ul>
+          </nav>
+        </div>
+        <a class="cv-link header-download" href="assets/Nino_Tsikhistavi_CV_2026.pdf" download aria-label="Download Nino Tsikhistavi's CV as a PDF">Download CV</a>
+      </div>
     </div>
   </header>
 
-  <main id="main">
-    <header class="hero" id="home">
-      <div>
-        <p class="kicker">UCL MSc student · People, research &amp; data</p>
+  <main id="main" class="container">
+    <header class="hero paper-page" id="home">
+      <div class="notebook-input" role="group" tabindex="0" aria-label="Code cell 1" aria-describedby="notebook-run-hint" aria-keyshortcuts="Shift+Enter" aria-controls="notebook-output-1" data-notebook-cell="1">
+        <span class="notebook-prompt">In [1]:</span>
+        <code><span class="notebook-function">profile</span>() <span class="notebook-comment"># people, data and better work</span></code>
+      </div>
+      <div class="notebook-cell-output" id="notebook-output-1">
+      <p class="notebook-output-label" aria-hidden="true">Out [1]:</p>
+      <div class="hero-copy-block">
+        <p class="eyebrow">People analytics · London</p>
         <h1>Nino Tsikhistavi</h1>
-        <p class="hero-title">Hi! I turn insight about people into clearer decisions at work.</p>
+        <p class="paper-byline"><span>Nino Tsikhistavi</span><span>UCL School of Management</span><span>2026</span></p>
+        <p class="hero-pitch">Psychology graduate studying people analytics at UCL. I use research methods and data to help organisations understand their people.</p>
+        <p class="hero-welcome">Hi! I turn insight about people into clearer decisions at work.</p>
         <p class="hero-copy">
           As a psychology graduate studying <strong>People Analytics and Human-Centric Management at UCL</strong>,
           I bring experience in research, data analysis and cross-cultural collaboration. I’m interested in using
@@ -406,81 +1553,146 @@
           and work design.
         </p>
         <div class="hero-actions">
-          <a class="button" href="Nino_Tsikhistavi_CV_2026.pdf" download aria-label="Download Nino Tsikhistavi's CV as a PDF">Download CV (PDF) <span aria-hidden="true">↓</span></a>
-          <a class="button" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
-          <a class="button secondary" href="https://www.linkedin.com/in/nino-tsikhistavi" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="work-link" href="#work">View my work</a>
+          <a class="cv-link outline" href="assets/Nino_Tsikhistavi_CV_2026.pdf" download aria-label="Download Nino Tsikhistavi's CV as a PDF">Download CV</a>
         </div>
       </div>
       <figure class="portrait-wrap">
-        <img class="portrait" src="nini_tsikhistavi.jpg" alt="Portrait of Nino Tsikhistavi" width="1552" height="1680">
+        <img class="portrait" src="assets/nino-tsikhistavi.jpg" alt="Portrait of Nino Tsikhistavi" width="1000" height="1082" fetchpriority="high">
       </figure>
+      </div>
     </header>
 
-    <div class="focus-strip" role="group" aria-label="Professional focus">
-      <div class="focus-item"><strong>Research &amp; insight</strong><span>Survey design, analysis and clear reporting</span></div>
-      <div class="focus-item"><strong>People &amp; organisations</strong><span>Employee experience, HR and work design</span></div>
-      <div class="focus-item"><strong>Collaboration</strong><span>Cross-cultural work, teaching and leadership</span></div>
-    </div>
-
-    <section id="work" aria-labelledby="work-title">
-      <div class="section-heading">
-        <p class="section-label">Selected work</p>
-        <div>
-          <h2 id="work-title">A mix of people, research and business questions.</h2>
-          <p class="section-intro">A few examples of how I bring structure to complex questions, work with evidence and communicate ideas.</p>
+    <section class="paper-page" id="about" aria-labelledby="about-title">
+      <div class="notebook-input" role="group" tabindex="0" aria-label="Code cell 2" aria-describedby="notebook-run-hint" aria-keyshortcuts="Shift+Enter" aria-controls="notebook-output-2" data-notebook-cell="2">
+        <span class="notebook-prompt">In [2]:</span>
+        <code><span class="notebook-function">about</span>()</code>
+      </div>
+      <h2 class="section-title" id="about-title"><span class="theme-label-default">About</span><span class="theme-label-paper">1. Abstract</span></h2>
+      <div class="notebook-cell-output" id="notebook-output-2">
+      <p class="notebook-output-label" aria-hidden="true">Out [2]:</p>
+      <div class="about-layout">
+        <div class="about-copy">
+          <p>I bring together a psychology background and a growing toolkit in people analytics. I enjoy making sense of evidence, asking better questions and helping teams make thoughtful decisions.</p>
+          <p class="language-line"><strong>Languages:</strong> Georgian (native); English, French and Russian (fluent); Spanish (conversational).</p>
         </div>
       </div>
-      <div class="work-grid">
-        <article class="work-card featured">
-          <p class="card-label">People analytics · UCL course case</p>
-          <h3>Why do employees resign early?</h3>
-          <p>Explored patterns in a course case dataset, comparing early resignation rates by recruitment source, overtime and commute. The interactive summary uses group-level results only.</p>
-          <a href="people-analytics-case.html">Explore the interactive case study <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="work-card">
-          <p class="card-label">Organisation design · UCL × Metivo</p>
-          <h3>A future-ready HR operating model</h3>
-          <p>Co-designed and presented a 2028 HR operating model, balancing cost targets, AI adoption and employee experience as part of a UCL hackathon team.</p>
-          <p class="card-meta">Team project · October 2026</p>
-        </article>
-        <article class="work-card">
-          <p class="card-label">Research · Trinity College</p>
-          <h3>Understanding student engagement with AI</h3>
-          <p>Co-designed and distributed an undergraduate survey, contributed to SPSS analysis and interpretation, and helped turn findings into a written discussion and recommendations.</p>
-          <p class="card-meta">Social Psychology Lab · September–December 2024</p>
-        </article>
-        <article class="work-card">
-          <p class="card-label">Measurement &amp; wellbeing</p>
-          <h3>From psychological theory to survey measures</h3>
-          <p>Developed and tested survey items for a student impostor-syndrome scale, and contributed to research on social media use and wellbeing.</p>
-          <p class="card-meta">Research design · Data collection · Analysis</p>
-        </article>
-        <article class="work-card">
-          <p class="card-label">Data visualisation · Course exercise</p>
-          <h3>Exploring the Big Mac index</h3>
-          <p>An interactive course exercise exploring how raw and GDP-adjusted Big Mac price comparisons vary across countries. The chart recreates a course target and is not an Economist publication.</p>
-          <a href="big-mac-study.html">Open the interactive chart <span aria-hidden="true">↗</span></a>
-        </article>
+
       </div>
+    </section>
+
+    <section class="paper-page" id="glance" aria-labelledby="glance-title">
+      <div class="notebook-input" role="group" tabindex="0" aria-label="Code cell 3" aria-describedby="notebook-run-hint" aria-keyshortcuts="Shift+Enter" aria-controls="notebook-output-3" data-notebook-cell="3">
+        <span class="notebook-prompt">In [3]:</span>
+        <code><span class="notebook-function">at_a_glance</span>()</code>
+      </div>
+      <h2 class="section-title glance-title" id="glance-title"><span class="theme-label-default">At a glance</span><span class="theme-label-paper">Table 1. At a glance</span></h2>
+      <div class="notebook-cell-output" id="notebook-output-3">
+      <p class="notebook-output-label" aria-hidden="true">Out [3]:</p>
+      <ul class="glance-line">
+        <li><strong>5</strong> selected projects</li>
+        <li><strong>2</strong> research labs</li>
+        <li><strong>5</strong> languages: Georgian, English, French, Russian, Spanish</li>
+        <li><strong>3</strong> countries: Georgia, US, UK</li>
+      </ul>
+      <table class="paper-glance-table">
+        <caption><strong>Table 1</strong><em>At a glance</em></caption>
+        <thead>
+          <tr><th scope="col">Measure</th><th scope="col">Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Selected projects</th><td>5</td></tr>
+          <tr><th scope="row">Research labs</th><td>2</td></tr>
+          <tr><th scope="row">Languages</th><td>5: Georgian, English, French, Russian, Spanish</td></tr>
+          <tr><th scope="row">Countries lived and studied in</th><td>3: Georgia, US, UK</td></tr>
+        </tbody>
+      </table>
+      <p class="focus-line"><strong>Research &amp; insight:</strong> Survey design, analysis and clear reporting · <strong>People &amp; organisations:</strong> Employee experience, HR and work design · <strong>Collaboration:</strong> Cross-cultural work, teaching and leadership</p>
+
+      </div>
+    </section>
+
+    <section class="paper-page" id="work" aria-labelledby="work-title">
+      <div class="notebook-input" role="group" tabindex="0" aria-label="Code cell 4" aria-describedby="notebook-run-hint" aria-keyshortcuts="Shift+Enter" aria-controls="notebook-output-4" data-notebook-cell="4">
+        <span class="notebook-prompt">In [4]:</span>
+        <code><span class="notebook-function">selected_work</span>(<span class="notebook-string">"selected projects"</span>)</code>
+      </div>
+      <h2 class="section-title" id="work-title"><span class="theme-label-default">Selected work</span><span class="theme-label-paper">2. Results</span></h2>
+      <div class="notebook-cell-output" id="notebook-output-4">
+      <p class="section-intro">A few examples of how I bring structure to complex questions, work with evidence and communicate ideas.</p>
+
+      <article class="project-feature">
+        <p class="notebook-output-label" aria-hidden="true">Out [4]:</p>
+          <figure class="project-feature-image">
+            <figcaption class="paper-caption"><strong>Figure 1</strong><em>Why do employees resign early?</em></figcaption>
+            <img src="assets/early-resignation-chart.jpg" alt="Early resignation rates by recruitment source in a course case dataset, with eligible-hire counts" width="820" height="424" loading="lazy" decoding="async">
+          </figure>
+        <div class="project-feature-copy">
+          <p class="project-type">People analytics · UCL course case</p>
+          <h3><a href="people-analytics-case.html">Why do employees resign early?</a></h3>
+          <p>Explored patterns in a course case dataset, comparing early resignation rates by recruitment source, overtime and commute. The interactive summary uses group-level results only.</p>
+          <p class="project-meta">People analytics course case · group-level results</p>
+        </div>
+      </article>
+
+      <ol class="project-list">
+        <li class="project-row">
+          <div class="project-main">
+            <h3>A future-ready HR operating model</h3>
+            <p class="project-summary">Co-designed and presented a 2028 HR operating model, balancing cost targets, AI adoption and employee experience as part of a UCL hackathon team.</p>
+          </div>
+          <p class="project-meta">UCL × Metivo · Group project · October 2026</p>
+        </li>
+        <li class="project-row">
+          <div class="project-main">
+            <h3>Understanding student engagement with AI</h3>
+            <p class="project-summary">Co-designed and distributed an undergraduate survey, contributed to SPSS analysis and interpretation, and helped turn findings into a written discussion and recommendations.</p>
+            <p class="view-switch-placement"><a class="view-switch-link" href="?view=paper" data-view-link="paper">Read these psychology projects as a research paper</a></p>
+          </div>
+          <p class="project-meta">Social Psychology Lab · SPSS · September–December 2024</p>
+        </li>
+        <li class="project-row">
+          <div class="project-main">
+            <h3>From psychological theory to survey measures</h3>
+            <p class="project-summary">Developed and tested survey items for a student impostor-syndrome scale, and contributed to research on social media use and wellbeing.</p>
+          </div>
+          <p class="project-meta">Research design · Data collection · Analysis</p>
+        </li>
+        <li class="project-row has-image">
+          <figure class="project-thumb">
+            <figcaption class="paper-caption"><strong>Figure 2</strong><em>Exploring the Big Mac index.</em></figcaption>
+            <img src="assets/big-mac-index-chart.jpg" alt="Big Mac valuation by country compared with the US dollar, July 2026" width="660" height="746" loading="lazy" decoding="async">
+          </figure>
+          <div class="project-main">
+            <h3><a href="big-mac-study.html">Exploring the Big Mac index</a></h3>
+            <p class="project-summary">An interactive course exercise exploring how raw and GDP-adjusted Big Mac price comparisons vary across countries. The chart recreates a course target and is not an Economist publication.</p>
+            <p class="view-switch-placement"><a class="view-switch-link" href="?view=notebook" data-view-link="notebook">Open this data work as a Python notebook</a></p>
+          </div>
+          <p class="project-meta">Plotly · Data visualisation · Course exercise</p>
+        </li>
+      </ol>
       <p class="attribution">
         Chart data: <a href="https://github.com/TheEconomist/big-mac-data" target="_blank" rel="noopener noreferrer">The Economist Big Mac index</a>
         (<a href="https://github.com/TheEconomist/big-mac-data/blob/master/LICENCE" target="_blank" rel="noopener noreferrer">MIT licence</a>).
         Course exercise; no endorsement by The Economist.
       </p>
+
+      </div>
     </section>
 
-    <section id="experience" aria-labelledby="experience-title">
-      <div class="section-heading">
-        <p class="section-label">Experience</p>
-        <div>
-          <h2 id="experience-title">Working with people, evidence and moving parts.</h2>
-          <p class="section-intro">Professional, research, teaching and leadership experience across investment, higher education and student communities.</p>
-        </div>
+    <section class="paper-page" id="experience" aria-labelledby="experience-title">
+      <div class="notebook-input" role="group" tabindex="0" aria-label="Code cell 5" aria-describedby="notebook-run-hint" aria-keyshortcuts="Shift+Enter" aria-controls="notebook-output-5" data-notebook-cell="5">
+        <span class="notebook-prompt">In [5]:</span>
+        <code><span class="notebook-function">experience</span>()</code>
       </div>
+      <h2 class="section-title" id="experience-title"><span class="theme-label-default">Experience</span><span class="theme-label-paper">3. Prior work</span></h2>
+      <div class="notebook-cell-output" id="notebook-output-5">
+      <p class="notebook-output-label" aria-hidden="true">Out [5]:</p>
+      <p class="section-intro">Professional, research, teaching and leadership experience across investment, higher education and student communities.</p>
       <div class="timeline">
         <article class="timeline-item">
           <p class="date">June 2025 – August 2026</p>
-          <div>
+          <div class="timeline-copy">
             <h3>Assistant to the Founder</h3>
             <p class="org">Park Capital Management LLC · Tbilisi, Georgia</p>
             <ul>
@@ -491,7 +1703,7 @@
         </article>
         <article class="timeline-item">
           <p class="date">September – December 2024</p>
-          <div>
+          <div class="timeline-copy">
             <h3>Researcher</h3>
             <p class="org">Social Psychology Lab · Trinity College</p>
             <ul>
@@ -502,7 +1714,7 @@
         </article>
         <article class="timeline-item">
           <p class="date">January – May 2025</p>
-          <div>
+          <div class="timeline-copy">
             <h3>Research Assistant</h3>
             <p class="org">ReMIND Lab · Trinity College</p>
             <ul>
@@ -513,7 +1725,7 @@
         </article>
         <article class="timeline-item">
           <p class="date">January – May 2025</p>
-          <div>
+          <div class="timeline-copy">
             <h3>Teaching Assistant, Intermediate French</h3>
             <p class="org">Trinity College · Hartford, Connecticut</p>
             <ul>
@@ -524,119 +1736,537 @@
         </article>
         <article class="timeline-item">
           <p class="date">2021 – 2025</p>
-          <div>
+          <div class="timeline-copy">
             <h3>Co-President (2024–2025); Social Chair (2021–2023)</h3>
             <p class="org">International House · Trinity College</p>
             <ul>
               <li>Organised 14 cultural events in two months, coordinating logistics and collaboration with other student groups.</li>
               <li>Built onboarding and handover materials to support continuity between student leadership teams.</li>
             </ul>
-            <p class="card-meta"><a href="https://trinitytripod.com/arts/senior-spotlight-international-house-presidents-francesco-castagna-and-nini-tsikhistavi/" target="_blank" rel="noopener noreferrer">Read the Trinity Tripod profile <span aria-hidden="true">↗</span></a><br><a href="https://trinitytripod.com/arts/i-houses-13th-international-show/" target="_blank" rel="noopener noreferrer">Read about the International Show <span aria-hidden="true">↗</span></a></p>
+            <p class="card-meta"><a href="https://trinitytripod.com/arts/senior-spotlight-international-house-presidents-francesco-castagna-and-nini-tsikhistavi/" target="_blank" rel="noopener noreferrer">Trinity Tripod profile</a><a href="https://trinitytripod.com/arts/i-houses-13th-international-show/" target="_blank" rel="noopener noreferrer">International Show</a></p>
           </div>
         </article>
       </div>
-    </section>
 
-    <section id="education" aria-labelledby="education-title">
-      <div class="section-heading">
-        <p class="section-label">Education</p>
-        <div>
-          <h2 id="education-title">A foundation in psychology, growing into people analytics.</h2>
-        </div>
-      </div>
-      <div class="education-grid">
-        <article class="plain-card">
-          <p class="card-label">September 2026 – September 2027</p>
-          <h3>MSc People Analytics and Human-Centric Management</h3>
-          <p>University College London (UCL) · London</p>
-          <p>Relevant study: people analytics, data visualisation with Python, strategic HRM and sustainable work design.</p>
-        </article>
-        <article class="plain-card">
-          <p class="card-label">September 2021 – May 2025</p>
-          <h3>BSc Psychology</h3>
-          <p>Trinity College · Hartford, Connecticut</p>
-          <p>Faculty Honours in four semesters. Semester abroad at the University of Edinburgh in 2022.</p>
-        </article>
       </div>
     </section>
 
-    <section id="skills" aria-labelledby="skills-title">
-      <div class="section-heading">
-        <p class="section-label">Skills</p>
-        <div>
-          <h2 id="skills-title">Tools and strengths.</h2>
-        </div>
+    <section class="paper-page" id="education" aria-labelledby="education-title">
+      <div class="notebook-input" role="group" tabindex="0" aria-label="Code cell 6" aria-describedby="notebook-run-hint" aria-keyshortcuts="Shift+Enter" aria-controls="notebook-output-6" data-notebook-cell="6">
+        <span class="notebook-prompt">In [6]:</span>
+        <code><span class="notebook-function">education</span>()</code>
       </div>
-      <div class="skill-grid">
-        <article class="plain-card">
+      <h2 class="section-title" id="education-title"><span class="theme-label-default">Education</span><span class="theme-label-paper">4. Education</span></h2>
+      <div class="notebook-cell-output" id="notebook-output-6">
+      <p class="notebook-output-label" aria-hidden="true">Out [6]:</p>
+      <div class="education-list">
+        <article class="education-item">
+          <p class="education-date">September 2026 – September 2027</p>
+          <div class="education-copy">
+            <h3>MSc People Analytics and Human-Centric Management</h3>
+            <p>University College London (UCL) · London</p>
+            <p>Relevant study: people analytics, data visualisation with Python, strategic HRM and sustainable work design.</p>
+          </div>
+        </article>
+        <article class="education-item">
+          <p class="education-date">September 2021 – May 2025</p>
+          <div class="education-copy">
+            <h3>BSc Psychology</h3>
+            <p>Trinity College · Hartford, Connecticut</p>
+            <p>Faculty Honours in four semesters. Semester abroad at the University of Edinburgh in 2022.</p>
+          </div>
+        </article>
+      </div>
+
+      </div>
+    </section>
+
+    <section class="paper-page" id="skills" aria-labelledby="skills-title">
+      <div class="notebook-input" role="group" tabindex="0" aria-label="Code cell 7" aria-describedby="notebook-run-hint" aria-keyshortcuts="Shift+Enter" aria-controls="notebook-output-7" data-notebook-cell="7">
+        <span class="notebook-prompt">In [7]:</span>
+        <code><span class="notebook-function">skills</span>()</code>
+      </div>
+      <h2 class="section-title" id="skills-title"><span class="theme-label-default">Skills</span><span class="theme-label-paper">5. Methods</span></h2>
+      <div class="notebook-cell-output" id="notebook-output-7">
+      <p class="notebook-output-label" aria-hidden="true">Out [7]:</p>
+      <div class="skill-list">
+        <article class="skill-group">
           <h3>Research &amp; analysis</h3>
           <p>Survey design, psychometric measurement, SPSS, statistical interpretation, literature review and research writing.</p>
         </article>
-        <article class="plain-card">
+        <article class="skill-group">
           <h3>Data &amp; communication</h3>
           <p>Excel, PowerPoint, data visualisation and turning findings into clear recommendations.</p>
         </article>
-        <article class="plain-card">
+        <article class="skill-group">
           <h3>People &amp; delivery</h3>
           <p>Stakeholder communication, cross-cultural collaboration, facilitation, onboarding and event coordination.</p>
         </article>
       </div>
-    </section>
 
-    <section id="about" aria-labelledby="about-title">
-      <div class="section-heading">
-        <p class="section-label">A little more</p>
-        <div>
-          <h2 id="about-title">Curious about how people and systems work.</h2>
-          <div class="about-copy">
-            <p>I bring together a psychology background and a growing toolkit in people analytics. I enjoy making sense of evidence, asking better questions and helping teams make thoughtful decisions.</p>
-            <p class="language-line"><strong>Languages:</strong> Georgian (native); English, French and Russian (fluent); Spanish (conversational).</p>
-          </div>
-        </div>
       </div>
     </section>
 
-    <section id="contact" aria-labelledby="contact-title">
-      <div class="contact-panel">
-        <div>
-          <p class="section-label">Get in touch</p>
-          <h2 id="contact-title">Let’s talk about people, data and better work.</h2>
-          <p>I’m glad to connect with recruiters and teams working across people analytics, research, business analysis and work design. You can reach me on LinkedIn or by email; for a direct message, use the Message option on my LinkedIn profile if it’s available to you.</p>
-        </div>
+    <section class="paper-page" id="contact" aria-labelledby="contact-title">
+      <div class="notebook-input" role="group" tabindex="0" aria-label="Code cell 8" aria-describedby="notebook-run-hint" aria-keyshortcuts="Shift+Enter" aria-controls="notebook-output-8" data-notebook-cell="8">
+        <span class="notebook-prompt">In [8]:</span>
+        <code><span class="notebook-function">contact</span>()</code>
+      </div>
+      <div class="notebook-cell-output" id="notebook-output-8">
+      <p class="notebook-output-label" aria-hidden="true">Out [8]:</p>
+      <div class="contact-layout">
+        <h2 id="contact-title"><span class="theme-label-default">Contact</span><span class="theme-label-paper">6. Correspondence</span></h2>
+        <p class="contact-copy">I’m glad to connect with recruiters and teams working across people analytics, research, business analysis and work design. You can reach me on LinkedIn or by email; for a direct message, use the Message option on my LinkedIn profile if it’s available to you.</p>
         <div class="contact-links">
-          <a class="button" href="https://www.linkedin.com/in/nino-tsikhistavi" target="_blank" rel="noopener noreferrer">Connect or message on LinkedIn <span aria-hidden="true">↗</span></a>
-          <a class="button secondary" href="mailto:ninotsikhistavi13@gmail.com?subject=Recruiter%20enquiry">Email Nino</a>
-          <p class="contact-email"><a href="mailto:ninotsikhistavi13@gmail.com">ninotsikhistavi13@gmail.com</a><br><a href="mailto:nino.tsikhistavi.26@ucl.ac.uk">nino.tsikhistavi.26@ucl.ac.uk</a></p>
+          <a href="https://www.linkedin.com/in/nino-tsikhistavi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:ninotsikhistavi13@gmail.com?subject=Recruiter%20enquiry">Email</a>
+          <p><a href="mailto:ninotsikhistavi13@gmail.com">ninotsikhistavi13@gmail.com</a></p>
+          <p><a href="mailto:nino.tsikhistavi.26@ucl.ac.uk">nino.tsikhistavi.26@ucl.ac.uk</a></p>
         </div>
       </div>
+
+      </div>
     </section>
+
   </main>
 
-  <footer>
-    <div class="footer-inner">
-      <p>© 2026 Nino Tsikhistavi</p>
-      <p>Built with the help of generative AI; content and decisions are my own.</p>
+  <footer class="paper-page" id="site-footer">
+    <div class="notebook-input" role="group" tabindex="0" aria-label="Code cell 9" aria-describedby="notebook-run-hint" aria-keyshortcuts="Shift+Enter" aria-controls="notebook-output-9" data-notebook-cell="9">
+      <span class="notebook-prompt">In [9]:</span>
+      <code><span class="notebook-function">footer</span>()</code>
+    </div>
+    <div class="notebook-cell-output" id="notebook-output-9">
+    <p class="notebook-output-label" aria-hidden="true">Out [9]:</p>
+    <div class="footer-inner container">
+      <p>Nino Tsikhistavi · London · Last updated December 2026</p>
+      <p>Set in Newsreader and IBM Plex</p>
+      <p class="footer-note">Built with the help of generative AI; content and decisions are my own.</p>
+    </div>
     </div>
   </footer>
+    </div>
+  </div>
+  <a class="theme-return" href="?view=default" data-view-link="default">← Back to normal view</a>
+  <nav class="view-pager" aria-label="Portfolio view navigation">
+    <button type="button" data-view-step="-1" aria-label="Previous view" disabled>←</button>
+    <span class="view-pager-label" aria-live="polite" aria-atomic="true">
+      <span class="view-pager-name">Portfolio</span>
+      <span class="view-pager-count">1 of 3</span>
+    </span>
+    <button type="button" data-view-step="1" aria-label="Next view: Research paper">→</button>
+  </nav>
+  <span class="view-transition-surface" aria-hidden="true"></span>
   <script>
-    const sections = document.querySelectorAll("main > section");
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const menuButton = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector("#primary-navigation");
+    const mobileNavigation = window.matchMedia("(max-width: 760px)");
 
-    if (!prefersReducedMotion && "IntersectionObserver" in window && sections.length) {
-      sections.forEach((section) => section.classList.add("reveal-section"));
-      document.documentElement.classList.add("motion-ready");
-
-      const observer = new IntersectionObserver((entries, activeObserver) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            activeObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1, rootMargin: "0px 0px -24px 0px" });
-
-      sections.forEach((section) => observer.observe(section));
+    function setMenuOpen(isOpen) {
+      navigation.classList.toggle("is-open", isOpen);
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
     }
+
+    if (menuButton && navigation) {
+      document.documentElement.classList.add("js");
+      menuButton.addEventListener("click", () => {
+        setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
+      });
+      navigation.addEventListener("click", (event) => {
+        if (event.target instanceof HTMLAnchorElement && mobileNavigation.matches) setMenuOpen(false);
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+          setMenuOpen(false);
+          menuButton.focus();
+        }
+      });
+      mobileNavigation.addEventListener("change", () => setMenuOpen(false));
+    }
+
+    const themeLinks = document.querySelectorAll("[data-view-link]");
+    const themeRoot = document.documentElement;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const viewSequence = ["default", "paper", "notebook"];
+    const viewNames = ["Portfolio", "Research paper", "Python notebook"];
+    const viewPager = document.querySelector(".view-pager");
+    const viewPagerName = viewPager.querySelector(".view-pager-name");
+    const viewPagerCount = viewPager.querySelector(".view-pager-count");
+    const previousViewButton = viewPager.querySelector('[data-view-step="-1"]');
+    const nextViewButton = viewPager.querySelector('[data-view-step="1"]');
+    const paperBook = document.querySelector(".paper-book");
+    const paperPages = [...paperBook.querySelectorAll(".paper-page")];
+    let themeTransitionTimer;
+    let themeTransitionFrame;
+    let pageTurnTimer;
+    let currentPaperPage = -1;
+    let activePagePointer = null;
+    let wheelTurnAccumulator = 0;
+    let wheelTurnResetTimer;
+    let wheelTurnCooldown = false;
+    const revealTargets = [...document.querySelectorAll(".hero, main > section, footer")];
+    let scrollRevealObserver = null;
+
+    function updateViewPager(theme = themeRoot.dataset.theme) {
+      const currentIndex = Math.max(0, viewSequence.indexOf(theme));
+      viewPagerName.textContent = viewNames[currentIndex];
+      viewPagerCount.textContent = `${currentIndex + 1} of ${viewSequence.length}`;
+      previousViewButton.disabled = currentIndex === 0;
+      nextViewButton.disabled = currentIndex === viewSequence.length - 1;
+      previousViewButton.setAttribute(
+        "aria-label",
+        currentIndex === 0 ? "First view" : `Previous view: ${viewNames[currentIndex - 1]}`
+      );
+      nextViewButton.setAttribute(
+        "aria-label",
+        currentIndex === viewSequence.length - 1 ? "Last view" : `Next view: ${viewNames[currentIndex + 1]}`
+      );
+    }
+
+    updateViewPager();
+    viewPager.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      const button = event.target.closest("button[data-view-step]");
+      if (!(button instanceof HTMLButtonElement) || button.disabled) return;
+      const currentIndex = viewSequence.indexOf(themeRoot.dataset.theme);
+      const nextIndex = currentIndex + Number(button.dataset.viewStep);
+      if (nextIndex < 0 || nextIndex >= viewSequence.length) return;
+      setTheme(viewSequence[nextIndex], true);
+    });
+
+    function setDefaultScrollReveals(enabled) {
+      scrollRevealObserver?.disconnect();
+      scrollRevealObserver = null;
+      revealTargets.forEach((target) => target.classList.remove("scroll-reveal", "is-visible"));
+      if (!enabled || reducedMotion.matches || !("IntersectionObserver" in window)) return;
+
+      scrollRevealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: .06 });
+
+      revealTargets.forEach((target) => {
+        target.classList.add("scroll-reveal");
+        scrollRevealObserver.observe(target);
+      });
+    }
+
+    setDefaultScrollReveals(themeRoot.dataset.theme === "default");
+    reducedMotion.addEventListener("change", () => {
+      setDefaultScrollReveals(themeRoot.dataset.theme === "default");
+    });
+
+    function updatePaperPage(index) {
+      currentPaperPage = index;
+      paperPages.forEach((page, pageIndex) => {
+        page.classList.remove("is-current", "is-next", "is-turn-target", "is-turning-forward", "is-turning-back");
+        page.classList.remove("is-dragging-forward", "is-dragging-back", "is-dragging");
+        page.style.removeProperty("--drag-angle");
+        page.style.removeProperty("--drag-shadow-opacity");
+        page.style.removeProperty("--turn-start-angle");
+        page.style.removeProperty("--turn-start-shadow");
+        if (pageIndex === index) {
+          page.classList.add("is-current");
+          page.removeAttribute("aria-hidden");
+          page.inert = false;
+          page.setAttribute("tabindex", "0");
+          page.setAttribute("aria-keyshortcuts", "ArrowLeft ArrowRight");
+        } else {
+          page.setAttribute("aria-hidden", "true");
+          page.inert = true;
+          page.setAttribute("tabindex", "-1");
+          page.removeAttribute("aria-keyshortcuts");
+          if (pageIndex === index + 1) page.classList.add("is-next");
+        }
+
+        const pageCount = page.querySelector(".paper-page-count");
+        if (pageCount) {
+          pageCount.textContent = String(pageIndex + 1);
+          pageCount.setAttribute("aria-label", `Page ${pageIndex + 1} of ${paperPages.length}`);
+        }
+      });
+    }
+
+    function initializePaperPages(preferredIndex = 0) {
+      themeRoot.classList.add("paper-pagination");
+      paperPages.forEach((page) => {
+        if (page.querySelector(".paper-page-nav")) return;
+        const nav = document.createElement("div");
+        nav.className = "paper-page-nav";
+        nav.setAttribute("role", "group");
+        nav.setAttribute("aria-label", "Manuscript running head and page number");
+
+        const runningHead = document.createElement("span");
+        runningHead.className = "paper-running-head";
+        runningHead.textContent = "Nino Tsikhistavi";
+        const count = document.createElement("span");
+        count.className = "paper-page-count";
+        count.setAttribute("aria-live", "polite");
+
+        nav.append(runningHead, count);
+        page.prepend(nav);
+      });
+      updatePaperPage(Math.max(0, Math.min(preferredIndex, paperPages.length - 1)));
+    }
+
+    function resetPaperPages() {
+      window.clearTimeout(pageTurnTimer);
+      window.clearTimeout(wheelTurnResetTimer);
+      activePagePointer = null;
+      wheelTurnAccumulator = 0;
+      wheelTurnCooldown = false;
+      currentPaperPage = -1;
+      themeRoot.classList.remove("paper-pagination");
+      paperPages.forEach((page) => {
+        page.classList.remove("is-current", "is-next", "is-turn-target", "is-turning-forward", "is-turning-back");
+        page.classList.remove("is-dragging-forward", "is-dragging-back", "is-dragging");
+        page.removeAttribute("aria-hidden");
+        page.removeAttribute("tabindex");
+        page.removeAttribute("aria-keyshortcuts");
+        page.inert = false;
+        page.style.removeProperty("--drag-angle");
+        page.style.removeProperty("--drag-shadow-opacity");
+        page.style.removeProperty("--turn-start-angle");
+        page.style.removeProperty("--turn-start-shadow");
+      });
+    }
+
+    function turnToPaperPage(index, focusTarget = null, startAngle = 0) {
+      if (index < 0 || index >= paperPages.length) return;
+      if (currentPaperPage < 0) initializePaperPages(index);
+      if (paperPages.some((page) => page.classList.contains("is-turning-forward") || page.classList.contains("is-turning-back"))) return;
+      window.clearTimeout(pageTurnTimer);
+
+      const targetPage = paperPages[index];
+      const moveFocus = () => {
+        const element = focusTarget instanceof HTMLElement ? focusTarget : targetPage;
+        if (element !== targetPage) {
+          element.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "nearest" });
+          element.setAttribute("tabindex", "-1");
+        }
+        element.focus({ preventScroll: true });
+      };
+
+      if (index === currentPaperPage || reducedMotion.matches) {
+        updatePaperPage(index);
+        moveFocus();
+        return;
+      }
+
+      const previousPage = paperPages[currentPaperPage];
+      paperPages.forEach((page) => page.classList.remove("is-turn-target", "is-turning-forward", "is-turning-back"));
+      targetPage.classList.add("is-turn-target");
+      previousPage.style.setProperty("--turn-start-angle", `${startAngle}deg`);
+      previousPage.style.setProperty("--turn-start-shadow", String(Math.min(.28, Math.abs(startAngle) / 180 * .28)));
+      previousPage.classList.add(index > currentPaperPage ? "is-turning-forward" : "is-turning-back");
+
+      pageTurnTimer = window.setTimeout(() => {
+        updatePaperPage(index);
+        moveFocus();
+      }, 920);
+    }
+
+    function setTheme(theme, updateAddress = false, paperPageIndex = 0) {
+      const nextTheme = theme === "paper" || theme === "notebook" ? theme : "default";
+      if (updateAddress) {
+        const address = new URL(window.location.href);
+        if (nextTheme === "paper" || nextTheme === "notebook") address.searchParams.set("view", nextTheme);
+        else address.searchParams.delete("view");
+        window.history.pushState({}, "", address);
+      }
+
+      window.clearTimeout(themeTransitionTimer);
+      window.cancelAnimationFrame(themeTransitionFrame);
+      themeRoot.classList.remove("view-transitioning", "view-to-default", "view-to-paper", "view-to-notebook");
+      if (themeRoot.dataset.theme === nextTheme) {
+        if (nextTheme === "paper") initializePaperPages(paperPageIndex);
+        return;
+      }
+
+      const applyTheme = () => {
+        themeRoot.dataset.theme = nextTheme;
+        if (nextTheme === "paper") initializePaperPages(paperPageIndex);
+        else resetPaperPages();
+        updateViewPager(nextTheme);
+        setDefaultScrollReveals(nextTheme === "default");
+      };
+      if (reducedMotion.matches) {
+        applyTheme();
+        return;
+      }
+
+      themeRoot.classList.add("view-transitioning", `view-to-${nextTheme}`);
+      themeTransitionFrame = window.requestAnimationFrame(() => {
+        themeTransitionTimer = window.setTimeout(() => {
+          applyTheme();
+          themeTransitionTimer = window.setTimeout(() => {
+            themeRoot.classList.remove("view-transitioning", "view-to-default", "view-to-paper", "view-to-notebook");
+          }, 440);
+        }, 410);
+      });
+    }
+
+    themeLinks.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const currentTheme = themeRoot.dataset.theme;
+        const nextTheme = link.dataset.viewLink;
+        const paperPage = link.closest(".paper-page");
+        const paperPageIndex = paperPages.indexOf(paperPage);
+        const focusTarget = nextTheme === "default"
+          ? document.querySelector(`.view-switch-link[data-view-link="${currentTheme}"]`)
+          : document.querySelector(".theme-return");
+        setTheme(link.dataset.viewLink, true, paperPageIndex < 0 ? 0 : paperPageIndex);
+        window.requestAnimationFrame(() => focusTarget?.focus({ preventScroll: true }));
+      });
+    });
+
+    window.addEventListener("popstate", () => {
+      setTheme(new URLSearchParams(window.location.search).get("view"));
+    });
+
+    document.addEventListener("click", (event) => {
+      if (themeRoot.dataset.theme !== "paper" || !(event.target instanceof Element)) return;
+      const link = event.target.closest('a[href^="#"]');
+      if (!(link instanceof HTMLAnchorElement)) return;
+      const target = document.querySelector(link.hash);
+      if (!(target instanceof HTMLElement)) return;
+
+      if (target.id === "main") {
+        event.preventDefault();
+        turnToPaperPage(0, paperPages[0]);
+        return;
+      }
+
+      const pageIndex = paperPages.indexOf(target.closest(".paper-page"));
+      if (pageIndex < 0) return;
+      event.preventDefault();
+      turnToPaperPage(pageIndex, target);
+    });
+
+    paperBook.addEventListener("pointerdown", (event) => {
+      if (themeRoot.dataset.theme !== "paper" || currentPaperPage < 0 || event.button !== 0 || event.isPrimary === false || activePagePointer) return;
+      if (event.target instanceof Element && event.target.closest("a, button, input, textarea, select, .paper-page-nav, [contenteditable='true']")) return;
+      const page = event.target instanceof Element ? event.target.closest(".paper-page") : null;
+      if (!(page instanceof HTMLElement) || page !== paperPages[currentPaperPage]) return;
+      if (paperPages.some((paperPage) => paperPage.classList.contains("is-turning-forward") || paperPage.classList.contains("is-turning-back"))) return;
+
+      const rect = page.getBoundingClientRect();
+      const edgeSize = Math.min(56, rect.width * .12);
+      const direction = event.clientX >= rect.right - edgeSize ? 1 : event.clientX <= rect.left + edgeSize ? -1 : 0;
+      if (!direction || currentPaperPage + direction < 0 || currentPaperPage + direction >= paperPages.length) return;
+
+      event.preventDefault();
+      const nextPage = paperPages[currentPaperPage + direction];
+      nextPage.classList.add("is-turn-target");
+      page.setPointerCapture(event.pointerId);
+      activePagePointer = {
+        pointerId: event.pointerId,
+        page,
+        direction,
+        startX: event.clientX,
+        startY: event.clientY,
+        width: rect.width,
+        angle: 0
+      };
+    });
+
+    paperBook.addEventListener("pointermove", (event) => {
+      if (!activePagePointer || event.pointerId !== activePagePointer.pointerId) return;
+      const drag = activePagePointer;
+      const deltaX = event.clientX - drag.startX;
+      const deltaY = event.clientY - drag.startY;
+      if (Math.abs(deltaY) > 12 && Math.abs(deltaY) > Math.abs(deltaX)) {
+        drag.page.classList.remove("is-dragging-forward", "is-dragging-back", "is-dragging");
+        drag.page.style.removeProperty("--drag-angle");
+        drag.page.style.removeProperty("--drag-shadow-opacity");
+        paperPages[currentPaperPage + drag.direction].classList.remove("is-turn-target");
+        drag.page.releasePointerCapture(drag.pointerId);
+        activePagePointer = null;
+        return;
+      }
+
+      if (Math.abs(deltaX) < 8) return;
+      const progress = Math.min(1, Math.max(0, drag.direction === 1 ? -deltaX / drag.width : deltaX / drag.width));
+      drag.angle = (drag.direction === 1 ? -1 : 1) * 180 * progress;
+      drag.page.classList.add(drag.direction === 1 ? "is-dragging-forward" : "is-dragging-back", "is-dragging");
+      drag.page.style.setProperty("--drag-angle", `${drag.angle}deg`);
+      drag.page.style.setProperty("--drag-shadow-opacity", String(Math.min(.28, progress * .42)));
+      event.preventDefault();
+    });
+
+    function finishPagePointer(event, cancelled = false) {
+      if (!activePagePointer || event.pointerId !== activePagePointer.pointerId) return;
+      const drag = activePagePointer;
+      const deltaX = event.clientX - drag.startX;
+      const deltaY = event.clientY - drag.startY;
+      const directedDistance = drag.direction === 1 ? -deltaX : deltaX;
+      const clickAtEdge = Math.abs(deltaX) < 8 && Math.abs(deltaY) < 8;
+      const shouldTurn = !cancelled && (clickAtEdge || directedDistance >= Math.max(42, drag.width * .12));
+
+      drag.page.classList.remove("is-dragging-forward", "is-dragging-back", "is-dragging");
+      drag.page.style.removeProperty("--drag-angle");
+      drag.page.style.removeProperty("--drag-shadow-opacity");
+      if (drag.page.hasPointerCapture(drag.pointerId)) drag.page.releasePointerCapture(drag.pointerId);
+      activePagePointer = null;
+      if (shouldTurn) turnToPaperPage(currentPaperPage + drag.direction, null, drag.angle);
+      else paperPages.forEach((page) => page.classList.remove("is-turn-target"));
+    }
+
+    paperBook.addEventListener("pointerup", (event) => finishPagePointer(event));
+    paperBook.addEventListener("pointercancel", (event) => finishPagePointer(event, true));
+
+    paperBook.addEventListener("wheel", (event) => {
+      if (themeRoot.dataset.theme !== "paper" || currentPaperPage < 0 || wheelTurnCooldown || Math.abs(event.deltaX) < Math.abs(event.deltaY) * 1.2) return;
+      const direction = event.deltaX > 0 ? 1 : -1;
+      if (currentPaperPage + direction < 0 || currentPaperPage + direction >= paperPages.length) return;
+      event.preventDefault();
+      if (Math.sign(wheelTurnAccumulator) !== direction) wheelTurnAccumulator = 0;
+      wheelTurnAccumulator += event.deltaX;
+      window.clearTimeout(wheelTurnResetTimer);
+      wheelTurnResetTimer = window.setTimeout(() => { wheelTurnAccumulator = 0; }, 180);
+      if (Math.abs(wheelTurnAccumulator) < 48) return;
+
+      wheelTurnAccumulator = 0;
+      wheelTurnCooldown = true;
+      turnToPaperPage(currentPaperPage + direction);
+      window.setTimeout(() => { wheelTurnCooldown = false; }, 920);
+    }, { passive: false });
+
+    document.addEventListener("keydown", (event) => {
+      if (themeRoot.dataset.theme !== "paper" || currentPaperPage < 0 || (event.key !== "ArrowLeft" && event.key !== "ArrowRight") || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.target instanceof Element && event.target.closest("a, button, input, textarea, select, [contenteditable='true']")) return;
+      const direction = event.key === "ArrowRight" ? 1 : -1;
+      if (currentPaperPage + direction < 0 || currentPaperPage + direction >= paperPages.length) return;
+      event.preventDefault();
+      turnToPaperPage(currentPaperPage + direction);
+    });
+
+    if (themeRoot.dataset.theme === "paper") initializePaperPages();
+
+    const notebookCells = [...document.querySelectorAll(".notebook-input[data-notebook-cell]")];
+    notebookCells.forEach((cell, index) => {
+      cell.addEventListener("focus", () => {
+        notebookCells.forEach((otherCell) => otherCell.classList.remove("is-selected"));
+        cell.classList.add("is-selected");
+      });
+      cell.addEventListener("click", () => cell.focus({ preventScroll: true }));
+      cell.addEventListener("keydown", (event) => {
+        if (themeRoot.dataset.theme !== "notebook" || event.key !== "Enter" || !event.shiftKey || event.altKey || event.ctrlKey || event.metaKey) return;
+        event.preventDefault();
+        const outputId = cell.getAttribute("aria-controls");
+        const output = document.getElementById(outputId);
+        if (!(output instanceof HTMLElement)) throw new Error(`Missing output for notebook cell ${index + 1}`);
+        output.classList.add("is-visible");
+        cell.classList.add("is-executed");
+        const nextCell = notebookCells[index + 1];
+        if (nextCell) nextCell.focus({ preventScroll: true });
+      });
+    });
   </script>
 </body>
 </html>
