@@ -46,3 +46,9 @@ The earlier conversation also included requests to organize screenshots from Des
 - Nino will provide future changes to copy, projects, charts/figures, PDFs, and links. Treat those updates as authoritative and apply them consistently across the default, research-paper, and Python-notebook views.
 - Keep figure captions/numbers, table facts, alt text, case-study links, and CV links accurate and synchronized; never fabricate a chart or project detail. Check responsive layout and the view transitions after content or asset changes.
 - Session preview used: `http://127.0.0.1:8765/`.
+
+### Publishing and deployment
+
+- GitHub Pages is configured to publish from `main` (legacy branch source). Pushing `public-site-refresh` alone does not update the live site; changes need to be merged into `main` and the Pages build must complete.
+- After Nino approved merging and deployment, PR [#1](https://github.com/ninicms/ninicms.github.io/pull/1) was merged on December 5, 2026. Pages built merge commit `91b6d2f018d207da5611e27f01dee40bc947eaa2`, and the live site at `https://ninicms.github.io/` was verified to include the new view navigator and transitions.
+- `NOTES.md` is in the repository root. Keep recording design decisions, confirmed content, and deployment status here.

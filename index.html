@@ -39,7 +39,11 @@
     *::before,
     *::after { box-sizing: border-box; }
 
-    html { scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
+    html {
+      scroll-padding-top: 24px;
+      -webkit-text-size-adjust: 100%;
+    }
+    html[data-theme="default"] { scroll-behavior: smooth; }
     body {
       margin: 0;
       background: var(--bg);
@@ -47,7 +51,11 @@
       font: 16px/1.6 var(--sans);
       -webkit-font-smoothing: antialiased;
     }
-    a { color: var(--accent); text-underline-offset: .2em; }
+    a {
+      color: var(--accent);
+      text-underline-offset: .2em;
+      transition: color .16s ease, background-color .16s ease, border-color .16s ease, text-decoration-thickness .16s ease;
+    }
     a:hover { text-decoration-thickness: 2px; }
     a:focus-visible,
     button:focus-visible {
@@ -126,6 +134,7 @@
       font: 500 14px/1 var(--sans);
       cursor: pointer;
     }
+    .menu-toggle:hover { border-color: var(--accent); }
     .cv-link {
       display: inline-flex;
       min-height: 42px;
@@ -279,7 +288,8 @@
       width: 100%;
       height: 108px;
       border-radius: var(--radius);
-      object-fit: cover;
+      background: #fff;
+      object-fit: contain;
       object-position: center;
     }
     .project-main { grid-column: span 7; }
@@ -544,8 +554,8 @@
     .view-pager {
       position: fixed;
       z-index: 22;
-      bottom: 20px;
-      left: 20px;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      left: max(20px, env(safe-area-inset-left));
       display: flex;
       min-height: 48px;
       align-items: center;
@@ -1123,7 +1133,6 @@
     html[data-theme="paper"] .paper-caption em { display: block; }
     html[data-theme="paper"] .paper-caption strong { color: var(--ink); font-weight: 700; }
     html[data-theme="paper"] .paper-caption em { margin-top: 2px; font-style: italic; }
-    }
     html[data-theme="paper"] .timeline,
     html[data-theme="paper"] .education-list,
     html[data-theme="paper"] .skill-list { border-top: 0; }
@@ -1160,8 +1169,8 @@
     html[data-theme="notebook"] .theme-return {
       position: fixed;
       z-index: 20;
-      right: 20px;
-      bottom: 20px;
+      right: max(20px, env(safe-area-inset-right));
+      bottom: max(20px, env(safe-area-inset-bottom));
       display: inline-flex;
       min-height: 40px;
       align-items: center;
@@ -1174,7 +1183,10 @@
     }
     @media (max-width: 760px) {
       html[data-theme="paper"] .view-pager,
-      html[data-theme="notebook"] .view-pager { bottom: 70px; left: 12px; }
+      html[data-theme="notebook"] .view-pager {
+        bottom: calc(max(12px, env(safe-area-inset-bottom)) + 58px);
+        left: max(12px, env(safe-area-inset-left));
+      }
       html[data-theme="paper"] { --gutter: 20px; }
       html[data-theme="paper"] .paper-scene { padding: 58px 10px 40px; }
       html[data-theme="paper"].paper-pagination .paper-book {
@@ -1210,7 +1222,10 @@
       html[data-theme="paper"] .education-copy { grid-column: 1; }
       html[data-theme="paper"] .date,
       html[data-theme="paper"] .education-date { grid-row: 1; }
-      html[data-theme="paper"] .theme-return { right: 12px; bottom: 12px; }
+      html[data-theme="paper"] .theme-return {
+        right: max(12px, env(safe-area-inset-right));
+        bottom: max(12px, env(safe-area-inset-bottom));
+      }
     }
     @media (max-width: 420px) {
       html[data-theme="paper"].paper-pagination .paper-book { aspect-ratio: .785; }
@@ -1258,12 +1273,28 @@
       gap: 16px;
     }
     html[data-theme="notebook"] .notebook-run-hint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       margin: 0 auto;
       padding-block: 7px 9px;
       border-top: 1px solid #29333e;
       color: var(--muted);
       font: 400 11px/1.5 var(--sans);
     }
+    html[data-theme="notebook"] .notebook-run-all {
+      flex: 0 0 auto;
+      min-height: 36px;
+      padding: 6px 10px;
+      border: 1px solid #61758b;
+      border-radius: 3px;
+      background: #9cc4ff;
+      color: #111820;
+      font: 500 11px/1.2 var(--mono);
+      cursor: pointer;
+    }
+    html[data-theme="notebook"] .notebook-run-all:hover { background: #c4dcff; }
     html[data-theme="notebook"] .notebook-run-hint kbd {
       padding: 1px 4px;
       border: 1px solid #455363;
@@ -1303,6 +1334,7 @@
       grid-template-columns: 72px minmax(0, 1fr);
       gap: 18px;
       align-items: start;
+      touch-action: pan-y;
       margin: 0;
       border: 0;
       background: transparent;
@@ -1469,6 +1501,7 @@
       html[data-theme="paper"] .desk-pencil { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
+      html[data-theme="default"] { scroll-behavior: auto; }
       html.view-transitioning .view-transition-surface,
       html[data-theme="paper"].paper-pagination .paper-page.is-turning-forward,
       html[data-theme="paper"].paper-pagination .paper-page.is-turning-back,
@@ -1480,6 +1513,8 @@
         transform: none;
         transition: none;
       }
+      html[data-theme="default"] a,
+      html[data-theme="default"] button { transition: none; }
       html[data-theme="paper"] a,
       html[data-theme="paper"] button,
       html[data-theme="notebook"] a,
@@ -1508,7 +1543,8 @@
         <span class="notebook-status"><span class="notebook-status-dot" aria-hidden="true">●</span> Python 3 (ipykernel) · Idle</span>
     </div>
       <p class="notebook-run-hint container" id="notebook-run-hint">
-        Click a cell, then press <kbd>Shift</kbd> + <kbd>Enter</kbd> to run it. Outputs are pre-rendered.
+        <span>Use Run all to reveal every output, or select a cell and press <kbd>Shift</kbd> + <kbd>Enter</kbd>. Outputs are pre-rendered.</span>
+        <button class="notebook-run-all" type="button" aria-label="Run all notebook cells">Run all</button>
       </p>
   </div>
   <header class="site-header">
@@ -1896,6 +1932,8 @@
     const nextViewButton = viewPager.querySelector('[data-view-step="1"]');
     const paperBook = document.querySelector(".paper-book");
     const paperPages = [...paperBook.querySelectorAll(".paper-page")];
+    const runAllButton = document.querySelector(".notebook-run-all");
+    if (!(runAllButton instanceof HTMLButtonElement)) throw new Error("Missing notebook Run all control");
     let themeTransitionTimer;
     let themeTransitionFrame;
     let pageTurnTimer;
@@ -2069,7 +2107,7 @@
       }, 920);
     }
 
-    function setTheme(theme, updateAddress = false, paperPageIndex = 0) {
+    function setTheme(theme, updateAddress = false, paperPageIndex = 0, focusTarget = null) {
       const nextTheme = theme === "paper" || theme === "notebook" ? theme : "default";
       if (updateAddress) {
         const address = new URL(window.location.href);
@@ -2092,6 +2130,7 @@
         else resetPaperPages();
         updateViewPager(nextTheme);
         setDefaultScrollReveals(nextTheme === "default");
+        focusTarget?.focus({ preventScroll: true });
       };
       if (reducedMotion.matches) {
         applyTheme();
@@ -2120,8 +2159,7 @@
         const focusTarget = nextTheme === "default"
           ? document.querySelector(`.view-switch-link[data-view-link="${currentTheme}"]`)
           : document.querySelector(".theme-return");
-        setTheme(link.dataset.viewLink, true, paperPageIndex < 0 ? 0 : paperPageIndex);
-        window.requestAnimationFrame(() => focusTarget?.focus({ preventScroll: true }));
+        setTheme(link.dataset.viewLink, true, paperPageIndex < 0 ? 0 : paperPageIndex, focusTarget);
       });
     });
 
@@ -2157,17 +2195,17 @@
 
       const rect = page.getBoundingClientRect();
       const edgeSize = Math.min(56, rect.width * .12);
-      const direction = event.clientX >= rect.right - edgeSize ? 1 : event.clientX <= rect.left + edgeSize ? -1 : 0;
-      if (!direction || currentPaperPage + direction < 0 || currentPaperPage + direction >= paperPages.length) return;
+      const edgeDirection = event.clientX >= rect.right - edgeSize ? 1 : event.clientX <= rect.left + edgeSize ? -1 : 0;
+      const isTouch = event.pointerType === "touch";
+      if ((!edgeDirection && !isTouch) || (edgeDirection && (currentPaperPage + edgeDirection < 0 || currentPaperPage + edgeDirection >= paperPages.length))) return;
 
-      event.preventDefault();
-      const nextPage = paperPages[currentPaperPage + direction];
-      nextPage.classList.add("is-turn-target");
+      if (!isTouch) event.preventDefault();
       page.setPointerCapture(event.pointerId);
       activePagePointer = {
         pointerId: event.pointerId,
         page,
-        direction,
+        direction: edgeDirection,
+        isTouch,
         startX: event.clientX,
         startY: event.clientY,
         width: rect.width,
@@ -2184,10 +2222,21 @@
         drag.page.classList.remove("is-dragging-forward", "is-dragging-back", "is-dragging");
         drag.page.style.removeProperty("--drag-angle");
         drag.page.style.removeProperty("--drag-shadow-opacity");
-        paperPages[currentPaperPage + drag.direction].classList.remove("is-turn-target");
+        if (drag.direction) paperPages[currentPaperPage + drag.direction]?.classList.remove("is-turn-target");
         drag.page.releasePointerCapture(drag.pointerId);
         activePagePointer = null;
         return;
+      }
+
+      if (drag.isTouch && !drag.direction) {
+        if (Math.abs(deltaX) < 8) return;
+        drag.direction = deltaX < 0 ? 1 : -1;
+        if (currentPaperPage + drag.direction < 0 || currentPaperPage + drag.direction >= paperPages.length) {
+          drag.page.releasePointerCapture(drag.pointerId);
+          activePagePointer = null;
+          return;
+        }
+        paperPages[currentPaperPage + drag.direction].classList.add("is-turn-target");
       }
 
       if (Math.abs(deltaX) < 8) return;
@@ -2205,7 +2254,7 @@
       const deltaX = event.clientX - drag.startX;
       const deltaY = event.clientY - drag.startY;
       const directedDistance = drag.direction === 1 ? -deltaX : deltaX;
-      const clickAtEdge = Math.abs(deltaX) < 8 && Math.abs(deltaY) < 8;
+      const clickAtEdge = drag.direction !== 0 && Math.abs(deltaX) < 8 && Math.abs(deltaY) < 8;
       const shouldTurn = !cancelled && (clickAtEdge || directedDistance >= Math.max(42, drag.width * .12));
 
       drag.page.classList.remove("is-dragging-forward", "is-dragging-back", "is-dragging");
@@ -2249,23 +2298,49 @@
     if (themeRoot.dataset.theme === "paper") initializePaperPages();
 
     const notebookCells = [...document.querySelectorAll(".notebook-input[data-notebook-cell]")];
+    function runNotebookCell(cell, index, advanceFocus) {
+      const outputId = cell.getAttribute("aria-controls");
+      if (!outputId) throw new Error(`Missing output reference for notebook cell ${index + 1}`);
+      const output = document.getElementById(outputId);
+      if (!(output instanceof HTMLElement)) throw new Error(`Missing output for notebook cell ${index + 1}`);
+      output.classList.add("is-visible");
+      cell.classList.add("is-executed");
+      const nextCell = notebookCells[index + 1];
+      if (advanceFocus && nextCell) nextCell.focus({ preventScroll: true });
+    }
+
     notebookCells.forEach((cell, index) => {
-      cell.addEventListener("focus", () => {
+      let touchStart = null;
+
+      cell.addEventListener("focusin", () => {
         notebookCells.forEach((otherCell) => otherCell.classList.remove("is-selected"));
         cell.classList.add("is-selected");
       });
       cell.addEventListener("click", () => cell.focus({ preventScroll: true }));
+      cell.addEventListener("pointerdown", (event) => {
+        if (themeRoot.dataset.theme !== "notebook" || event.pointerType !== "touch" || !event.isPrimary) return;
+        touchStart = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
+        cell.setPointerCapture(event.pointerId);
+      });
+      cell.addEventListener("pointerup", (event) => {
+        if (!touchStart || event.pointerId !== touchStart.pointerId) return;
+        const distance = Math.hypot(event.clientX - touchStart.x, event.clientY - touchStart.y);
+        touchStart = null;
+        if (distance <= 10) runNotebookCell(cell, index, false);
+      });
+      cell.addEventListener("pointercancel", (event) => {
+        if (event.pointerId === touchStart?.pointerId) touchStart = null;
+      });
       cell.addEventListener("keydown", (event) => {
         if (themeRoot.dataset.theme !== "notebook" || event.key !== "Enter" || !event.shiftKey || event.altKey || event.ctrlKey || event.metaKey) return;
         event.preventDefault();
-        const outputId = cell.getAttribute("aria-controls");
-        const output = document.getElementById(outputId);
-        if (!(output instanceof HTMLElement)) throw new Error(`Missing output for notebook cell ${index + 1}`);
-        output.classList.add("is-visible");
-        cell.classList.add("is-executed");
-        const nextCell = notebookCells[index + 1];
-        if (nextCell) nextCell.focus({ preventScroll: true });
+        runNotebookCell(cell, index, true);
       });
+    });
+
+    runAllButton.addEventListener("click", () => {
+      if (themeRoot.dataset.theme !== "notebook") return;
+      notebookCells.forEach((cell, index) => runNotebookCell(cell, index, false));
     });
   </script>
 </body>
